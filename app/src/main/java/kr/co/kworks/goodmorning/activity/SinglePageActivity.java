@@ -166,7 +166,7 @@ public class SinglePageActivity extends AppCompatActivity {
             startForeground();
         }
         updateFileVersionCheck();
-        test();
+//        test();
     }
 
     @Override
