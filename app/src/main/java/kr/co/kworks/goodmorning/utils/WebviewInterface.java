@@ -239,6 +239,7 @@ public class WebviewInterface {
         mActivity.runOnUiThread(() -> PermissionUtils.requestBackgroundLocationPermission(mActivity));
     }
 
+    // 20. 알람 감지 권한 요청(NotificationListener)
     @JavascriptInterface
     public void doRequestNotificationListenerPermission() {
         mActivity.runOnUiThread(() -> PermissionUtils.requestNotificationListenerPermission(mActivity));
