@@ -221,6 +221,30 @@ public class WebviewInterface {
         });
     }
 
+    // 17. 알림(PostNotification) 권한 요청
+    @JavascriptInterface
+    public void doRequestPostNotificationsPermission() {
+        mActivity.runOnUiThread(() -> PermissionUtils.requestPostNotificationsPermission(mActivity));
+    }
+
+    // 18. 전화 권한 요청
+    @JavascriptInterface
+    public void doRequestReadPhoneStatePermission() {
+        mActivity.runOnUiThread(() -> PermissionUtils.requestReadPhoneStatePermission(mActivity));
+    }
+
+    // 19. 백그라운드 위치 권한 요청
+    @JavascriptInterface
+    public void doRequestBackgroundLocationPermission() {
+        mActivity.runOnUiThread(() -> PermissionUtils.requestBackgroundLocationPermission(mActivity));
+    }
+
+    @JavascriptInterface
+    public void doRequestNotificationListenerPermission() {
+        mActivity.runOnUiThread(() -> PermissionUtils.requestNotificationListenerPermission(mActivity));
+    }
+
+
 
     private boolean isInstalled(Context context, String packageName) {
         try {

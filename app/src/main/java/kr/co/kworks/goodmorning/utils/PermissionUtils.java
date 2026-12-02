@@ -20,6 +20,7 @@ public final class PermissionUtils {
 
     public static final int REQUEST_CODE_RUNTIME_PERMISSIONS = 2424;
     public static final int REQUEST_CODE_BACKGROUND_PERMISSION = 2425;
+    public static final int REQUEST_CODE_INDIVIDUAL_PERMISSION = 2426;
 
     private PermissionUtils() {
     }
@@ -76,6 +77,50 @@ public final class PermissionUtils {
             REQUEST_CODE_RUNTIME_PERMISSIONS
         );
         return true;
+    }
+
+    public static boolean requestPostNotificationsPermission(@NonNull Activity activity) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            && requestSinglePermission(activity, Manifest.permission.POST_NOTIFICATIONS);
+    }
+
+    public static boolean requestReadPhoneStatePermission(@NonNull Activity activity) {
+        return requestSinglePermission(activity, Manifest.permission.READ_PHONE_STATE);
+    }
+
+    public static boolean requestForegroundLocationPermission(@NonNull Activity activity) {
+        if (hasPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION)
+            && hasPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION)) {
+            return false;
+        }
+
+        // Android 12+ requires fine and coarse location in the same request.
+        ActivityCompat.requestPermissions(activity, new String[] {
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        }, REQUEST_CODE_INDIVIDUAL_PERMISSION);
+        return true;
+    }
+
+    public static boolean requestBackgroundLocationPermission(@NonNull Activity activity) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+            && (hasPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION)
+                || hasPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION))
+            && requestSinglePermission(activity, Manifest.permission.ACCESS_BACKGROUND_LOCATION);
+    }
+
+    private static boolean requestSinglePermission(Activity activity, String permission) {
+        if (hasPermission(activity, permission)) {
+            return false;
+        }
+
+        ActivityCompat.requestPermissions(activity, new String[] {permission},
+            REQUEST_CODE_INDIVIDUAL_PERMISSION);
+        return true;
+    }
+
+    private static boolean hasPermission(Context context, String permission) {
+        return ActivityCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED;
     }
 
     @NonNull
