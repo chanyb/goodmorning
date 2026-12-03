@@ -199,6 +199,7 @@ public class GoodmorningService extends LifecycleService {
 
 
     private void release() {
+        locationManagerHandler.stop();
         unregisterBroadcastReceiver();
         stopUnLockDataScheduled();
         stopReportLocScheduled();
