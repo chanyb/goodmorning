@@ -42,7 +42,7 @@
         android:label="@string/app_name"
         android:roundIcon="@drawable/icon"
         android:requestLegacyExternalStorage="true"
-        android:usesCleartextTraffic="true"
+        android:usesCleartextTraffic="${usesCleartextTraffic}"
         android:supportsRtl="true"
         android:theme="@style/Theme.GoodMorning">
 
@@ -55,7 +55,7 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data
                     android:host="oauth"
-                    android:scheme="kakaofc1ed03d50d8ff25afdef7dc15cdbb57"/>
+                    android:scheme="${kakaoLoginScheme}"/>
             </intent-filter>
         </activity>
 

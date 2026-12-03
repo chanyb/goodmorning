@@ -69,6 +69,7 @@ import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
 import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import kr.co.kworks.goodmorning.BuildConfig;
 import kr.co.kworks.goodmorning.R;
 import kr.co.kworks.goodmorning.databinding.ActivitySinglePageBinding;
 import kr.co.kworks.goodmorning.fragment.WebviewFragment;
@@ -896,7 +897,7 @@ public class SinglePageActivity extends AppCompatActivity {
 
     private void googleLogin() {
 
-        String webClientId = getString(R.string.google_web_client_id);
+        String webClientId = BuildConfig.GOOGLE_WEB_CLIENT_ID;
 
         GetSignInWithGoogleOption googleOption =
             new GetSignInWithGoogleOption.Builder(webClientId)

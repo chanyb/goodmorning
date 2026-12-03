@@ -19,6 +19,15 @@ android {
         versionCode = 203
         versionName = "0.2.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val kakaoNativeAppKey = getProperty("KAKAO_NATIVE_APP_KEY")
+//        buildConfigField("String", "NAVER_CLIENT_ID", toJavaString(getProperty("NAVER_CLIENT_ID")))
+        buildConfigField("String", "NAVER_CLIENT_SECRET", toJavaString(getProperty("NAVER_CLIENT_SECRET")))
+        buildConfigField("String", "KAKAO_NATIVE_APP_KEY", toJavaString(kakaoNativeAppKey))
+        buildConfigField("String", "AES_KEY", toJavaString(getProperty("AES_KEY")))
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", toJavaString(getProperty("GOOGLE_CLIENT_ID_DEBUG")))
+        manifestPlaceholders["kakaoLoginScheme"] = "kakao$kakaoNativeAppKey"
+        manifestPlaceholders["usesCleartextTraffic"] = "true"
     }
 
     signingConfigs {
@@ -45,6 +54,7 @@ android {
 
     buildTypes {
         release {
+            manifestPlaceholders["usesCleartextTraffic"] = "false"
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -52,12 +62,8 @@ android {
             )
             signingConfig = signingConfigs.findByName("release")
 
-            resValue("string", "domain", getProperty("OPERATION_DOMAIN"))
-            resValue("string", "naver_client_id", getProperty("NAVER_CLIENT_ID"))
-            resValue("string", "naver_client_secret", getProperty("NAVER_CLIENT_SECRET"))
-            resValue("string", "kakao_native_app_key", getProperty("KAKAO_NATIVE_APP_KEY"))
-            resValue("string", "google_web_client_id", getProperty("GOOGLE_CLIENT_ID_RELEASE"))
-            resValue("string", "aes_key", getProperty("AES_KEY"))
+            buildConfigField("String", "DOMAIN", toJavaString(getProperty("OPERATION_DOMAIN")))
+            buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", toJavaString(getProperty("GOOGLE_CLIENT_ID_RELEASE")))
             buildConfigField("Boolean", "IS_PRODUCTION", "true")
             isDebuggable = false
 
@@ -75,12 +81,7 @@ android {
             )
             signingConfig = signingConfigs.findByName("bc")
                 ?: signingConfigs.getByName("debug")
-            resValue("string", "domain", getProperty("DEBUG_DOMAIN"))
-            resValue("string", "naver_client_id", getProperty("NAVER_CLIENT_ID"))
-            resValue("string", "naver_client_secret", getProperty("NAVER_CLIENT_SECRET"))
-            resValue("string", "kakao_native_app_key", getProperty("KAKAO_NATIVE_APP_KEY"))
-            resValue("string", "google_web_client_id", getProperty("GOOGLE_CLIENT_ID_DEBUG"))
-            resValue("string", "aes_key", getProperty("AES_KEY"))
+            buildConfigField("String", "DOMAIN", toJavaString(getProperty("DEBUG_DOMAIN")))
             buildConfigField("Boolean", "IS_PRODUCTION", "false")
         }
 
@@ -93,12 +94,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            resValue("string", "domain", getProperty("DEBUG_DOMAIN"))
-            resValue("string", "naver_client_id", getProperty("NAVER_CLIENT_ID"))
-            resValue("string", "naver_client_secret", getProperty("NAVER_CLIENT_SECRET"))
-            resValue("string", "kakao_native_app_key", getProperty("KAKAO_NATIVE_APP_KEY"))
-            resValue("string", "google_web_client_id", getProperty("GOOGLE_CLIENT_ID_DEBUG"))
-            resValue("string", "aes_key", getProperty("AES_KEY"))
+            buildConfigField("String", "DOMAIN", toJavaString(getProperty("DEBUG_DOMAIN")))
             buildConfigField("Boolean", "IS_PRODUCTION", "false")
         }
 
@@ -111,12 +107,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            resValue("string", "domain", getProperty("DEV_NOH_IP"))
-            resValue("string", "naver_client_id", getProperty("NAVER_CLIENT_ID"))
-            resValue("string", "naver_client_secret", getProperty("NAVER_CLIENT_SECRET"))
-            resValue("string", "kakao_native_app_key", getProperty("KAKAO_NATIVE_APP_KEY"))
-            resValue("string", "google_web_client_id", getProperty("GOOGLE_CLIENT_ID_DEBUG"))
-            resValue("string", "aes_key", getProperty("AES_KEY"))
+            buildConfigField("String", "DOMAIN", toJavaString(getProperty("DEV_NOH_IP")))
             buildConfigField("Boolean", "IS_PRODUCTION", "false")
         }
 
@@ -262,4 +253,13 @@ fun isCiBuild(): Boolean = System.getenv("GITHUB_ACTIONS") == "true"
 fun getProperty(key: String): String {
     return getOptionalProperty(key)
         ?: error("Missing build setting: $key (environment or local.properties)")
+}
+
+fun toJavaString(value: String): String {
+    return "\"" + value
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
+        .replace("\r", "\\r")
+        .replace("\n", "\\n")
+        .replace("\t", "\\t") + "\""
 }

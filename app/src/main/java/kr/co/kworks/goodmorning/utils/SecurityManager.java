@@ -12,7 +12,7 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-import kr.co.kworks.goodmorning.R;
+import kr.co.kworks.goodmorning.BuildConfig;
 
 public class SecurityManager {
     private static final String TRANSFORMATION = "AES/CBC/PKCS5Padding";
@@ -22,7 +22,7 @@ public class SecurityManager {
     private String key;
     public SecurityManager(Context context) {
         mContext = context;
-        key = context.getString(R.string.aes_key);
+        key = BuildConfig.AES_KEY;
     }
 
     public String decryptAES(String text) throws Exception {

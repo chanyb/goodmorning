@@ -40,6 +40,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import kr.co.kworks.goodmorning.BuildConfig;
 import kr.co.kworks.goodmorning.R;
 import kr.co.kworks.goodmorning.databinding.ActivityIntroBinding;
 import kr.co.kworks.goodmorning.model.business_logic.Wise;
@@ -73,7 +74,7 @@ public class IntroActivity extends AppCompatActivity {
         binding = DataBindingUtil.setContentView(this, R.layout.activity_intro);
         GlobalApplication.currentActivity = this;
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); // keep screen on
-        NidOAuth.INSTANCE.initialize(this, getString(R.string.naver_client_id), getString(R.string.naver_client_secret), "굿모닝서비스", new NidOAuthInitializingCallback() {
+        NidOAuth.INSTANCE.initialize(this, BuildConfig.NAVER_CLIENT_ID, BuildConfig.NAVER_CLIENT_SECRET, "굿모닝서비스", new NidOAuthInitializingCallback() {
             @Override
             public void onSuccess() {
 
