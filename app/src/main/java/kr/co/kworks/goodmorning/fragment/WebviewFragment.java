@@ -229,6 +229,10 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             return;
         }
 
+        if (!url.startsWith(ApiConstants.SERVER_BASE_URL)) {
+            return;
+        }
+
         setWebView(webview);
         reserveTimeout();
         if (postDataBuilder == null) {
@@ -351,9 +355,6 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             if (url.startsWith("tel:")) {
                 Intent tel = new Intent(Intent.ACTION_DIAL, Uri.parse(url));
                 startActivity(tel);
-                return true;
-            } else if (url.startsWith("id:")) {
-                String sId = url.replace("id://", "");
                 return true;
             } else if (url.startsWith("intent://")) {
                 Intent intent = null;
@@ -604,41 +605,6 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             }
         });
 
-    }
-
-    public void callFunction(String funcName, String stringData) {
-        if (webview == null) return;
-        Handler mHandler = new Handler(Looper.getMainLooper());
-        mHandler.post(() -> {
-            if (webview == null || !WebviewInterface.isTrustedPage(webview.getUrl())) return;
-            if(stringData != null) {
-                webview.loadUrl("javascript:" + funcName + "('" + stringData + "')");
-            } else {
-                webview.loadUrl("javascript:" + funcName + "()");
-            }
-        });
-    }
-
-    public void callFunction(String funcName, int count, String phoneNumbers) {
-        if (webview == null) return;
-        Handler mHandler = new Handler(Looper.getMainLooper());
-        mHandler.post(() -> {
-            if (webview == null || !WebviewInterface.isTrustedPage(webview.getUrl())) return;
-            webview.loadUrl(String.format(Locale.KOREA, "javascript: %s(%d, '%s')", funcName, count, phoneNumbers));
-        });
-    }
-
-    public void sendImage(String name, String mimeType, String base64string, String end, int delay) {
-        if (webview == null) throw new NullPointerException("webview is null");
-        Handler mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            if (webview == null || !WebviewInterface.isTrustedPage(webview.getUrl())) return;
-            webview.loadUrl(String.format(Locale.KOREA, "javascript:captureResult('%s','%s','%s','%s')", name, mimeType, base64string, end));
-        }, delay);
-    }
-
-    public void refresh() {
-        if(webview != null && webview.getUrl() != null) webview.loadUrl(webview.getUrl());
     }
 
     public void onBack() {
