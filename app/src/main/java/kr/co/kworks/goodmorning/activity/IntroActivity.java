@@ -4,7 +4,7 @@ import android.app.ActivityManager;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
-import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
@@ -54,7 +54,7 @@ import kr.co.kworks.goodmorning.utils.Utils;
 
 
 /**
- * 채널생성 -> 1차 권한 요청 -> 2차 권한요청 -> RequestOverlayPermission -> nextPage
+ * 채널생성 -> nextPage
  */
 public class IntroActivity extends AppCompatActivity {
     private AtomicBoolean out;
@@ -136,7 +136,14 @@ public class IntroActivity extends AppCompatActivity {
 
         initFragment();
         initObserver();
-        initDatabase();
+        try {
+            initDatabase();
+        } catch (SQLiteException e) {
+            android.util.Log.e("IntroActivity", "Database initialization failed", e);
+            Toast.makeText(this, R.string.database_initialization_failed, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         FCMManager fcmManager = new FCMManager();
         fcmManager.getToken();
     }
@@ -148,11 +155,14 @@ public class IntroActivity extends AppCompatActivity {
     }
 
     private void initDatabase() {
-        Database db = new Database();
-        Cursor cursor = db.getReadableDatabase().rawQuery("SELECT COUNT(*) FROM " + Column.wise , null);
-        cursor.moveToNext();
-        int count = cursor.getInt(0);
-        cursor.close();
+        try (Database db = new Database()) {
+            db.getWritableDatabase();
+            seedWiseTable(db);
+        }
+    }
+
+    private void seedWiseTable(Database db) {
+        int count = db.getCountOfTable(Column.wise);
 
         if (count == 0) {
             db.insert(Column.wise, new Wise("삶이 있는 한 희망은 있다.", "키케로").getContentValues());
@@ -216,7 +226,7 @@ public class IntroActivity extends AppCompatActivity {
         super.onStart();
         createChannels();
 //        requestPermissions();
-        startNextPageSchedule();
+        if (!isFinishing()) startNextPageSchedule();
     }
 
     @Override
@@ -339,7 +349,7 @@ public class IntroActivity extends AppCompatActivity {
 
     private void startOverlayWork() {
         // 오버레이 관련 작업 시작
-        startNextPageSchedule();
+        if (!isFinishing()) startNextPageSchedule();
     }
 
     private void stopNextPageSchedule() {

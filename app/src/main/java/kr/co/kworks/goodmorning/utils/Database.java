@@ -4,15 +4,20 @@ import android.content.ContentValues;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.database.sqlite.SQLiteException;
 import android.util.Log;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 
 import kr.co.kworks.goodmorning.model.business_logic.Unlock;
 
 public class Database extends SQLiteOpenHelper {
     private static final String DB_NAME = "forest_vehicle.db";
-    private static final int DB_VERSION = 6;
+    // Version 8 exists in the project history. Repair those databases too.
+    private static final int DB_VERSION = 7;
 
     public Database() {
         super(GlobalApplication.getContext(), DB_NAME, null, DB_VERSION);
@@ -24,32 +29,51 @@ public class Database extends SQLiteOpenHelper {
         createDeviceInfoTable(db);
         createUser(db);
         createUnlock(db);
-//        createUnlockV5(db);
     }
 
     @Override
-    public void onUpgrade(SQLiteDatabase sqLiteDatabase, int oldVersion, int newVersion) {
-        if (oldVersion < newVersion) {
-            if (oldVersion < 2) { // 1
-                createDeviceInfoTable(sqLiteDatabase);
-            }
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // SQLiteOpenHelper runs this in the same transaction as the version update.
+        onCreate(db);
 
-            if (oldVersion < 3) {
-                createUser(sqLiteDatabase);
-            }
+        Set<String> deviceColumns = getColumns(db, Column.device_info);
+        addColumnIfMissing(db, Column.device_info, deviceColumns, Column.device_info_column_fcm_token, "TEXT");
+        // An old phone number must never become an app authentication token.
+        addColumnIfMissing(db, Column.device_info, deviceColumns, Column.device_info_app_token, "TEXT");
 
-            if (oldVersion < 4) {
-                createUnlock(sqLiteDatabase);
-            }
+        Set<String> userColumns = getColumns(db, Column.user);
+        addColumnIfMissing(db, Column.user, userColumns, Column.user_is_login, "INTEGER DEFAULT 0");
 
-            if (oldVersion < 5) {
-                updateDeviceInfo(sqLiteDatabase);
-            }
+        Set<String> unlockColumns = getColumns(db, Column.unlock);
+        addColumnIfMissing(db, Column.unlock, unlockColumns, Column.unlock_type, "INTEGER DEFAULT 1");
+        addColumnIfMissing(db, Column.unlock, unlockColumns, Column.unlock_etc, "TEXT");
+        addColumnIfMissing(db, Column.unlock, unlockColumns, Column.unlock_submit, "INTEGER DEFAULT 0");
 
-            if (oldVersion < 6) {
-                updateUnlockTable(sqLiteDatabase);
-            }
+        Set<String> wiseColumns = getColumns(db, Column.wise);
+        if (!wiseColumns.contains(Column.wise_column_text) || !wiseColumns.contains(Column.wise_column_name)
+                || !unlockColumns.contains(Column.unlock_datetime)) {
+            throw new SQLiteException("Missing required columns in wise or unlock");
+        }
+    }
 
+    private Set<String> getColumns(SQLiteDatabase db, String table) {
+        Set<String> columns = new HashSet<>();
+        try (Cursor cursor = db.rawQuery("PRAGMA table_info(" + table + ")", null)) {
+            int nameIndex = cursor.getColumnIndexOrThrow("name");
+            while (cursor.moveToNext()) {
+                columns.add(cursor.getString(nameIndex));
+            }
+        }
+        if (columns.isEmpty()) {
+            throw new SQLiteException("Missing table: " + table);
+        }
+        return columns;
+    }
+
+    private void addColumnIfMissing(SQLiteDatabase db, String table, Set<String> columns,
+                                    String column, String definition) {
+        if (!columns.contains(column)) {
+            db.execSQL("ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition);
         }
     }
 
@@ -102,69 +126,6 @@ public class Database extends SQLiteOpenHelper {
         db.execSQL(sql);
     }
 
-    /**
-     * DeviceInfo Table 의 Column 변경 device_info_column_tel -> device_info_app_token
-     * DROP -> CREATE NEW TABLE
-     * @param db
-     */
-    private void updateDeviceInfo(SQLiteDatabase db) {
-        db.beginTransaction();
-        try {
-            // 1. 새 테이블 생성
-            db.execSQL(
-                "CREATE TABLE device_info_new (" +
-                    Column.device_info_column_fcm_token + " TEXT," +
-                    Column.device_info_app_token + " TEXT" +
-                    ");"
-            );
-
-            // 2. 데이터 복사
-            db.execSQL(
-                "INSERT INTO device_info_new (" +
-                    Column.device_info_column_fcm_token + ", " + Column.device_info_column_fcm_token + ") " +
-                    "SELECT " +
-                    Column.device_info_column_fcm_token + ", " +
-                    Column.device_info_column_tel +
-                    " FROM " + Column.device_info
-            );
-
-            // 3. 기존 테이블 삭제
-            db.execSQL("DROP TABLE " + Column.device_info);
-
-            // 4. 이름 변경
-            db.execSQL("ALTER TABLE device_info_new RENAME TO " + Column.device_info);
-
-            db.setTransactionSuccessful();
-        } catch(Exception e) {
-            Logger.getInstance().error("updateDeviceInfo() error", e);
-        } finally {
-            db.endTransaction();
-        }
-    }
-
-    private void updateUnlockTable(SQLiteDatabase db) {
-        // version 5 -> 6
-        db.beginTransaction();
-        try {
-            db.execSQL("ALTER TABLE " + Column.unlock +
-                " ADD COLUMN "+ Column.unlock_type + " INTEGER DEFAULT 1");
-
-            db.execSQL("ALTER TABLE " + Column.unlock +
-                " ADD COLUMN "+ Column.unlock_etc +" TEXT");
-            db.setTransactionSuccessful();
-        } catch (Exception e) {
-            Logger.getInstance().error("updateUnlockTable() error", e);
-        } finally {
-            db.endTransaction();
-        }
-
-    }
-
-    private void deleteDeviceInfo(SQLiteDatabase db) {
-        db.execSQL("DROP TABLE " + Column.device_info);
-    }
-
-
     public Cursor selectCursor(String tableName, String[] columns, String columnForWhereClause, String[] valueForWhereClause, String groupBy, String having, String orderBy, String limit) {
         Cursor c = getReadableDatabase().query(
             tableName,
@@ -195,19 +156,19 @@ public class Database extends SQLiteOpenHelper {
 
         // WHERE 절 생성
         StringBuilder whereClause = new StringBuilder();
-        String[] whereArgs = new String[whereValues.size()];
-
-        int i = 0;
+        ArrayList<String> whereArgs = new ArrayList<>();
         for (String key : whereValues.keySet()) {
-            if (i > 0) whereClause.append(" AND ");
-            whereClause.append(key).append("=?");
-
+            if (whereClause.length() > 0) whereClause.append(" AND ");
             Object value = whereValues.get(key);
-            whereArgs[i] = value == null ? null : String.valueOf(value);
-            i++;
+            if (value == null) {
+                whereClause.append(key).append(" IS NULL");
+            } else {
+                whereClause.append(key).append("=?");
+                whereArgs.add(String.valueOf(value));
+            }
         }
 
-        return db.update(tableName, contentValues, whereClause.toString(), whereArgs);
+        return db.update(tableName, contentValues, whereClause.toString(), whereArgs.toArray(new String[0]));
     }
 
     // 직접 작성하여 update하는 함수

@@ -4,6 +4,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.database.sqlite.SQLiteException;
 import android.content.IntentFilter;
 import android.content.pm.ServiceInfo;
 import android.location.Location;
@@ -64,6 +65,15 @@ public class GoodmorningService extends LifecycleService {
     @Override
     public void onCreate() {
         super.onCreate();
+        database = new Database();
+        try {
+            database.getWritableDatabase();
+        } catch (SQLiteException e) {
+            Logger.getInstance().error("Database initialization failed", e);
+            database.close();
+            database = null;
+            return;
+        }
         init();
         startScheduled();
     }
@@ -72,13 +82,17 @@ public class GoodmorningService extends LifecycleService {
     public int onStartCommand(Intent    intent, int flags, int startId) {
         super.onStartCommand(intent, flags, startId);
         generateForegroundNotification();
+        if (database == null) {
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
         registerBroadcastReceiver();
         return START_STICKY;
     }
 
     @Override
     public void onDestroy() {
-        release();
+        if (database != null) release();
         stopForeground(Service.STOP_FOREGROUND_REMOVE);
         super.onDestroy();
     }
@@ -96,7 +110,6 @@ public class GoodmorningService extends LifecycleService {
         calendarHandler = new CalendarHandler();
         executor = Executors.newScheduledThreadPool(4);
         goodmorningBroadcastReceiver = new GoodmorningBroadcastReceiver();
-        database = new Database();
         securityManager = new SecurityManager(this);
         locationManagerHandler = new LocationManagerHandler(this);
         locationManagerHandler.setLocationCallback(location -> {
@@ -219,6 +232,7 @@ public class GoodmorningService extends LifecycleService {
 
     private void reportLoc(Location location) {
         String token = database.getAppToken();
+        if (token == null || token.isEmpty()) return;
         ReportLocRequest reportLocRequest = new ReportLocRequest();
         try {
             reportLocRequest.token = securityManager.encAES(token);

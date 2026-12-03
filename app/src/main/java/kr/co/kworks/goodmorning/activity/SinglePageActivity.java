@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageInfo;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
@@ -31,6 +32,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.credentials.Credential;
@@ -152,6 +155,17 @@ public class SinglePageActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this, R.layout.activity_single_page);
+        database = new Database();
+        try {
+            database.getWritableDatabase();
+        } catch (SQLiteException e) {
+            Logger.getInstance().error("Database initialization failed", e);
+            database.close();
+            database = null;
+            Toast.makeText(this, R.string.database_initialization_failed, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         init();
         observerInit();
         initClickListener();
@@ -161,6 +175,7 @@ public class SinglePageActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (database == null) return;
         registerBroadcastReceiver();
         startAllScheduled();
         if (database.isLogin()) {
@@ -173,6 +188,7 @@ public class SinglePageActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
+        if (database == null) return;
         unregisterBroadcastReceiver();
         release();
     }
@@ -190,7 +206,6 @@ public class SinglePageActivity extends AppCompatActivity {
         fragmentManager = getSupportFragmentManager();
         executor = Executors.newSingleThreadScheduledExecutor();
         webViewFragment = WebviewFragment.newInstance(ApiConstants.MAIN_URL, null);
-        database = new Database();
         securityManager = new SecurityManager(this);
         liveUpdator = new LiveUpdator(this, globalViewModel);
         getFile = new GetFile();

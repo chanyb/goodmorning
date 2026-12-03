@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.database.sqlite.SQLiteException;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Handler;
@@ -57,7 +58,11 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
                 }
             }
             case Intent.ACTION_BOOT_COMPLETED -> {
-                if(database.isLogin()) startForeground(context);
+                try {
+                    if (database.isLogin()) startForeground(context);
+                } catch (SQLiteException e) {
+                    Logger.getInstance().error("Database initialization failed", e);
+                }
             }
             case Intent.ACTION_BATTERY_CHANGED -> {
                 // level: 현재 배터리 레벨

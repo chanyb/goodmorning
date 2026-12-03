@@ -2,6 +2,7 @@
     <string name="app_name">굿모닝</string>
     <string name="app_name_ko">굿모닝</string>
 
+    <string name="database_initialization_failed">앱 데이터를 업데이트하지 못했습니다. 앱을 다시 실행해 주세요.</string>
     <string name="str_lock_drag">밀어서 잠금해제</string>
     <string name="str_main_title">대형산불 대응 지능형 솔루션 기술 개발</string>
     <string name="str_step_0_text_1">다목적 산불 진화 차량 임무 수행 능력 고도화 연구 과제로 제작되었습니다.</string>
