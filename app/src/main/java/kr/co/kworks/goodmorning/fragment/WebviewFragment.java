@@ -2,7 +2,6 @@ package kr.co.kworks.goodmorning.fragment;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -52,6 +51,7 @@ import kr.co.kworks.goodmorning.activity.SinglePageActivity;
 import kr.co.kworks.goodmorning.model.business_logic.Alert;
 import kr.co.kworks.goodmorning.model.business_logic.Confirm;
 import kr.co.kworks.goodmorning.utils.ApiConstants;
+import kr.co.kworks.goodmorning.utils.GoogleLoginCallback;
 import kr.co.kworks.goodmorning.utils.Logger;
 import kr.co.kworks.goodmorning.utils.WebviewInterface;
 import kr.co.kworks.goodmorning.viewmodel.Event;
@@ -74,9 +74,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
     private Handler mHandler;
     private long backKeyPressedTime = 0;
     private Toast toast;
-    private WebviewInterface webviewInterface;
     private OnBackPressedCallback backPressedCallback;
-    private boolean customChromeTabRunning;
     private Calendar progressDialogOpenTime;
 
     public WebviewFragment() {
@@ -101,7 +99,6 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        customChromeTabRunning = false;
 
         Bundle args = getArguments();
         if (args != null) {
@@ -134,12 +131,9 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             backPressedCallback.setEnabled(true);
         }
 
-        if (isCustomChromeTabRunning()) {
-            if(getContext() == null) return;
-            customChromeTabRunning = false;
-            String result = getCallbackResult(getContext());
-            String token  = getToken(getContext());
-            webviewConnect(result, token);
+        if (webview != null) {
+            Uri destination = GoogleLoginCallback.takeDestination();
+            if (destination != null) webview.loadUrl(destination.toString());
         }
     }
 
@@ -204,7 +198,6 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         /* Object Value */
         global = new ViewModelProvider(getActivity()).get(GlobalViewModel.class);
         mHandler = new Handler(Looper.getMainLooper());
-        webviewInterface = new WebviewInterface(getActivity());
 
         if (getView() == null) throw new NullPointerException("getView is null");
         // webview init
@@ -244,13 +237,6 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         }
 
         observerInit();
-    }
-
-    private void testInterface() {
-        mHandler.postDelayed(() -> {
-            webviewInterface.isInstalled("naver");
-        }, 7_000);
-
     }
 
     private void observerInit() {
@@ -318,7 +304,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             WebView.setWebContentsDebuggingEnabled(true);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            webView.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW); //HTTPS HTTP의 연동, 서로 호출 가능하도록
+            webView.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         }
         webView.setWebChromeClient(new CustomWebChromeClient());
         webView.setWebViewClient(new AxaWebViewClient());
@@ -327,7 +313,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         } else {
             webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
         }
-        webView.addJavascriptInterface(new WebviewInterface(getActivity()), "HybridApp");
+        webView.addJavascriptInterface(new WebviewInterface(getActivity(), webView), "HybridApp");
 
         webView.clearCache(true);
         webView.clearHistory();
@@ -353,14 +339,12 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
 
         // 새로운 URL이 webview에 로드되려 할 경우 컨트롤을 대신할 기회를 줌
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
+            if (url == null) return false;
+            Uri requestedUri = Uri.parse(url);
             try {
                 url = URLDecoder.decode(url, "utf-8");
             } catch (Exception e) {
                 e.printStackTrace();
-            }
-
-            if (url == null) {
-                return false;
             }
 
             if (url.startsWith("tel:")) {
@@ -403,13 +387,15 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
                 return true;
             }
 
-            if (url.contains("accounts.google.com")) {
+            if ("https".equalsIgnoreCase(requestedUri.getScheme())
+                    && "accounts.google.com".equalsIgnoreCase(requestedUri.getHost())
+                    && requestedUri.getUserInfo() == null
+                    && (requestedUri.getPort() == -1 || requestedUri.getPort() == 443)) {
                 CustomTabsIntent customTabsIntent = new CustomTabsIntent.Builder()
                     .setShowTitle(true)
                     .build();
 
-                customTabsIntent.launchUrl(getContext(), Uri.parse(url));
-                customChromeTabRunning = true;
+                customTabsIntent.launchUrl(requireContext(), requestedUri);
                 return true;
             }
 
@@ -612,16 +598,18 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         if (webview == null) return;
         Handler mHandler = new Handler(Looper.getMainLooper());
         mHandler.post(() -> {
-            webview.loadUrl("javascript:" + str);
+            if (webview != null && WebviewInterface.isTrustedPage(webview.getUrl())) {
+                webview.evaluateJavascript(str, null);
+            }
         });
 
-        Logger.getInstance().info("javascript: " + str);
     }
 
     public void callFunction(String funcName, String stringData) {
         if (webview == null) return;
         Handler mHandler = new Handler(Looper.getMainLooper());
         mHandler.post(() -> {
+            if (webview == null || !WebviewInterface.isTrustedPage(webview.getUrl())) return;
             if(stringData != null) {
                 webview.loadUrl("javascript:" + funcName + "('" + stringData + "')");
             } else {
@@ -634,6 +622,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         if (webview == null) return;
         Handler mHandler = new Handler(Looper.getMainLooper());
         mHandler.post(() -> {
+            if (webview == null || !WebviewInterface.isTrustedPage(webview.getUrl())) return;
             webview.loadUrl(String.format(Locale.KOREA, "javascript: %s(%d, '%s')", funcName, count, phoneNumbers));
         });
     }
@@ -642,6 +631,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         if (webview == null) throw new NullPointerException("webview is null");
         Handler mHandler = new Handler(Looper.getMainLooper());
         mHandler.postDelayed(() -> {
+            if (webview == null || !WebviewInterface.isTrustedPage(webview.getUrl())) return;
             webview.loadUrl(String.format(Locale.KOREA, "javascript:captureResult('%s','%s','%s','%s')", name, mimeType, base64string, end));
         }, delay);
     }
@@ -705,40 +695,4 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         getActivity().startActivity(siteLaunch);
     }
 
-    private boolean isCustomChromeTabRunning() {
-        return customChromeTabRunning;
-    }
-
-    private String getCallbackResult(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences("result_prefs", Context.MODE_PRIVATE);
-        String result = prefs.getString("result_prefs", "");
-        prefs.edit().putString("result_prefs", "").apply();
-        return result;
-    }
-
-    private String getToken(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences("token", Context.MODE_PRIVATE);
-        String token = prefs.getString("token", "");
-        prefs.edit().putString("token", "").apply();
-        return token;
-    }
-
-    private void webviewConnect(String result, String token) {
-        if(result.isEmpty()) return;
-        String url = "";
-        switch (result) {
-            case "JOIN":
-                url = ApiConstants.TERMS_URL;
-                webview.loadUrl(String.format(Locale.KOREA, "%s?join_token=%s", url, token));
-                break;
-            case "LOGIN":
-                url = ApiConstants.LOGIN_COMPLETE_URL;
-                webview.loadUrl(String.format(Locale.KOREA, "%s?login_token=%s", url, token));
-                break;
-            case "REVOKE":
-                url = ApiConstants.WITHDRAW_COMPLETE_URL;
-                webview.loadUrl(String.format(Locale.KOREA, "%s?login_token=%s", url, token));
-                break;
-        }
-    }
 }

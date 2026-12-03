@@ -4,18 +4,21 @@ import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
 import android.widget.Toast;
 
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.Locale;
 
+import kr.co.kworks.goodmorning.BuildConfig;
 import kr.co.kworks.goodmorning.activity.SinglePageActivity;
 import kr.co.kworks.goodmorning.viewmodel.Event;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
@@ -23,12 +26,14 @@ import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
 
 public class WebviewInterface {
     private final Activity mActivity;
+    private final WebView webView;
     private final GlobalViewModel global;
     private final Database db;
     private SecurityManager securityManager;
 
 
-    public WebviewInterface(Activity activity) {
+    public WebviewInterface(Activity activity, WebView webView) {
+        this.webView = webView;
         mActivity = activity;
         db = new Database();
         global = new ViewModelProvider((ViewModelStoreOwner) activity).get(GlobalViewModel.class);
@@ -38,6 +43,10 @@ public class WebviewInterface {
     // 1. Open Progress Dialog P
     @JavascriptInterface
     public void doOpenProgress(String msg) {
+        runForTrustedPage(() -> handleDoOpenProgress(msg));
+    }
+
+    private void handleDoOpenProgress(String msg) {
         mActivity.runOnUiThread(() -> {
             global._progress.setValue(new Event<>("visible"));
             global._progressText1.setValue("");
@@ -48,6 +57,10 @@ public class WebviewInterface {
     // 2. Close Progress Dialog P
     @JavascriptInterface
     public void doCloseProgress() {
+        runForTrustedPage(() -> handleDoCloseProgress());
+    }
+
+    private void handleDoCloseProgress() {
         mActivity.runOnUiThread(() -> {
             global._progress.setValue(new Event<>("gone"));
         });
@@ -56,6 +69,10 @@ public class WebviewInterface {
     // 3. 앱 버전정보 가져오기 P
     @JavascriptInterface
     public void doGetAppVersion(String callback) {
+        runForTrustedPage(() -> handleDoGetAppVersion(callback));
+    }
+
+    private void handleDoGetAppVersion(String callback) {
         Logger.getInstance().info("doGetAppVersion()");
         PackageInfo i = null;
         try {
@@ -74,6 +91,10 @@ public class WebviewInterface {
     // 4. 외부 브라우저 사용 P
     @JavascriptInterface
     public void doNoticeUrl(String url) {
+        runForTrustedPage(() -> handleDoNoticeUrl(url));
+    }
+
+    private void handleDoNoticeUrl(String url) {
         Intent siteLaunch = new Intent(Intent.ACTION_VIEW);
         siteLaunch.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
         siteLaunch.setData(Uri.parse(url));
@@ -83,12 +104,20 @@ public class WebviewInterface {
     // 5. toast 메시지 P
     @JavascriptInterface
     public void doOpenToast(String msg) {
+        runForTrustedPage(() -> handleDoOpenToast(msg));
+    }
+
+    private void handleDoOpenToast(String msg) {
         Toast.makeText(mActivity, msg, Toast.LENGTH_SHORT).show();
     }
 
     // 6. Firebase Token 값 가져오기 P
     @JavascriptInterface
     public void doGetPushToken(String callback) {
+        runForTrustedPage(() -> handleDoGetPushToken(callback));
+    }
+
+    private void handleDoGetPushToken(String callback) {
         Logger.getInstance().info("doGetPushToken()");
         String token = "";
         try {
@@ -106,6 +135,10 @@ public class WebviewInterface {
     // 7. 주소록 가져오기 (연락처에서 선택한 사람의 저장 명칭과 번호) [암호화]
     @JavascriptInterface
     public void doGetContact(String callback) {
+        runForTrustedPage(() -> handleDoGetContact(callback));
+    }
+
+    private void handleDoGetContact(String callback) {
         global._callbackForContact = callback;
         Logger.getInstance().info("doGetContact()");
         mActivity.runOnUiThread(() -> {
@@ -116,6 +149,10 @@ public class WebviewInterface {
     // 8. 권한 요청 하기
     @JavascriptInterface
     public void doGetPermission() {
+        runForTrustedPage(() -> handleDoGetPermission());
+    }
+
+    private void handleDoGetPermission() {
         Logger.getInstance().info("doGetPermission()");
         mActivity.runOnUiThread(() -> {
             global._permission.setValue(new Event<>("start"));
@@ -125,6 +162,10 @@ public class WebviewInterface {
     // 9. 로그인 성공
     @JavascriptInterface
     public void doSetLogin(boolean bool) {
+        runForTrustedPage(() -> handleDoSetLogin(bool));
+    }
+
+    private void handleDoSetLogin(boolean bool) {
         Logger.getInstance().info("loginSuccess()");
         mActivity.runOnUiThread(() -> {
             global._login.setValue(new Event<>(bool ? "login":"logout"));
@@ -134,6 +175,10 @@ public class WebviewInterface {
     // 10. 전화 앱 이동
     @JavascriptInterface
     public void doActionDial(String phoneNumber) {
+        runForTrustedPage(() -> handleDoActionDial(phoneNumber));
+    }
+
+    private void handleDoActionDial(String phoneNumber) {
         Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phoneNumber));
         mActivity.startActivity(intent);
     }
@@ -141,6 +186,10 @@ public class WebviewInterface {
     // 11. 사진 가져오기
     @JavascriptInterface
     public void doGetPhoto(String callback) {
+        runForTrustedPage(() -> handleDoGetPhoto(callback));
+    }
+
+    private void handleDoGetPhoto(String callback) {
         global._callbackForPhoto = callback;
         mActivity.runOnUiThread(() -> {
             ((SinglePageActivity)mActivity).pickMedia();
@@ -150,6 +199,10 @@ public class WebviewInterface {
     // 13. app token 저장 (암호화)
     @JavascriptInterface
     public void doSetToken(String token) {
+        runForTrustedPage(() -> handleDoSetToken(token));
+    }
+
+    private void handleDoSetToken(String token) {
         try {
             token = securityManager.decAES(token);
         } catch (Exception e) {
@@ -157,7 +210,7 @@ public class WebviewInterface {
             return;
         }
         if (db.setAppToken(token) > 0) {
-            Logger.getInstance().info("doSetToken: " + token);
+            Logger.getInstance().info("doSetToken succeeded");
         } else {
             Logger.getInstance().info("doSetToken FAIL");
         }
@@ -166,6 +219,10 @@ public class WebviewInterface {
     // 14. 앱 설치 유무 확인
     @JavascriptInterface
     public void isInstalled(String name) {
+        runForTrustedPage(() -> handleIsInstalled(name));
+    }
+
+    private void handleIsInstalled(String name) {
         // name : naver, kakao, google
         boolean isInstalled = false;
         if ("naver".equals(name)) {
@@ -196,6 +253,10 @@ public class WebviewInterface {
     // 15. 권한 상태 확인
     @JavascriptInterface
     public void doGetPermissionStatus(String callback) {
+        runForTrustedPage(() -> handleDoGetPermissionStatus(callback));
+    }
+
+    private void handleDoGetPermissionStatus(String callback) {
         int[] permissionStatus = PermissionUtils.getPermissionStatus(mActivity);
         mActivity.runOnUiThread(() -> {
             global._callFunction.setValue(new Event<>(
@@ -213,6 +274,10 @@ public class WebviewInterface {
     // 16. 디바이스 잠금 설정 사용 여부
     @JavascriptInterface
     public void doGetKeyGuardLocked(String callback) {
+        runForTrustedPage(() -> handleDoGetKeyGuardLocked(callback));
+    }
+
+    private void handleDoGetKeyGuardLocked(String callback) {
         boolean isLocked = isDeviceLocked(mActivity);
         mActivity.runOnUiThread(() -> {
             global._callFunction.setValue(new Event<>(
@@ -224,28 +289,81 @@ public class WebviewInterface {
     // 17. 알림(PostNotification) 권한 요청
     @JavascriptInterface
     public void doRequestPostNotificationsPermission() {
+        runForTrustedPage(() -> handleDoRequestPostNotificationsPermission());
+    }
+
+    private void handleDoRequestPostNotificationsPermission() {
         mActivity.runOnUiThread(() -> PermissionUtils.requestPostNotificationsPermission(mActivity));
     }
 
     // 18. 전화 권한 요청
     @JavascriptInterface
     public void doRequestReadPhoneStatePermission() {
+        runForTrustedPage(() -> handleDoRequestReadPhoneStatePermission());
+    }
+
+    private void handleDoRequestReadPhoneStatePermission() {
         mActivity.runOnUiThread(() -> PermissionUtils.requestReadPhoneStatePermission(mActivity));
     }
 
     // 19. 백그라운드 위치 권한 요청
     @JavascriptInterface
     public void doRequestBackgroundLocationPermission() {
+        runForTrustedPage(() -> handleDoRequestBackgroundLocationPermission());
+    }
+
+    private void handleDoRequestBackgroundLocationPermission() {
         mActivity.runOnUiThread(() -> PermissionUtils.requestBackgroundLocationPermission(mActivity));
     }
 
     // 20. 알람 감지 권한 요청(NotificationListener)
     @JavascriptInterface
     public void doRequestNotificationListenerPermission() {
+        runForTrustedPage(() -> handleDoRequestNotificationListenerPermission());
+    }
+
+    private void handleDoRequestNotificationListenerPermission() {
         mActivity.runOnUiThread(() -> PermissionUtils.requestNotificationListenerPermission(mActivity));
     }
 
+    @JavascriptInterface
+    public void beginGoogleWebLogin() {
+        String begin = GoogleLoginCallback.begin();
+        runForTrustedPage(() -> webView.evaluateJavascript(
+            "onAndroidGoogleLoginState('" + begin + "')", null));
+    }
 
+    private void runForTrustedPage(Runnable action) {
+        mActivity.runOnUiThread(() -> {
+            if (!mActivity.isDestroyed() && webView.isAttachedToWindow()
+                    && isTrustedPage(webView.getUrl())) {
+                action.run();
+            }
+        });
+    }
+
+    public static boolean isTrustedPage(String url) {
+        if (url == null) return false;
+        try {
+            URI page = new URI(url);
+            URI allowed = new URI(ApiConstants.SERVER_BASE_URL);
+            String scheme = allowed.getScheme();
+            return allowed.getHost() != null
+                && ("https".equalsIgnoreCase(scheme)
+                    || (!BuildConfig.IS_PRODUCTION && "http".equalsIgnoreCase(scheme)))
+                && scheme.equalsIgnoreCase(page.getScheme())
+                && allowed.getHost().equalsIgnoreCase(page.getHost())
+                && effectivePort(allowed) == effectivePort(page)
+                && page.getRawUserInfo() == null;
+        } catch (URISyntaxException e) {
+            return false;
+        }
+    }
+
+    private static int effectivePort(URI uri) {
+        if (uri.getPort() != -1) return uri.getPort();
+        return "https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80;
+    }
 
     private boolean isInstalled(Context context, String packageName) {
         try {

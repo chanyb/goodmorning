@@ -662,11 +662,14 @@ public class SinglePageActivity extends AppCompatActivity {
         byteArrayOutputStream = new ByteArrayOutputStream();
         resized.compress(Bitmap.CompressFormat.JPEG, 65, byteArrayOutputStream);
         byteArr = byteArrayOutputStream.toByteArray();
-        String base64String = Base64.encodeToString(byteArr, Base64.DEFAULT);
+        // The payload is passed as a JavaScript string literal.
+        String base64String = Base64.encodeToString(byteArr, Base64.NO_WRAP);
 
-        globalViewModel._callFunction.setValue(new Event<>(
-            String.format(Locale.KOREA, "%s('%s')", globalViewModel._callbackForPhoto, base64String)
-        ));
+        mHandler.post(() -> {
+            globalViewModel._callFunction.setValue(new Event<>(
+                String.format(Locale.KOREA, "%s('%s')", globalViewModel._callbackForPhoto, base64String)
+            ));
+        });
 
     }
 
