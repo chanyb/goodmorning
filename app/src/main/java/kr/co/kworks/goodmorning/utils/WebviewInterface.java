@@ -350,7 +350,7 @@ public class WebviewInterface {
             String scheme = allowed.getScheme();
             return allowed.getHost() != null
                 && ("https".equalsIgnoreCase(scheme)
-                    || (!BuildConfig.IS_PRODUCTION && "http".equalsIgnoreCase(scheme)))
+                    || (BuildConfig.DEBUG && "http".equalsIgnoreCase(scheme)))
                 && scheme.equalsIgnoreCase(page.getScheme())
                 && allowed.getHost().equalsIgnoreCase(page.getHost())
                 && effectivePort(allowed) == effectivePort(page)

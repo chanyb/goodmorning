@@ -46,6 +46,7 @@ import java.util.HashMap;
 import java.util.Locale;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import kr.co.kworks.goodmorning.BuildConfig;
 import kr.co.kworks.goodmorning.R;
 import kr.co.kworks.goodmorning.activity.SinglePageActivity;
 import kr.co.kworks.goodmorning.model.business_logic.Alert;
@@ -301,7 +302,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         //webView.getSettings().setDefaultTextEncodingName("utf-8");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            WebView.setWebContentsDebuggingEnabled(true);
+            WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             webView.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);

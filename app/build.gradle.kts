@@ -64,7 +64,6 @@ android {
 
             buildConfigField("String", "DOMAIN", toJavaString(getProperty("OPERATION_DOMAIN")))
             buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", toJavaString(getProperty("GOOGLE_CLIENT_ID_RELEASE")))
-            buildConfigField("Boolean", "IS_PRODUCTION", "true")
             isDebuggable = false
 
             ndk {
@@ -82,7 +81,6 @@ android {
             signingConfig = signingConfigs.findByName("bc")
                 ?: signingConfigs.getByName("debug")
             buildConfigField("String", "DOMAIN", toJavaString(getProperty("DEBUG_DOMAIN")))
-            buildConfigField("Boolean", "IS_PRODUCTION", "false")
         }
 
         create("dev") {
@@ -95,7 +93,6 @@ android {
                 "proguard-rules.pro"
             )
             buildConfigField("String", "DOMAIN", toJavaString(getProperty("DEBUG_DOMAIN")))
-            buildConfigField("Boolean", "IS_PRODUCTION", "false")
         }
 
         create("devnoh") {
@@ -108,7 +105,6 @@ android {
                 "proguard-rules.pro"
             )
             buildConfigField("String", "DOMAIN", toJavaString(getProperty("DEV_NOH_IP")))
-            buildConfigField("Boolean", "IS_PRODUCTION", "false")
         }
 
     }
