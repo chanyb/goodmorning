@@ -58,6 +58,8 @@ import kr.co.kworks.goodmorning.utils.Logger;
 import kr.co.kworks.goodmorning.utils.WebviewInterface;
 import kr.co.kworks.goodmorning.viewmodel.Event;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
+import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.ActionTrigger;
+import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.Visibility;
 import kr.co.kworks.goodmorning.viewmodel.WebviewCommunicationViewModel;
 
 @AndroidEntryPoint
@@ -256,9 +258,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         });
         global._closeChildView.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
-            if (isHandled == null) return;
-            if ("close".equals(isHandled)) closeChildView();
+            if (event.getContentIfNotHandled() == ActionTrigger.REQUESTED) closeChildView();
         });
     }
 
@@ -267,13 +267,13 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             webview.stopLoading();
         }
 
-        global._progress.setValue(new Event<>("gone"));
+        global._progress.setValue(new Event<>(Visibility.GONE));
 
         Alert alert = global.alertContent.getValue();
         if (alert != null) {
             alert.body = "서버의 응답시간이 초과 되었습니다. 잠시후 다시 시도해 주세요.";
             global.alertContent.setValue(alert);
-            global._alert.setValue(new Event<>("visible"));
+            global._alert.setValue(new Event<>(Visibility.VISIBLE));
         }
     };
 
@@ -281,14 +281,14 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         mHandler.removeCallbacks(timeoutRunnable);
         mHandler.postDelayed(timeoutRunnable, 30_000);
         mHandler.post(() -> {
-            global._progress.setValue(new Event<>("visible"));
+            global._progress.setValue(new Event<>(Visibility.VISIBLE));
         });
     }
 
     private void releaseTimeout() {
         mHandler.removeCallbacks(timeoutRunnable);
         mHandler.post(() -> {
-            global._progress.setValue(new Event<>("gone"));
+            global._progress.setValue(new Event<>(Visibility.GONE));
         });
     }
 
@@ -414,7 +414,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         public void onPageStarted(WebView view, final String url, Bitmap favicon) {
             super.onPageStarted(view, url, favicon);
             mHandler.post(() -> {
-                global._progress.setValue(new Event<>("visible"));
+                global._progress.setValue(new Event<>(Visibility.VISIBLE));
             });
             progressDialogOpenTimeMillis = System.currentTimeMillis();
         }
@@ -451,7 +451,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             global._alertConfirmAppFinish = true;
             mHandler.post(() -> {
                 global.alertContent.setValue(alert);
-                global._alert.postValue(new Event<>("visible"));
+                global._alert.postValue(new Event<>(Visibility.VISIBLE));
             });
 
         }
@@ -506,7 +506,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             global._alertConfirmAppFinish = true;
             mHandler.post(() -> {
                 global.alertContent.setValue(alert);
-                global._alert.postValue(new Event<>("visible"));
+                global._alert.postValue(new Event<>(Visibility.VISIBLE));
             });
         }
     }
@@ -574,7 +574,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             mHandler.post(() -> {
                 global.jsResult = result;
                 global.alertContent.postValue(alert);
-                global._alert.postValue(new Event<>("visible"));
+                global._alert.postValue(new Event<>(Visibility.VISIBLE));
             });
             return true;
         }
@@ -586,7 +586,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             mHandler.post(() -> {
                 global.jsResult = result;
                 global.confirmContent.postValue(confirm);
-                global._confirm.postValue(new Event<>("visible"));
+                global._confirm.postValue(new Event<>(Visibility.VISIBLE));
             });
             return true;
         }
@@ -648,7 +648,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             childView = null;
         }
 
-        global._progress.postValue(new Event<>("gone"));
+        global._progress.postValue(new Event<>(Visibility.GONE));
     }
 
     public void showGuide() {

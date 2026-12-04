@@ -13,6 +13,9 @@ import java.util.concurrent.TimeUnit;
 public final class GoogleLoginCallback {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final long VALIDITY_MS = TimeUnit.MINUTES.toMillis(10);
+    private static final String RESULT_JOIN = "JOIN";
+    private static final String RESULT_LOGIN = "LOGIN";
+    private static final String RESULT_REVOKE = "REVOKE";
 
     private GoogleLoginCallback() {}
 
@@ -51,14 +54,14 @@ public final class GoogleLoginCallback {
         String url;
         String tokenParam = "login_token";
         switch (result) {
-            case "JOIN":
+            case RESULT_JOIN:
                 url = ApiConstants.TERMS_URL;
                 tokenParam = "join_token";
                 break;
-            case "LOGIN":
+            case RESULT_LOGIN:
                 url = ApiConstants.LOGIN_COMPLETE_URL;
                 break;
-            case "REVOKE":
+            case RESULT_REVOKE:
                 url = ApiConstants.WITHDRAW_COMPLETE_URL;
                 break;
             default:

@@ -21,7 +21,15 @@ public class GlobalViewModel extends ViewModel {
 
     private final Executor io = Executors.newSingleThreadExecutor();
 
-    public MutableLiveData<Event<String>> _webViewFragment, _popBackStack, _confirm, _alert, _progress, _callFunction, _launchGetContact, _permission, _login, _closeChildView, _naverLogin, _kakaoLogin, _googleLogin;
+    public enum Visibility { VISIBLE, GONE }
+    public enum ActionTrigger { REQUESTED }
+    public enum LoginAction { LOGIN, LOGOUT }
+
+    public MutableLiveData<Event<Visibility>> _webViewFragment, _confirm, _alert, _progress;
+    public MutableLiveData<Event<ActionTrigger>> _popBackStack, _launchGetContact, _permission,
+            _closeChildView, _naverLogin, _kakaoLogin, _googleLogin;
+    public MutableLiveData<Event<LoginAction>> _login;
+    public MutableLiveData<Event<String>> _callFunction;
     public JsResult jsResult;
     public ProgressDialog progressDialog;
     public MutableLiveData<Alert> alertContent;
@@ -78,14 +86,14 @@ public class GlobalViewModel extends ViewModel {
     }
 
     public void naverLogin() {
-        _naverLogin.postValue(new Event<>("start"));
+        _naverLogin.postValue(new Event<>(ActionTrigger.REQUESTED));
     }
 
     public void kakaoLogin() {
-        _kakaoLogin.postValue(new Event<>("start"));
+        _kakaoLogin.postValue(new Event<>(ActionTrigger.REQUESTED));
     }
 
     public void googleLogin() {
-        _googleLogin.postValue(new Event<>("start"));
+        _googleLogin.postValue(new Event<>(ActionTrigger.REQUESTED));
     }
 }

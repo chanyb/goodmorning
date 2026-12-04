@@ -92,6 +92,9 @@ import kr.co.kworks.goodmorning.utils.PermissionUtils;
 import kr.co.kworks.goodmorning.utils.SecurityManager;
 import kr.co.kworks.goodmorning.viewmodel.Event;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
+import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.ActionTrigger;
+import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.LoginAction;
+import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.Visibility;
 
 @AndroidEntryPoint
 public class SinglePageActivity extends AppCompatActivity {
@@ -335,11 +338,11 @@ public class SinglePageActivity extends AppCompatActivity {
     private void observeNavigation() {
         globalViewModel._popBackStack.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
+            ActionTrigger isHandled = event.getContentIfNotHandled();
             if (isHandled == null) {
                 Logger.getInstance().info("handled");
             } else {
-                if (isHandled.equals("back")) {
+                if (isHandled == ActionTrigger.REQUESTED) {
                     if(fragmentManager.getBackStackEntryCount() == 1) {
                         finish();
                     }
@@ -351,10 +354,10 @@ public class SinglePageActivity extends AppCompatActivity {
 
         globalViewModel._webViewFragment.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
+            Visibility isHandled = event.getContentIfNotHandled();
             if (isHandled == null) {
             } else {
-                if (isHandled.equals("visible")) {
+                if (isHandled == Visibility.VISIBLE) {
                     replaceFragment(webViewFragment, "webview");
                 }
             }
@@ -364,10 +367,10 @@ public class SinglePageActivity extends AppCompatActivity {
     private void observeDialogs() {
         globalViewModel._confirm.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
+            Visibility isHandled = event.getContentIfNotHandled();
             if (isHandled == null) {
             } else {
-                if (isHandled.equals("visible")) {
+                if (isHandled == Visibility.VISIBLE) {
                     binding.confirmDialog.loDialog.setVisibility(View.VISIBLE);
                 }
             }
@@ -375,10 +378,10 @@ public class SinglePageActivity extends AppCompatActivity {
 
         globalViewModel._alert.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
+            Visibility isHandled = event.getContentIfNotHandled();
             if (isHandled == null) {
             } else {
-                if (isHandled.equals("visible")) {
+                if (isHandled == Visibility.VISIBLE) {
                     binding.alertDialog.loDialog.setVisibility(View.VISIBLE);
                 }
             }
@@ -386,12 +389,12 @@ public class SinglePageActivity extends AppCompatActivity {
 
         globalViewModel._progress.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
+            Visibility isHandled = event.getContentIfNotHandled();
             if (isHandled == null) {
             } else {
-                if (isHandled.equals("visible")) {
+                if (isHandled == Visibility.VISIBLE) {
                     binding.progressDialog.loDialog.setVisibility(View.VISIBLE);
-                } else if (isHandled.equals("gone")) {
+                } else if (isHandled == Visibility.GONE) {
                     binding.progressDialog.loDialog.setVisibility(View.GONE);
                     globalViewModel.progressDialog.progress = 0;
                 }
@@ -422,17 +425,17 @@ public class SinglePageActivity extends AppCompatActivity {
     private void observePermissions() {
         globalViewModel._launchGetContact.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
+            ActionTrigger isHandled = event.getContentIfNotHandled();
             if (isHandled == null) return;
             launchContactLauncher();
         });
 
         globalViewModel._permission.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
+            ActionTrigger isHandled = event.getContentIfNotHandled();
             if (isHandled == null) return;
 
-            if (isHandled.equals("start")) {
+            if (isHandled == ActionTrigger.REQUESTED) {
                 if (!PermissionUtils.requestRuntimePermissions(this)) {
                     if (!PermissionUtils.requestBackgroundLocation(this)) {
                         if (!PermissionUtils.requestNotificationListenerPermission(this)) {
@@ -440,8 +443,6 @@ public class SinglePageActivity extends AppCompatActivity {
                         }
                     }
                 }
-            } else if (isHandled.equals("done")) {
-
             }
         });
     }
@@ -449,13 +450,13 @@ public class SinglePageActivity extends AppCompatActivity {
     private void observeLogin() {
         globalViewModel._login.observe(this, event -> {
             if (event==null) return;
-            String isHandled = event.getContentIfNotHandled();
+            LoginAction isHandled = event.getContentIfNotHandled();
             if (isHandled == null) return;
 
-            if (isHandled.equals("login")) {
+            if (isHandled == LoginAction.LOGIN) {
                 database.setLogin(true);
                 startForeground();
-            } else if (isHandled.equals("logout")) {
+            } else if (isHandled == LoginAction.LOGOUT) {
                 database.setLogin(false);
                 if (isServiceRunning(this)) {
                     Intent serviceIntent = new Intent(this, GoodmorningService.class);
@@ -467,10 +468,10 @@ public class SinglePageActivity extends AppCompatActivity {
 
         globalViewModel._naverLogin.observe(this, event -> {
             if (event == null) return;
-            String isHandled = event.getContentIfNotHandled();
+            ActionTrigger isHandled = event.getContentIfNotHandled();
             if (isHandled == null) return;
 
-            if (isHandled.equals("start")) {
+            if (isHandled == ActionTrigger.REQUESTED) {
                 naverLogin();
             }
         });
@@ -480,10 +481,10 @@ public class SinglePageActivity extends AppCompatActivity {
                 Logger.getInstance().info("social_login", "_kakao_login event is null");
                 return;
             }
-            String isHandled = event.getContentIfNotHandled();
+            ActionTrigger isHandled = event.getContentIfNotHandled();
             if (isHandled == null) return;
 
-            if (isHandled.equals("start")) {
+            if (isHandled == ActionTrigger.REQUESTED) {
                 kakaoLogin();
             }
         });
@@ -492,10 +493,10 @@ public class SinglePageActivity extends AppCompatActivity {
                 Logger.getInstance().info("social_login", "googleLogin event is null");
                 return;
             }
-            String isHandled = event.getContentIfNotHandled();
+            ActionTrigger isHandled = event.getContentIfNotHandled();
             if (isHandled == null) return;
 
-            if (isHandled.equals("start")) {
+            if (isHandled == ActionTrigger.REQUESTED) {
                 googleLogin();
             }
         });
@@ -568,7 +569,7 @@ public class SinglePageActivity extends AppCompatActivity {
             binding.alertDialog.loDialog.setVisibility(View.GONE);
             if (isPassAppError(binding.alertDialog.txtBody.getText().toString())) {
                 // WebviewFragment로 알림 필요
-                globalViewModel._closeChildView.postValue(new Event<>("close"));
+                globalViewModel._closeChildView.postValue(new Event<>(ActionTrigger.REQUESTED));
             }
 
             if (globalViewModel._alertConfirmAppFinish) finish();
@@ -601,7 +602,7 @@ public class SinglePageActivity extends AppCompatActivity {
     }
 
     private void setFirstFragment() {
-        globalViewModel._webViewFragment.postValue(new Event<>("visible"));
+        globalViewModel._webViewFragment.postValue(new Event<>(Visibility.VISIBLE));
     }
 
     public void setOnKeyBackPressedListener(onBackPressedListener listener) {

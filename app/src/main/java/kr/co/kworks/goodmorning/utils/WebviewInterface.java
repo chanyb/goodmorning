@@ -22,6 +22,9 @@ import kr.co.kworks.goodmorning.BuildConfig;
 import kr.co.kworks.goodmorning.activity.SinglePageActivity;
 import kr.co.kworks.goodmorning.viewmodel.Event;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
+import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.ActionTrigger;
+import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.LoginAction;
+import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.Visibility;
 
 
 public class WebviewInterface {
@@ -48,7 +51,7 @@ public class WebviewInterface {
 
     private void handleDoOpenProgress(String msg) {
         mActivity.runOnUiThread(() -> {
-            global._progress.setValue(new Event<>("visible"));
+            global._progress.setValue(new Event<>(Visibility.VISIBLE));
             global._progressText1.setValue("");
             global._progressText2.setValue(msg);
         });
@@ -62,7 +65,7 @@ public class WebviewInterface {
 
     private void handleDoCloseProgress() {
         mActivity.runOnUiThread(() -> {
-            global._progress.setValue(new Event<>("gone"));
+            global._progress.setValue(new Event<>(Visibility.GONE));
         });
     }
 
@@ -142,7 +145,7 @@ public class WebviewInterface {
         global._callbackForContact = callback;
         Logger.getInstance().info("doGetContact()");
         mActivity.runOnUiThread(() -> {
-            global._launchGetContact.setValue(new Event<>("launch"));
+            global._launchGetContact.setValue(new Event<>(ActionTrigger.REQUESTED));
         });
     }
 
@@ -155,7 +158,7 @@ public class WebviewInterface {
     private void handleDoGetPermission() {
         Logger.getInstance().info("doGetPermission()");
         mActivity.runOnUiThread(() -> {
-            global._permission.setValue(new Event<>("start"));
+            global._permission.setValue(new Event<>(ActionTrigger.REQUESTED));
         });
     }
 
@@ -168,7 +171,7 @@ public class WebviewInterface {
     private void handleDoSetLogin(boolean bool) {
         Logger.getInstance().info("loginSuccess()");
         mActivity.runOnUiThread(() -> {
-            global._login.setValue(new Event<>(bool ? "login":"logout"));
+            global._login.setValue(new Event<>(bool ? LoginAction.LOGIN : LoginAction.LOGOUT));
         });
     }
 
