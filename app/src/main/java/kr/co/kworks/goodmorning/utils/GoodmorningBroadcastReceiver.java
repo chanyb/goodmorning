@@ -125,7 +125,7 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
                 double duration = (end - start) / 1000f;
 
                 Unlock unlock = new Unlock();
-                unlock.type = 2;
+                unlock.type = Unlock.TYPE_CALL;
                 unlock.etc = String.format(Locale.KOREA, "%.3f", duration);
                 database.insert(Column.UNLOCK, unlock.getContentValues());
             }

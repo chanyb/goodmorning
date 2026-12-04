@@ -13,6 +13,7 @@ import java.util.Map;
 import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import kr.co.kworks.goodmorning.model.business_logic.Unlock;
 
 @AndroidEntryPoint
 public class AlarmNotificationListener extends NotificationListenerService {
@@ -65,7 +66,7 @@ public class AlarmNotificationListener extends NotificationListenerService {
             try {
                 ContentValues cv = new ContentValues();
                 cv.put(Column.UNLOCK_DATETIME, calendarHandler.getCurrentDatetimeString());
-                cv.put(Column.UNLOCK_TYPE, 3);
+                cv.put(Column.UNLOCK_TYPE, Unlock.TYPE_ALARM);
                 cv.put(Column.UNLOCK_ETC, String.format(Locale.KOREA, "%.3f", duration));
                 database.insert(Column.UNLOCK, cv);
                 Logger.getInstance().info(String.format(Locale.KOREA, "alarm end confirm: %.3f", duration));

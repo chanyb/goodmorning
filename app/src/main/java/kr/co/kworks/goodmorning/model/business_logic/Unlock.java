@@ -6,6 +6,10 @@ import kr.co.kworks.goodmorning.utils.CalendarHandler;
 import kr.co.kworks.goodmorning.utils.Column;
 
 public class Unlock {
+    public static final int TYPE_UNLOCK = 1;
+    public static final int TYPE_CALL = 2;
+    public static final int TYPE_ALARM = 3;
+
     public String datetime;
     public int type;
     public int submit;
@@ -14,7 +18,7 @@ public class Unlock {
     public Unlock() {
         CalendarHandler calendarHandler = new CalendarHandler();
         datetime = calendarHandler.getCurrentDatetimeString();
-        type = 1;
+        type = TYPE_UNLOCK;
         submit = 0;
     }
 

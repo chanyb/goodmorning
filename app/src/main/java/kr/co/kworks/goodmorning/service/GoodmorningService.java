@@ -170,7 +170,7 @@ public class GoodmorningService extends LifecycleService {
             UnlockRequest request = new UnlockRequest();
             request.token = securityManager.encAES(token);
             request.datetime = unlock.datetime;
-            request.etc = unlock.type == 1 ? unlock.datetime : unlock.etc;
+            request.etc = unlock.type == Unlock.TYPE_UNLOCK ? unlock.datetime : unlock.etc;
             request.type = String.valueOf(unlock.type);
 
             serverRepository.unlock(
