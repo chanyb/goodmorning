@@ -22,6 +22,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.inject.Inject;
 
@@ -49,6 +50,7 @@ public class GoodmorningService extends LifecycleService {
     private GoodmorningBroadcastReceiver goodmorningBroadcastReceiver;
     private ScheduledExecutorService executor;
     private ScheduledFuture<?> unLockDataScheduled, reportLocScheduled;
+    private final AtomicBoolean unlockInFlight = new AtomicBoolean();
     private Handler mHandler;
     @Inject Database database;
     private boolean databaseReady;
@@ -144,48 +146,8 @@ public class GoodmorningService extends LifecycleService {
     private void startScheduled() {
         stopUnLockDataScheduled();
         stopReportLocScheduled();
-        unLockDataScheduled = executor.scheduleWithFixedDelay(() -> {
-            Unlock unlock = database.getUnlockInfo();
-            String token = database.getAppToken();
-            if(unlock == null || token == null || token.isEmpty()) return;
-            UnlockRequest unlockRequest = new UnlockRequest();
-            try {
-                unlockRequest.token = securityManager.encAES(token);
-            } catch (Exception e) {
-                Logger.getInstance().error("securityManager", "encAes", e);
-                return;
-            }
-
-            try {
-                unlockRequest.datetime = unlock.datetime;
-                unlockRequest.etc = unlock.etc;
-                unlockRequest.type = String.valueOf(unlock.type);
-
-                if(unlock.type == 1) {
-                    unlockRequest.etc = unlock.datetime;
-                }
-
-                serverRepository.unlock(
-                    unlockRequest,
-                    unlockResponseResponse -> {
-                        if (!unlockResponseResponse.isSuccessful()) return;
-                        if (unlockResponseResponse.body() == null) return;
-                        if (unlockResponseResponse.body().result.equals("200")) {
-                            ContentValues whereCv = new ContentValues();
-                            whereCv.put(Column.unlock_datetime, unlock.datetime);
-                            unlock.submit = 1;
-                            database.update(Column.unlock, unlock.getContentValues(), whereCv);
-                        }
-                    },
-                    throwable -> {
-                        Logger.getInstance().error("unlockRequest", throwable);
-                    }
-                );
-            } catch(Exception e) {
-                Logger.getInstance().error("service", "exception", e);
-            }
-
-        },1000, 1000, TimeUnit.MILLISECONDS);
+        unLockDataScheduled = executor.scheduleWithFixedDelay(
+            this::submitNextUnlock, 1000, 1000, TimeUnit.MILLISECONDS);
 
         reportLocScheduled = executor.scheduleWithFixedDelay(() -> {
             if (lastLocation == null) return;
@@ -193,6 +155,56 @@ public class GoodmorningService extends LifecycleService {
         },1000, 1000*60*5, TimeUnit.MILLISECONDS);
     }
 
+
+    private void submitNextUnlock() {
+        if (!unlockInFlight.compareAndSet(false, true)) return;
+
+        boolean requestEnqueued = false;
+        try {
+            Unlock unlock = database.getUnlockInfo();
+            if (unlock == null) return;
+
+            String token = database.getAppToken();
+            if (token == null || token.isEmpty()) return;
+
+            UnlockRequest request = new UnlockRequest();
+            request.token = securityManager.encAES(token);
+            request.datetime = unlock.datetime;
+            request.etc = unlock.type == 1 ? unlock.datetime : unlock.etc;
+            request.type = String.valueOf(unlock.type);
+
+            serverRepository.unlock(
+                request,
+                response -> {
+                    try {
+                        if (response.isSuccessful() && response.body() != null
+                                && "200".equals(response.body().result)) {
+                            ContentValues where = new ContentValues();
+                            where.put(Column.unlock_datetime, unlock.datetime);
+                            unlock.submit = 1;
+                            database.update(Column.unlock, unlock.getContentValues(), where);
+                        }
+                    } catch (Exception e) {
+                        Logger.getInstance().error("Could not mark unlock as submitted", e);
+                    } finally {
+                        unlockInFlight.set(false);
+                    }
+                },
+                throwable -> {
+                    try {
+                        Logger.getInstance().error("unlockRequest", throwable);
+                    } finally {
+                        unlockInFlight.set(false);
+                    }
+                }
+            );
+            requestEnqueued = true;
+        } catch (Exception e) {
+            Logger.getInstance().error("Could not start unlock request", e);
+        } finally {
+            if (!requestEnqueued) unlockInFlight.set(false);
+        }
+    }
 
     private void registerBroadcastReceiver() {
         IntentFilter intentFilter = new IntentFilter();
