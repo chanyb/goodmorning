@@ -71,8 +71,7 @@ public class FCMManager extends FirebaseMessagingService {
             }
 
             if (title == null) {
-                title = "타이틀";
-                body = "바디";
+                return;
             }
 
             Intent intent = new Intent(this, IntroActivity.class);
