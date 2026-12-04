@@ -181,7 +181,6 @@ public class SinglePageActivity extends AppCompatActivity {
             startForeground();
         }
         updateFileVersionCheck();
-//        test();
     }
 
     @Override
@@ -654,12 +653,6 @@ public class SinglePageActivity extends AppCompatActivity {
         return false;
     }
 
-    private void test() {
-        testScheduled = executor.schedule(() -> {
-            globalViewModel._permission.postValue(new Event<>("start"));
-        }, 10_000, TimeUnit.MILLISECONDS);
-    }
-
     private void sendImage(Uri uri) {
         if (uri == null) return;
         Bitmap image = GlobalApplication.getContext().getBitmapFromUri(uri);
@@ -746,7 +739,7 @@ public class SinglePageActivity extends AppCompatActivity {
                 if (token != null) {
                     Logger.getInstance().info("social_login", "kakaoLogin token: " + token.getAccessToken());
                 }
-                
+
                 try {
                     String accessToken = securityManager.encAES(token.getAccessToken());
                     globalViewModel._callFunction.setValue(new Event<>(
