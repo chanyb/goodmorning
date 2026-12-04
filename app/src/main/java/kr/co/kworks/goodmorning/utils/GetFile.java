@@ -10,6 +10,7 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -32,7 +33,7 @@ public class GetFile {
             HttpURLConnection conn = (HttpURLConnection) Downloadurl.openConnection();
             conn.setConnectTimeout(HTTP_CONNECTION_TIMEOUT * 1000);
             conn.setReadTimeout(HTTP_CONNECTION_TIMEOUT * 1000);
-            BufferedReader in = new BufferedReader(new InputStreamReader((InputStream) conn.getInputStream(), "UTF-8"));
+            BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             // 임시 폴더에 다운받음
             FileOutputStream fos = new FileOutputStream(sSavePath + "/" + FileName);
 
@@ -40,7 +41,7 @@ public class GetFile {
             String inputLine;
             while ((inputLine = in.readLine()) != null) {
                 String data = inputLine + "\r\n";
-                contentInBytes = data.getBytes();
+                contentInBytes = data.getBytes(StandardCharsets.UTF_8);
                 fos.write(contentInBytes);
             }
             fos.flush();
@@ -142,7 +143,7 @@ public class GetFile {
         }
 
         try {
-            reader = new InputStreamReader(new FileInputStream(filePath), "UTF-8");
+            reader = new InputStreamReader(new FileInputStream(filePath), StandardCharsets.UTF_8);
             bufferedReader = new BufferedReader(reader, 8*1024); // 8KB
             String line;
             while ((line = bufferedReader.readLine()) != null) {

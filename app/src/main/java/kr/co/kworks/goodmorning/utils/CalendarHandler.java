@@ -5,6 +5,7 @@ import android.os.SystemClock;
 import java.time.Instant;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 import java.util.TimeZone;
 
 public class CalendarHandler {
@@ -40,7 +41,7 @@ public class CalendarHandler {
     }
 
     public Calendar convertToCalendar(String sDatetime) {
-        Calendar calendar = Calendar.getInstance();
+        Calendar calendar = getKstCalendar();
 
         int year = Integer.parseInt(sDatetime.substring(0, 4));
         int month = Integer.parseInt(sDatetime.substring(4, 6)) - 1;
@@ -67,12 +68,12 @@ public class CalendarHandler {
     }
 
     /**
-     * add seconds to Calendar.getInstance()
+     * Add seconds to the current Korea Standard Time calendar.
      * @param seconds
      * @return
      */
     public Calendar getCalendarAfter(int seconds) {
-        Calendar calendar = Calendar.getInstance();
+        Calendar calendar = getKstCalendar();
         calendar.add(Calendar.SECOND, seconds);
         calendar.set(Calendar.MILLISECOND, 0);
         return calendar;
@@ -86,7 +87,7 @@ public class CalendarHandler {
     }
 
     public String getCurrentDatetimeString() {
-        return convertToStringDatetime(Calendar.getInstance());
+        return convertToStringDatetime(getKstCalendar());
     }
 
     public long elapsedTimeToCurrentTimeMillis(long elapsedTimeNanos) {
@@ -104,7 +105,7 @@ public class CalendarHandler {
     }
 
     public String getDatetimeStringFromTimeMillis(long timeMillis) {
-        Calendar calendar = Calendar.getInstance();
+        Calendar calendar = getKstCalendar();
         calendar.setTimeInMillis(timeMillis);
         return convertToStringDatetime(calendar);
     }
@@ -143,21 +144,21 @@ public class CalendarHandler {
     }
 
     public Calendar getUtcCalendar() {
-        return Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        return Calendar.getInstance(TimeZone.getTimeZone("UTC"), Locale.ROOT);
     }
 
     public Calendar getKstCalendar() {
-        return Calendar.getInstance(TimeZone.getTimeZone("Asia/Seoul"));
+        return Calendar.getInstance(TimeZone.getTimeZone("Asia/Seoul"), Locale.ROOT);
     }
 
     public Calendar convertUtcCalendarFromKstCalendar(Calendar kstCalendar) {
-        Calendar utcCalendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        Calendar utcCalendar = getUtcCalendar();
         utcCalendar.setTimeInMillis(kstCalendar.getTimeInMillis());
         return utcCalendar;
     }
 
     public Calendar convertKstCalendarFromUtcCalendar(Calendar utcCalendar) {
-        Calendar kstCalendar = Calendar.getInstance(TimeZone.getTimeZone("Asia/Seoul"));
+        Calendar kstCalendar = getKstCalendar();
         kstCalendar.setTimeInMillis(utcCalendar.getTimeInMillis());
         return kstCalendar;
     }
@@ -170,7 +171,7 @@ public class CalendarHandler {
     public Calendar convertCalendarFromUtcTimeString(String utcTimeString) {
         Instant instant = Instant.parse(utcTimeString);
         Date date = Date.from(instant);
-        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        Calendar calendar = getUtcCalendar();
         calendar.setTime(date);
         return calendar;
     }

@@ -10,7 +10,6 @@ import android.os.BatteryManager;
 import android.os.Build;
 import android.telephony.TelephonyManager;
 
-import java.util.Calendar;
 import java.util.Locale;
 
 import dagger.hilt.EntryPoint;
@@ -29,7 +28,6 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
     }
 
     private CalendarHandler calendarHandler;
-    private Calendar lastScreenTime;
 
     public GoodmorningBroadcastReceiver() {
         calendarHandler = new CalendarHandler();
@@ -74,7 +72,6 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
         lockScreenIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
         lockScreenIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         lockScreenIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        lastScreenTime = Calendar.getInstance();
 
         try {
 //                    mHandler.postDelayed(() -> {
@@ -114,14 +111,14 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
                 // 통화 시작
                 Logger.getInstance().info("EXTRA_STATE_OFFHOOK");
                 setIsHook(context, true);
-                setOffHookTimeInMillis(context, Calendar.getInstance().getTimeInMillis());
+                setOffHookTimeInMillis(context, System.currentTimeMillis());
             } else if (TelephonyManager.EXTRA_STATE_IDLE.equals(state)) {
                 // 통화 종료
                 if (!getIsHook(context)) return;
                 setIsHook(context, false);
 
                 Logger.getInstance().info("EXTRA_STATE_IDLE");
-                long end = Calendar.getInstance().getTimeInMillis();
+                long end = System.currentTimeMillis();
                 long start = getOffHookTimeInMillis(context);
 
                 if(start == -1L) return;

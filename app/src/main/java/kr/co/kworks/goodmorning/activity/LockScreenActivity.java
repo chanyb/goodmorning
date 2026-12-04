@@ -203,7 +203,7 @@ public class LockScreenActivity extends AppCompatActivity {
     }
 
     private void setCurrentDatetime() {
-        Calendar current = Calendar.getInstance();
+        Calendar current = calendarHandler.getKstCalendar();
         mHandler.post(() -> {
             binding.txtTime.setText(String.format(Locale.KOREA, "%s%d:%s%d",
                 calendarHandler.getHourOf24(current) < 10 ? "0":"",

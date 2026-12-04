@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -234,7 +235,7 @@ public class Utils {
             String sFolder;
 
             TimeZone tz = TimeZone.getTimeZone("Asia/Seoul");
-            Locale currentLocale = new Locale("KOREAN", "KOREA");
+            Locale currentLocale = Locale.KOREA;
 
             SimpleDateFormat dFormat = new SimpleDateFormat("yyyyMMdd", currentLocale);
             dFormat.setTimeZone(tz);
@@ -268,7 +269,7 @@ public class Utils {
             PrintStream ps = null;
             try {
                 fos = new FileOutputStream(FileName, true);
-                ps = new PrintStream(fos);
+                ps = new PrintStream(fos, false, StandardCharsets.UTF_8.name());
                 ps.println(formattedDate);
                 System.out.println(formattedDate);
                 Logger.getInstance().info("utils", formattedDate);
@@ -291,7 +292,7 @@ public class Utils {
             String sFolder;
 
             TimeZone tz = TimeZone.getTimeZone("Asia/Seoul");
-            Locale currentLocale = new Locale("KOREAN", "KOREA");
+            Locale currentLocale = Locale.KOREA;
 
             SimpleDateFormat dFormat = new SimpleDateFormat("yyyyMMdd", currentLocale);
             dFormat.setTimeZone(tz);
@@ -315,8 +316,8 @@ public class Utils {
             if (!desti.exists()) {
                 desti.mkdirs();
             }
-            try {
-                PrintStream ps = new PrintStream(new FileOutputStream(FileName, true));
+            try (PrintStream ps = new PrintStream(new FileOutputStream(FileName, true),
+                    false, StandardCharsets.UTF_8.name())) {
                 ps.println(formattedDate);
                 System.out.println(formattedDate);
             } catch (Exception ex) {

@@ -40,7 +40,6 @@ import java.net.URISyntaxException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Locale;
 
@@ -80,7 +79,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
     private long backKeyPressedTime = 0;
     private Toast toast;
     private OnBackPressedCallback backPressedCallback;
-    private Calendar progressDialogOpenTime;
+    private long progressDialogOpenTimeMillis;
 
     public WebviewFragment() {
         // FragmentManager가 상태를 복원할 때 사용하는 public 기본 생성자입니다.
@@ -417,17 +416,16 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             mHandler.post(() -> {
                 global._progress.setValue(new Event<>("visible"));
             });
-            progressDialogOpenTime = Calendar.getInstance();
+            progressDialogOpenTimeMillis = System.currentTimeMillis();
         }
 
         // 로딩이 완료됬을 때 한번 호출
         @Override
         public void onPageFinished(WebView view, final String url) {
             super.onPageFinished(view, url);
-            Calendar progressDialogCloseTime = Calendar.getInstance();
-            long diffMiliis = progressDialogCloseTime.getTimeInMillis() - progressDialogOpenTime.getTimeInMillis();
-            if (diffMiliis < 1000L) {
-                long lastMillis = 1000L - diffMiliis;
+            long diffMillis = System.currentTimeMillis() - progressDialogOpenTimeMillis;
+            if (diffMillis < 1000L) {
+                long lastMillis = 1000L - diffMillis;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                     mHandler.postDelayed(WebviewFragment.this::releaseTimeout, lastMillis);
                 }
