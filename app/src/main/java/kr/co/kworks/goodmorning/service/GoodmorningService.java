@@ -33,6 +33,7 @@ import kr.co.kworks.goodmorning.model.business_logic.Unlock;
 import kr.co.kworks.goodmorning.model.repository.ServerRepository;
 import kr.co.kworks.goodmorning.model.request.ReportLocRequest;
 import kr.co.kworks.goodmorning.model.request.UnlockRequest;
+import kr.co.kworks.goodmorning.model.response.UnlockResponse;
 import kr.co.kworks.goodmorning.utils.CalendarHandler;
 import kr.co.kworks.goodmorning.utils.Column;
 import kr.co.kworks.goodmorning.utils.Database;
@@ -178,7 +179,7 @@ public class GoodmorningService extends LifecycleService {
                 response -> {
                     try {
                         if (response.isSuccessful() && response.body() != null
-                                && "200".equals(response.body().result)) {
+                                && UnlockResponse.RESULT_CODE_SUCCESS.equals(response.body().result)) {
                             ContentValues where = new ContentValues();
                             where.put(Column.UNLOCK_DATETIME, unlock.datetime);
                             unlock.submit = 1;
