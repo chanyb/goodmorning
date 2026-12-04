@@ -26,14 +26,13 @@ import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
-import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.credentials.Credential;
@@ -65,6 +64,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
+
+import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
@@ -127,7 +128,8 @@ public class SinglePageActivity extends AppCompatActivity {
 
     private onBackPressedListener mOnBackPressedListener;
 
-    private Database database;
+    @Inject Database database;
+    private boolean databaseReady;
 
     private ActivityResultLauncher<Intent> naverLoginLauncher;
     private CredentialManager credentialManager;
@@ -155,13 +157,11 @@ public class SinglePageActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this, R.layout.activity_single_page);
-        database = new Database();
         try {
             database.getWritableDatabase();
+            databaseReady = true;
         } catch (SQLiteException e) {
             Logger.getInstance().error("Database initialization failed", e);
-            database.close();
-            database = null;
             Toast.makeText(this, R.string.database_initialization_failed, Toast.LENGTH_LONG).show();
             finish();
             return;
@@ -175,7 +175,7 @@ public class SinglePageActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (database == null) return;
+        if (!databaseReady) return;
         registerBroadcastReceiver();
         startAllScheduled();
         if (database.isLogin()) {
@@ -188,7 +188,7 @@ public class SinglePageActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        if (database == null) return;
+        if (!databaseReady) return;
         unregisterBroadcastReceiver();
         release();
     }

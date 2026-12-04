@@ -10,7 +10,14 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
+import javax.inject.Inject;
+
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class AlarmNotificationListener extends NotificationListenerService {
+
+    @Inject Database database;
 
     private boolean isClockNotification;
     private final Map<String, Long> ringingMap = new HashMap<>();
@@ -56,7 +63,6 @@ public class AlarmNotificationListener extends NotificationListenerService {
             Logger.getInstance().info("ALARM", "alarm ended: " + key + ", durationSec=" + duration);
 
             try {
-                Database database = new Database();
                 ContentValues cv = new ContentValues();
                 cv.put(Column.unlock_datetime, calendarHandler.getCurrentDatetimeString());
                 cv.put(Column.unlock_type, 3);

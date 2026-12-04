@@ -11,24 +11,29 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.telephony.TelephonyManager;
-import android.widget.Toast;
-
-import androidx.lifecycle.MutableLiveData;
 
 import java.util.Calendar;
 import java.util.Locale;
 
+import dagger.hilt.EntryPoint;
+import dagger.hilt.InstallIn;
+import dagger.hilt.android.EntryPointAccessors;
+import dagger.hilt.components.SingletonComponent;
 import kr.co.kworks.goodmorning.activity.LockScreenActivity;
 import kr.co.kworks.goodmorning.model.business_logic.Unlock;
 import kr.co.kworks.goodmorning.service.GoodmorningService;
 
 public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
-    private Database database;
+    @EntryPoint
+    @InstallIn(SingletonComponent.class)
+    public interface DatabaseEntryPoint {
+        Database database();
+    }
+
     private CalendarHandler calendarHandler;
     private Calendar lastScreenTime;
 
     public GoodmorningBroadcastReceiver() {
-        database = new Database();
         calendarHandler = new CalendarHandler();
     }
 
@@ -37,6 +42,7 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
         String action = intent.getAction();
         Handler mHandler = new Handler(Looper.getMainLooper());
         if (action == null) return;
+        Database database = EntryPointAccessors.fromApplication(context, DatabaseEntryPoint.class).database();
 
         switch (action) {
             case Intent.ACTION_SCREEN_OFF -> {

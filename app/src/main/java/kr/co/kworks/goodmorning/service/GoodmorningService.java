@@ -50,7 +50,8 @@ public class GoodmorningService extends LifecycleService {
     private ScheduledExecutorService executor;
     private ScheduledFuture<?> unLockDataScheduled, reportLocScheduled;
     private Handler mHandler;
-    private Database database;
+    @Inject Database database;
+    private boolean databaseReady;
     private SecurityManager securityManager;
 
     private LocationManagerHandler locationManagerHandler;
@@ -65,13 +66,11 @@ public class GoodmorningService extends LifecycleService {
     @Override
     public void onCreate() {
         super.onCreate();
-        database = new Database();
         try {
             database.getWritableDatabase();
+            databaseReady = true;
         } catch (SQLiteException e) {
             Logger.getInstance().error("Database initialization failed", e);
-            database.close();
-            database = null;
             return;
         }
         init();
@@ -82,7 +81,7 @@ public class GoodmorningService extends LifecycleService {
     public int onStartCommand(Intent    intent, int flags, int startId) {
         super.onStartCommand(intent, flags, startId);
         generateForegroundNotification();
-        if (database == null) {
+        if (!databaseReady) {
             stopSelf(startId);
             return START_NOT_STICKY;
         }
@@ -92,7 +91,7 @@ public class GoodmorningService extends LifecycleService {
 
     @Override
     public void onDestroy() {
-        if (database != null) release();
+        release();
         stopForeground(Service.STOP_FOREGROUND_REMOVE);
         super.onDestroy();
     }

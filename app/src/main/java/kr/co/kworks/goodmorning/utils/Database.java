@@ -1,6 +1,7 @@
 package kr.co.kworks.goodmorning.utils;
 
 import android.content.ContentValues;
+import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
@@ -12,15 +13,21 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import dagger.hilt.android.qualifiers.ApplicationContext;
 import kr.co.kworks.goodmorning.model.business_logic.Unlock;
 
+@Singleton
 public class Database extends SQLiteOpenHelper {
     private static final String DB_NAME = "forest_vehicle.db";
     // Version 8 exists in the project history. Repair those databases too.
     private static final int DB_VERSION = 7;
 
-    public Database() {
-        super(GlobalApplication.getContext(), DB_NAME, null, DB_VERSION);
+    @Inject
+    public Database(@ApplicationContext Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
     }
 
     @Override

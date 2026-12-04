@@ -32,10 +32,10 @@ public class WebviewInterface {
     private SecurityManager securityManager;
 
 
-    public WebviewInterface(Activity activity, WebView webView) {
+    public WebviewInterface(Activity activity, WebView webView, Database database) {
         this.webView = webView;
         mActivity = activity;
-        db = new Database();
+        db = database;
         global = new ViewModelProvider((ViewModelStoreOwner) activity).get(GlobalViewModel.class);
         securityManager = new SecurityManager(activity);
     }

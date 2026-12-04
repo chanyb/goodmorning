@@ -45,6 +45,8 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Locale;
 
+import javax.inject.Inject;
+
 import dagger.hilt.android.AndroidEntryPoint;
 import kr.co.kworks.goodmorning.BuildConfig;
 import kr.co.kworks.goodmorning.R;
@@ -52,6 +54,7 @@ import kr.co.kworks.goodmorning.activity.SinglePageActivity;
 import kr.co.kworks.goodmorning.model.business_logic.Alert;
 import kr.co.kworks.goodmorning.model.business_logic.Confirm;
 import kr.co.kworks.goodmorning.utils.ApiConstants;
+import kr.co.kworks.goodmorning.utils.Database;
 import kr.co.kworks.goodmorning.utils.GoogleLoginCallback;
 import kr.co.kworks.goodmorning.utils.Logger;
 import kr.co.kworks.goodmorning.utils.WebviewInterface;
@@ -63,6 +66,8 @@ import kr.co.kworks.goodmorning.viewmodel.WebviewCommunicationViewModel;
 public class WebviewFragment extends Fragment implements SinglePageActivity.onBackPressedListener {
     private static final String ARG_URL = "arg_url";
     private static final String ARG_POST_DATA = "arg_post_data";
+
+    @Inject Database database;
 
     private WebView webview, childView;
     private SecurityManager securityManager;
@@ -318,7 +323,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         } else {
             webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
         }
-        webView.addJavascriptInterface(new WebviewInterface(getActivity(), webView), "HybridApp");
+        webView.addJavascriptInterface(new WebviewInterface(getActivity(), webView, database), "HybridApp");
 
         webView.clearCache(true);
         webView.clearHistory();

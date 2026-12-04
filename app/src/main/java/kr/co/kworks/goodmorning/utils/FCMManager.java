@@ -21,20 +21,8 @@ import kr.co.kworks.goodmorning.activity.IntroActivity;
 
 public class FCMManager extends FirebaseMessagingService {
     public static final String CHANNEL_ID = "fcm_channel";
-    Context context;
 
-    private Database database;
-
-    public FCMManager() {
-        database = new Database();
-    }
-
-    public FCMManager(Context context) {
-        this.context = context;
-        subscribeToTopic("goodmorning");
-    }
-
-    public void getToken() {
+    public static void getToken(Database database) {
         FirebaseMessaging.getInstance().getToken()
                 .addOnCompleteListener(new OnCompleteListener<String>() {
                     @Override

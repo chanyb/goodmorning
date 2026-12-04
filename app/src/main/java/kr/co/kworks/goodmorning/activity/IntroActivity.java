@@ -40,6 +40,9 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import javax.inject.Inject;
+
+import dagger.hilt.android.AndroidEntryPoint;
 import kr.co.kworks.goodmorning.BuildConfig;
 import kr.co.kworks.goodmorning.R;
 import kr.co.kworks.goodmorning.databinding.ActivityIntroBinding;
@@ -56,7 +59,9 @@ import kr.co.kworks.goodmorning.utils.Utils;
 /**
  * 채널생성 -> nextPage
  */
+@AndroidEntryPoint
 public class IntroActivity extends AppCompatActivity {
+    @Inject Database database;
     private AtomicBoolean out;
     private Context mContext;
     private Handler mHandler;
@@ -144,8 +149,7 @@ public class IntroActivity extends AppCompatActivity {
             finish();
             return;
         }
-        FCMManager fcmManager = new FCMManager();
-        fcmManager.getToken();
+        FCMManager.getToken(database);
     }
 
     private void initFragment() {
@@ -155,10 +159,8 @@ public class IntroActivity extends AppCompatActivity {
     }
 
     private void initDatabase() {
-        try (Database db = new Database()) {
-            db.getWritableDatabase();
-            seedWiseTable(db);
-        }
+        database.getWritableDatabase();
+        seedWiseTable(database);
     }
 
     private void seedWiseTable(Database db) {

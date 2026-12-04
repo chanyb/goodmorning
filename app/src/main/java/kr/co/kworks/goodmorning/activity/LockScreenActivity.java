@@ -63,7 +63,7 @@ public class LockScreenActivity extends AppCompatActivity {
     private CalendarHandler calendarHandler;
 
     private KeyguardManager km;
-    private Database database;
+    @Inject Database database;
     public interface onBackPressedListener {
         public void onBack();
     }
@@ -114,7 +114,6 @@ public class LockScreenActivity extends AppCompatActivity {
         fragmentManager = getSupportFragmentManager();
         executor = Executors.newSingleThreadScheduledExecutor();
         seekbarFragment = new SeekbarFragment();
-        database = new Database();
 
         getOnBackPressedDispatcher().addCallback(
             this,
@@ -223,9 +222,8 @@ public class LockScreenActivity extends AppCompatActivity {
     }
 
     private void setRandomWise() {
-        Database db = new Database();
         String sql = "SELECT * FROM " + Column.wise +" ORDER BY RANDOM() LIMIT 1";
-        Cursor cursor  = db.getReadableDatabase().rawQuery(sql, null);
+        Cursor cursor  = database.getReadableDatabase().rawQuery(sql, null);
         while (cursor.moveToNext()) {
             String text = cursor.getString(cursor.getColumnIndexOrThrow(Column.wise_column_text));
             String name = cursor.getString(cursor.getColumnIndexOrThrow(Column.wise_column_name));
