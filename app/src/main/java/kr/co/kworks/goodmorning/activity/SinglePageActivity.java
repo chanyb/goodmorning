@@ -228,8 +228,6 @@ public class SinglePageActivity extends AppCompatActivity {
             }
         };
 
-//        getOnBackPressedDispatcher().addCallback(this, backPressedCallback);
-
         getContactLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
@@ -255,20 +253,6 @@ public class SinglePageActivity extends AppCompatActivity {
                     } catch(Exception e) {
                         Logger.getInstance().error("securityManager", "encrypt error", e);
                     }
-
-//                    NidOAuth.INSTANCE.getUserProfile(new NidProfileCallback<NidProfile>() {
-//                        @Override
-//                        public void onSuccess(NidProfile nidProfile) {
-//                            String id = nidProfile.getProfile().getId();
-//                            Logger.getInstance().info("social_login", "naver-id: " + id);
-//                        }
-//
-//                        @Override
-//                        public void onFailure(@NonNull String s, @NonNull String s1) {
-//
-//                        }
-//                    });
-
                 }
                 case RESULT_CANCELED -> {
 
