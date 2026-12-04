@@ -326,6 +326,14 @@ public class SinglePageActivity extends AppCompatActivity {
     }
 
     private void observerInit() {
+        observeNavigation();
+        observeDialogs();
+        observePermissions();
+        observeLogin();
+        observeUpdates();
+    }
+
+    private void observeNavigation() {
         globalViewModel._popBackStack.observe(this, event -> {
             if (event==null) return;
             String isHandled = event.getContentIfNotHandled();
@@ -352,7 +360,9 @@ public class SinglePageActivity extends AppCompatActivity {
                 }
             }
         });
+    }
 
+    private void observeDialogs() {
         globalViewModel._confirm.observe(this, event -> {
             if (event==null) return;
             String isHandled = event.getContentIfNotHandled();
@@ -408,7 +418,9 @@ public class SinglePageActivity extends AppCompatActivity {
             if (o == null) return;
             binding.progressDialog.text2.setText(o);
         });
+    }
 
+    private void observePermissions() {
         globalViewModel._launchGetContact.observe(this, event -> {
             if (event==null) return;
             String isHandled = event.getContentIfNotHandled();
@@ -433,7 +445,9 @@ public class SinglePageActivity extends AppCompatActivity {
 
             }
         });
+    }
 
+    private void observeLogin() {
         globalViewModel._login.observe(this, event -> {
             if (event==null) return;
             String isHandled = event.getContentIfNotHandled();
@@ -486,7 +500,9 @@ public class SinglePageActivity extends AppCompatActivity {
                 googleLogin();
             }
         });
+    }
 
+    private void observeUpdates() {
         globalViewModel.updateString.observe(this, o -> {
             if (o==null || o.isEmpty()) return;
             binding.updateDialog.txtBody.setText(
@@ -510,7 +526,6 @@ public class SinglePageActivity extends AppCompatActivity {
                 liveUpdator.executeApk("gm.apk",getFilesDir().getAbsolutePath());
             }
         });
-
     }
 
     private void popAllBackStack() {
