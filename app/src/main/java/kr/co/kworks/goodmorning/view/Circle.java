@@ -13,7 +13,7 @@ import kr.co.kworks.goodmorning.R;
 
 public class Circle extends View {
 
-    private Paint paint_active, paint_inactive;
+    private Paint paintActive, paintInactive;
     private Context mContext;
     private int width, height, r;
     private int color;
@@ -51,10 +51,10 @@ public class Circle extends View {
 //        int textColor = typedArray.getColor(R.styleable.CompassView_textColor, 0);
         color = typedArray.getColor(R.styleable.Circle_color, mContext.getColor(R.color.black));
         if( color != mContext.getColor(R.color.black)) {
-            if(paint_active == null) {
-                paint_active = new Paint();
+            if(paintActive == null) {
+                paintActive = new Paint();
             }
-            paint_active.setColor(color);
+            paintActive.setColor(color);
             setSelected(true);
         }
 
@@ -62,22 +62,22 @@ public class Circle extends View {
     }
 
     private void init() {
-        if (paint_active == null) {
-            paint_active = new Paint();
-            paint_active.setColor(mContext.getColor(R.color.red));
+        if (paintActive == null) {
+            paintActive = new Paint();
+            paintActive.setColor(mContext.getColor(R.color.red));
         }
 
-        paint_active.setStyle(Paint.Style.FILL);
-        paint_active.setAntiAlias(true);
+        paintActive.setStyle(Paint.Style.FILL);
+        paintActive.setAntiAlias(true);
 
-        if (paint_inactive == null) {
-            paint_inactive = new Paint();
-            paint_inactive.setColor(mContext.getColor(R.color.gray_dbdbdb));
+        if (paintInactive == null) {
+            paintInactive = new Paint();
+            paintInactive.setColor(mContext.getColor(R.color.gray_dbdbdb));
         }
-        paint_inactive = new Paint();
-        paint_inactive.setColor(mContext.getColor(R.color.gray_dbdbdb));
-        paint_inactive.setStyle(Paint.Style.FILL);
-        paint_inactive.setAntiAlias(true);
+        paintInactive = new Paint();
+        paintInactive.setColor(mContext.getColor(R.color.gray_dbdbdb));
+        paintInactive.setStyle(Paint.Style.FILL);
+        paintInactive.setAntiAlias(true);
     }
 
     @Override
@@ -97,17 +97,17 @@ public class Circle extends View {
     }
 
     private void drawCircle(Canvas canvas) {
-        if(isSelected()) canvas.drawCircle(r, r, r, paint_active);
-        else canvas.drawCircle(r, r, r, paint_inactive);
+        if(isSelected()) canvas.drawCircle(r, r, r, paintActive);
+        else canvas.drawCircle(r, r, r, paintInactive);
     }
 
     public void setActiveColor(int color) {
-        paint_active.setColor(color);
+        paintActive.setColor(color);
         invalidate();
     }
 
     public void setInactiveColor(int color) {
-        paint_inactive.setColor(color);
+        paintInactive.setColor(color);
         invalidate();
     }
 
@@ -118,6 +118,6 @@ public class Circle extends View {
     }
 
     public int getActiveColor() {
-        return paint_active.getColor();
+        return paintActive.getColor();
     }
 }

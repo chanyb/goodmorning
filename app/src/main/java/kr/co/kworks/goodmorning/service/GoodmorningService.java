@@ -180,9 +180,9 @@ public class GoodmorningService extends LifecycleService {
                         if (response.isSuccessful() && response.body() != null
                                 && "200".equals(response.body().result)) {
                             ContentValues where = new ContentValues();
-                            where.put(Column.unlock_datetime, unlock.datetime);
+                            where.put(Column.UNLOCK_DATETIME, unlock.datetime);
                             unlock.submit = 1;
-                            database.update(Column.unlock, unlock.getContentValues(), where);
+                            database.update(Column.UNLOCK, unlock.getContentValues(), where);
                         }
                     } catch (Exception e) {
                         Logger.getInstance().error("Could not mark unlock as submitted", e);
@@ -247,14 +247,14 @@ public class GoodmorningService extends LifecycleService {
         ReportLocRequest reportLocRequest = new ReportLocRequest();
         try {
             reportLocRequest.token = securityManager.encAES(token);
-            reportLocRequest.loc_lat = securityManager.encAES(String.valueOf(location.getLatitude()));
-            reportLocRequest.loc_lon = securityManager.encAES(String.valueOf(location.getLongitude()));
+            reportLocRequest.locLat = securityManager.encAES(String.valueOf(location.getLatitude()));
+            reportLocRequest.locLon = securityManager.encAES(String.valueOf(location.getLongitude()));
         } catch (Exception e) {
             return ;
         }
-        reportLocRequest.loc_datetime = calendarHandler.getDatetimeStringFromTimeMillis(location.getTime());
+        reportLocRequest.locDatetime = calendarHandler.getDatetimeStringFromTimeMillis(location.getTime());
 
-        reportLocRequest.loc_acc = location.getAccuracy();
+        reportLocRequest.locAcc = location.getAccuracy();
         serverRepository.reportLoc(reportLocRequest, rsp -> {
             if (!rsp.isSuccessful()) return;
             if (rsp.body() == null) return;

@@ -5,32 +5,30 @@ public class Column {
     }
 
     /* 명언 */
-    public static String wise = "wise";
-    public static String wise_column_text = "text";
-    public static String wise_column_name = "name";
-    public static String[] wise_column_list = new String[] {
-        wise_column_text, wise_column_name
+    public static final String WISE = "wise";
+    public static final String WISE_COLUMN_TEXT = "text";
+    public static final String WISE_COLUMN_NAME = "name";
+    public static final String[] WISE_COLUMN_LIST = new String[] {
+        WISE_COLUMN_TEXT, WISE_COLUMN_NAME
     };
 
     /* 디바이스 정보 */
-    public static String device_info = "device_info";
-    public static String device_info_column_tel = "device_tel_num";
-    public static String device_info_app_token = "device_app_token";
-    public static String device_info_column_fcm_token = "device_fcm_token";
-    public static String[] device_info_column_list = new String[] {
-        device_info_column_tel, device_info_column_fcm_token
+    public static final String DEVICE_INFO = "device_info";
+    public static final String DEVICE_INFO_COLUMN_TEL = "device_tel_num";
+    public static final String DEVICE_INFO_APP_TOKEN = "device_app_token";
+    public static final String DEVICE_INFO_COLUMN_FCM_TOKEN = "device_fcm_token";
+    public static final String[] DEVICE_INFO_COLUMN_LIST = new String[] {
+        DEVICE_INFO_COLUMN_TEL, DEVICE_INFO_COLUMN_FCM_TOKEN
     };
 
     /* User */
-    public static String user = "user";
-    public static String user_is_login = "user_is_login";
+    public static final String USER = "user";
+    public static final String USER_IS_LOGIN = "user_is_login";
 
     /* unlock */
-    public static String unlock = "unlock";
-    public static String unlock_datetime = "unlock_datetime";
-    public static String unlock_type = "unlock_type";
-    public static String unlock_submit = "unlock_submit";
-    public static String unlock_etc = "unlock_etc";
-
-
+    public static final String UNLOCK = "unlock";
+    public static final String UNLOCK_DATETIME = "unlock_datetime";
+    public static final String UNLOCK_TYPE = "unlock_type";
+    public static final String UNLOCK_SUBMIT = "unlock_submit";
+    public static final String UNLOCK_ETC = "unlock_etc";
 }

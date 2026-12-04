@@ -20,8 +20,8 @@ public class Wise {
 
     public ContentValues getContentValues() {
         ContentValues cv = new ContentValues();
-        cv.put(Column.wise_column_text, text);
-        cv.put(Column.wise_column_name, name);
+        cv.put(Column.WISE_COLUMN_TEXT, text);
+        cv.put(Column.WISE_COLUMN_NAME, name);
         return cv;
     }
 }

@@ -54,9 +54,8 @@ import kr.co.kworks.goodmorning.BuildConfig;
 @HiltAndroidApp
 public class GlobalApplication extends Application implements ViewModelStoreOwner{
     private static volatile GlobalApplication instance;
-    private static String TAG = "activity";
     Display display;
-    Point display_size;
+    Point displaySize;
     InputMethodManager imm;
     private ViewModelStore viewModelStore;
 
@@ -93,8 +92,8 @@ public class GlobalApplication extends Application implements ViewModelStoreOwne
         //2
         WindowManager wm = (WindowManager) _activity.getSystemService(_activity.WINDOW_SERVICE);
         display = wm.getDefaultDisplay();
-        display_size = new Point();
-        display.getRealSize(display_size); // or getSize(size)
+        displaySize = new Point();
+        display.getRealSize(displaySize); // or getSize(size)
     }
 
     @Override
@@ -240,7 +239,7 @@ public class GlobalApplication extends Application implements ViewModelStoreOwne
     }
 
     public int getRealHeight() {
-        return display_size.y;
+        return displaySize.y;
     }
 
     public int getGuiHeight() {

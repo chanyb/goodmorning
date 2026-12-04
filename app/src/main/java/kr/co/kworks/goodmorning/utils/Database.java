@@ -42,22 +42,22 @@ public class Database extends SQLiteOpenHelper {
         // SQLiteOpenHelper runs this in the same transaction as the version update.
         onCreate(db);
 
-        Set<String> deviceColumns = getColumns(db, Column.device_info);
-        addColumnIfMissing(db, Column.device_info, deviceColumns, Column.device_info_column_fcm_token, "TEXT");
+        Set<String> deviceColumns = getColumns(db, Column.DEVICE_INFO);
+        addColumnIfMissing(db, Column.DEVICE_INFO, deviceColumns, Column.DEVICE_INFO_COLUMN_FCM_TOKEN, "TEXT");
         // An old phone number must never become an app authentication token.
-        addColumnIfMissing(db, Column.device_info, deviceColumns, Column.device_info_app_token, "TEXT");
+        addColumnIfMissing(db, Column.DEVICE_INFO, deviceColumns, Column.DEVICE_INFO_APP_TOKEN, "TEXT");
 
-        Set<String> userColumns = getColumns(db, Column.user);
-        addColumnIfMissing(db, Column.user, userColumns, Column.user_is_login, "INTEGER DEFAULT 0");
+        Set<String> userColumns = getColumns(db, Column.USER);
+        addColumnIfMissing(db, Column.USER, userColumns, Column.USER_IS_LOGIN, "INTEGER DEFAULT 0");
 
-        Set<String> unlockColumns = getColumns(db, Column.unlock);
-        addColumnIfMissing(db, Column.unlock, unlockColumns, Column.unlock_type, "INTEGER DEFAULT 1");
-        addColumnIfMissing(db, Column.unlock, unlockColumns, Column.unlock_etc, "TEXT");
-        addColumnIfMissing(db, Column.unlock, unlockColumns, Column.unlock_submit, "INTEGER DEFAULT 0");
+        Set<String> unlockColumns = getColumns(db, Column.UNLOCK);
+        addColumnIfMissing(db, Column.UNLOCK, unlockColumns, Column.UNLOCK_TYPE, "INTEGER DEFAULT 1");
+        addColumnIfMissing(db, Column.UNLOCK, unlockColumns, Column.UNLOCK_ETC, "TEXT");
+        addColumnIfMissing(db, Column.UNLOCK, unlockColumns, Column.UNLOCK_SUBMIT, "INTEGER DEFAULT 0");
 
-        Set<String> wiseColumns = getColumns(db, Column.wise);
-        if (!wiseColumns.contains(Column.wise_column_text) || !wiseColumns.contains(Column.wise_column_name)
-                || !unlockColumns.contains(Column.unlock_datetime)) {
+        Set<String> wiseColumns = getColumns(db, Column.WISE);
+        if (!wiseColumns.contains(Column.WISE_COLUMN_TEXT) || !wiseColumns.contains(Column.WISE_COLUMN_NAME)
+                || !unlockColumns.contains(Column.UNLOCK_DATETIME)) {
             throw new SQLiteException("Missing required columns in wise or unlock");
         }
     }
@@ -87,9 +87,9 @@ public class Database extends SQLiteOpenHelper {
         String sql = String.format(Locale.KOREA,"CREATE TABLE IF NOT EXISTS %s(" +
             "%s TEXT PRIMARY KEY," +
             "%s TEXT NOT NULL);",
-            Column.wise,
-            Column.wise_column_text,
-            Column.wise_column_name
+            Column.WISE,
+            Column.WISE_COLUMN_TEXT,
+            Column.WISE_COLUMN_NAME
         );
         db.execSQL(sql);
     }
@@ -98,9 +98,9 @@ public class Database extends SQLiteOpenHelper {
         String sql = String.format(Locale.KOREA, "CREATE TABLE IF NOT EXISTS %s(" +
             "%s TEXT," +
             "%s TEXT);",
-            Column.device_info,
-            Column.device_info_column_fcm_token,
-            Column.device_info_app_token
+            Column.DEVICE_INFO,
+            Column.DEVICE_INFO_COLUMN_FCM_TOKEN,
+            Column.DEVICE_INFO_APP_TOKEN
         );
 
         db.execSQL(sql);
@@ -109,8 +109,8 @@ public class Database extends SQLiteOpenHelper {
     private void createUser(SQLiteDatabase db) {
         String sql = String.format(Locale.KOREA, "CREATE TABLE IF NOT EXISTS %s(" +
                 "%s INTEGER DEFAULT 0);",
-            Column.user,
-            Column.user_is_login
+            Column.USER,
+            Column.USER_IS_LOGIN
         );
 
         db.execSQL(sql);
@@ -122,11 +122,11 @@ public class Database extends SQLiteOpenHelper {
                 "%s INTEGER DEFAULT 1," +
                 "%s TEXT," +
                 "%s INTEGER DEFAULT 0);",
-            Column.unlock,
-            Column.unlock_datetime,
-            Column.unlock_type,
-            Column.unlock_etc,
-            Column.unlock_submit
+            Column.UNLOCK,
+            Column.UNLOCK_DATETIME,
+            Column.UNLOCK_TYPE,
+            Column.UNLOCK_ETC,
+            Column.UNLOCK_SUBMIT
         );
 
         db.execSQL(sql);
@@ -200,22 +200,22 @@ public class Database extends SQLiteOpenHelper {
      * @return success > 0, fail == -1
      */
     public long setPushToken(String token) {
-        int count = getCountOfTable(Column.device_info);
+        int count = getCountOfTable(Column.DEVICE_INFO);
         if (count == 0) { // 새로 추가
             ContentValues contentValues = new ContentValues();
-            contentValues.put(Column.device_info_column_fcm_token, token);
-            return insert(Column.device_info, contentValues);
+            contentValues.put(Column.DEVICE_INFO_COLUMN_FCM_TOKEN, token);
+            return insert(Column.DEVICE_INFO, contentValues);
         } else { // 수정
-            try (Cursor cursor = selectCursor(Column.device_info, null, null, null, null, null, null, "1")) {
+            try (Cursor cursor = selectCursor(Column.DEVICE_INFO, null, null, null, null, null, null, "1")) {
                 if (cursor.moveToNext()) {
-                    String appToken  = cursor.getString(cursor.getColumnIndexOrThrow(Column.device_info_app_token));
+                    String appToken  = cursor.getString(cursor.getColumnIndexOrThrow(Column.DEVICE_INFO_APP_TOKEN));
                     ContentValues cv = new ContentValues();
-                    cv.put(Column.device_info_app_token, appToken);
-                    cv.put(Column.device_info_column_fcm_token, token);
+                    cv.put(Column.DEVICE_INFO_APP_TOKEN, appToken);
+                    cv.put(Column.DEVICE_INFO_COLUMN_FCM_TOKEN, token);
 
                     ContentValues whereCv = new ContentValues();
-                    whereCv.put(Column.device_info_app_token, appToken);
-                    return update(Column.device_info, cv, whereCv);
+                    whereCv.put(Column.DEVICE_INFO_APP_TOKEN, appToken);
+                    return update(Column.DEVICE_INFO, cv, whereCv);
                 }
             }
 
@@ -229,22 +229,22 @@ public class Database extends SQLiteOpenHelper {
      * @return success > 0, fail == -1
      */
     public long setAppToken(String appToken) {
-        int count = getCountOfTable(Column.device_info);
+        int count = getCountOfTable(Column.DEVICE_INFO);
         if (count == 0) { // 새로 추가
             ContentValues contentValues = new ContentValues();
-            contentValues.put(Column.device_info_app_token, appToken);
-            return insert(Column.device_info, contentValues);
+            contentValues.put(Column.DEVICE_INFO_APP_TOKEN, appToken);
+            return insert(Column.DEVICE_INFO, contentValues);
         } else { // 수정
-            try (Cursor cursor = selectCursor(Column.device_info, null, null, null, null, null, null, "1")) {
+            try (Cursor cursor = selectCursor(Column.DEVICE_INFO, null, null, null, null, null, null, "1")) {
                 if (cursor.moveToNext()) {
-                    String token = cursor.getString(cursor.getColumnIndexOrThrow(Column.device_info_column_fcm_token));
+                    String token = cursor.getString(cursor.getColumnIndexOrThrow(Column.DEVICE_INFO_COLUMN_FCM_TOKEN));
                     ContentValues cv = new ContentValues();
-                    cv.put(Column.device_info_column_fcm_token, token);
-                    cv.put(Column.device_info_app_token, appToken);
+                    cv.put(Column.DEVICE_INFO_COLUMN_FCM_TOKEN, token);
+                    cv.put(Column.DEVICE_INFO_APP_TOKEN, appToken);
 
                     ContentValues whereCv = new ContentValues();
-                    whereCv.put(Column.device_info_column_fcm_token, token);
-                    return update(Column.device_info, cv, whereCv);
+                    whereCv.put(Column.DEVICE_INFO_COLUMN_FCM_TOKEN, token);
+                    return update(Column.DEVICE_INFO, cv, whereCv);
                 }
             }
         }
@@ -252,27 +252,27 @@ public class Database extends SQLiteOpenHelper {
     }
 
     public String getAppToken() {
-        try (Cursor cursor = selectCursor(Column.device_info, null, null, null, null, null, null, "1")) {
+        try (Cursor cursor = selectCursor(Column.DEVICE_INFO, null, null, null, null, null, null, "1")) {
             if (cursor.moveToNext()) {
-                return cursor.getString(cursor.getColumnIndexOrThrow(Column.device_info_app_token));
+                return cursor.getString(cursor.getColumnIndexOrThrow(Column.DEVICE_INFO_APP_TOKEN));
             }
         }
         return null;
     }
 
     public String getFcmToken() {
-        try (Cursor cursor = selectCursor(Column.device_info, null, null, null, null, null, null, "1")) {
+        try (Cursor cursor = selectCursor(Column.DEVICE_INFO, null, null, null, null, null, null, "1")) {
             if (cursor.moveToNext()) {
-                return cursor.getString(cursor.getColumnIndexOrThrow(Column.device_info_column_fcm_token));
+                return cursor.getString(cursor.getColumnIndexOrThrow(Column.DEVICE_INFO_COLUMN_FCM_TOKEN));
             }
         }
         return null;
     }
 
     public boolean isLogin() {
-        try (Cursor cursor = selectCursor(Column.user, null, null, null, null, null, null, "1")) {
+        try (Cursor cursor = selectCursor(Column.USER, null, null, null, null, null, null, "1")) {
             if (cursor.moveToNext()) {
-                return cursor.getInt(cursor.getColumnIndexOrThrow(Column.user_is_login)) == 1;
+                return cursor.getInt(cursor.getColumnIndexOrThrow(Column.USER_IS_LOGIN)) == 1;
             }
         }
 
@@ -280,21 +280,21 @@ public class Database extends SQLiteOpenHelper {
     }
 
     public void setLogin(boolean bool) {
-        if (getCountOfTable(Column.user) == 0) {
+        if (getCountOfTable(Column.USER) == 0) {
             ContentValues cv = new ContentValues();
-            cv.put(Column.user_is_login, bool ? 1:0);
-            insert(Column.user, cv);
+            cv.put(Column.USER_IS_LOGIN, bool ? 1:0);
+            insert(Column.USER, cv);
         } else {
-            try (Cursor cursor = selectCursor(Column.user, null, null, null, null, null, null, "1")) {
+            try (Cursor cursor = selectCursor(Column.USER, null, null, null, null, null, null, "1")) {
                 if (cursor.moveToNext()) {
-                    int isLogin = cursor.getInt(cursor.getColumnIndexOrThrow(Column.user_is_login));
+                    int isLogin = cursor.getInt(cursor.getColumnIndexOrThrow(Column.USER_IS_LOGIN));
 
                     ContentValues cv = new ContentValues();
-                    cv.put(Column.user_is_login, bool ? 1:0);
+                    cv.put(Column.USER_IS_LOGIN, bool ? 1:0);
 
                     ContentValues whereCv = new ContentValues();
-                    whereCv.put(Column.user_is_login, isLogin);
-                    update(Column.user, cv, whereCv);
+                    whereCv.put(Column.USER_IS_LOGIN, isLogin);
+                    update(Column.USER, cv, whereCv);
                 }
             }
         }
@@ -303,20 +303,20 @@ public class Database extends SQLiteOpenHelper {
     public Unlock getUnlockInfo() {
         try (
             Cursor cursor = selectCursor(
-            Column.unlock,
+            Column.UNLOCK,
             null,
-            Column.unlock_submit + "=?",
+            Column.UNLOCK_SUBMIT + "=?",
             new String[]{"0"},
             null,
             null,
-            String.format(Locale.KOREA, "%s asc", Column.unlock_datetime),
+            String.format(Locale.KOREA, "%s asc", Column.UNLOCK_DATETIME),
             "1")
         ) {
             if (cursor.moveToNext()) {
-                String datetime = cursor.getString(cursor.getColumnIndexOrThrow(Column.unlock_datetime));
-                int type = cursor.getInt(cursor.getColumnIndexOrThrow(Column.unlock_type));
-                int submit = cursor.getInt(cursor.getColumnIndexOrThrow(Column.unlock_submit));
-                String etc = cursor.getString(cursor.getColumnIndexOrThrow(Column.unlock_etc));
+                String datetime = cursor.getString(cursor.getColumnIndexOrThrow(Column.UNLOCK_DATETIME));
+                int type = cursor.getInt(cursor.getColumnIndexOrThrow(Column.UNLOCK_TYPE));
+                int submit = cursor.getInt(cursor.getColumnIndexOrThrow(Column.UNLOCK_SUBMIT));
+                String etc = cursor.getString(cursor.getColumnIndexOrThrow(Column.UNLOCK_ETC));
                 Unlock unlock = new Unlock();
                 unlock.datetime = datetime;
                 unlock.submit = submit;
@@ -332,9 +332,9 @@ public class Database extends SQLiteOpenHelper {
         int count = 0;
 
         try (Cursor cursor = selectCursor(
-            Column.unlock,
+            Column.UNLOCK,
             new String[]{"COUNT(*) AS cnt"},
-            Column.unlock_submit + "=?",
+            Column.UNLOCK_SUBMIT + "=?",
             new String[]{"0"},
             null,
             null,

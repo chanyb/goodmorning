@@ -20,10 +20,10 @@ public class Unlock {
 
     public ContentValues getContentValues() {
         ContentValues cv = new ContentValues();
-        cv.put(Column.unlock_datetime, datetime);
-        cv.put(Column.unlock_type, type);
-        cv.put(Column.unlock_submit, submit);
-        cv.put(Column.unlock_etc, etc);
+        cv.put(Column.UNLOCK_DATETIME, datetime);
+        cv.put(Column.UNLOCK_TYPE, type);
+        cv.put(Column.UNLOCK_SUBMIT, submit);
+        cv.put(Column.UNLOCK_ETC, etc);
         return cv;
     }
 

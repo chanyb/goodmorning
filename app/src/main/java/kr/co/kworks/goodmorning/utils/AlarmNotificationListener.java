@@ -64,10 +64,10 @@ public class AlarmNotificationListener extends NotificationListenerService {
 
             try {
                 ContentValues cv = new ContentValues();
-                cv.put(Column.unlock_datetime, calendarHandler.getCurrentDatetimeString());
-                cv.put(Column.unlock_type, 3);
-                cv.put(Column.unlock_etc, String.format(Locale.KOREA, "%.3f", duration));
-                database.insert(Column.unlock, cv);
+                cv.put(Column.UNLOCK_DATETIME, calendarHandler.getCurrentDatetimeString());
+                cv.put(Column.UNLOCK_TYPE, 3);
+                cv.put(Column.UNLOCK_ETC, String.format(Locale.KOREA, "%.3f", duration));
+                database.insert(Column.UNLOCK, cv);
                 Logger.getInstance().info(String.format(Locale.KOREA, "alarm end confirm: %.3f", duration));
             } catch(Exception e) {
                 Logger.getInstance().error("onNotificationRemoved", e);

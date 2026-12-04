@@ -79,7 +79,7 @@ public class Utils {
         return SDPath;
     }
 
-    public String Decrypt(String text, String key) throws Exception {
+    public String decrypt(String text, String key) throws Exception {
         Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
         byte[] keyBytes = new byte[16];
         byte[] b = key.getBytes("UTF-8");
@@ -94,7 +94,7 @@ public class Utils {
         return new String(results, "UTF-8");
     }
 
-    public String Encrypt(String text, String key) throws Exception {
+    public String encrypt(String text, String key) throws Exception {
         Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
         byte[] keyBytes = new byte[16];
         byte[] b = key.getBytes("UTF-8");
@@ -239,13 +239,13 @@ public class Utils {
             SimpleDateFormat dFormat = new SimpleDateFormat("yyyyMMdd", currentLocale);
             dFormat.setTimeZone(tz);
 
-            Date m_strTime = new Date();
-            String m_DateF1 = dFormat.format(m_strTime);
+            Date currentTime = new Date();
+            String formattedDateTime = dFormat.format(currentTime);
 
             dFormat = new SimpleDateFormat("yyyyMMddHHmmss.SSS", currentLocale);
             dFormat.setTimeZone(tz);
 
-            String m_DateF = dFormat.format(m_strTime);
+            String formattedDate = dFormat.format(currentTime);
 
             String basePath = Environment.getExternalStorageDirectory().getAbsolutePath();
             String dir = null;
@@ -256,8 +256,8 @@ public class Utils {
             }
             String srcPath = basePath + dir;
 
-            m_DateF = m_DateF + "->" + str;
-            FileName = srcPath + LOG_FOLDER_NAME + "_" + m_DateF1 + "_1.txt";
+            formattedDate = formattedDate + "->" + str;
+            FileName = srcPath + LOG_FOLDER_NAME + "_" + formattedDateTime + "_1.txt";
             sFolder = srcPath;
             File desti = new File(sFolder);
             if (!desti.exists()) {
@@ -269,9 +269,9 @@ public class Utils {
             try {
                 fos = new FileOutputStream(FileName, true);
                 ps = new PrintStream(fos);
-                ps.println(m_DateF);
-                System.out.println(m_DateF);
-                Logger.getInstance().info("utils", m_DateF);
+                ps.println(formattedDate);
+                System.out.println(formattedDate);
+                Logger.getInstance().info("utils", formattedDate);
             } catch (Exception ex) {
                 Logger.getInstance().error("utils", "writeLog", ex);
             } finally {
@@ -296,20 +296,20 @@ public class Utils {
             SimpleDateFormat dFormat = new SimpleDateFormat("yyyyMMdd", currentLocale);
             dFormat.setTimeZone(tz);
 
-            Date m_strTime = new Date();
-            String m_DateF1 = dFormat.format(m_strTime);
+            Date currentTime = new Date();
+            String formattedDateTime = dFormat.format(currentTime);
 
             dFormat = new SimpleDateFormat("yyyyMMddHHmmss.SSS", currentLocale);
             dFormat.setTimeZone(tz);
 
-            String m_DateF = dFormat.format(m_strTime);
+            String formattedDate = dFormat.format(currentTime);
 
             String basePath = Environment.getExternalStorageDirectory().getAbsolutePath();
             String dir = File.separator + "Download" + File.separator + LOG_FOLDER_NAME + File.separator;
             String srcPath = basePath + dir;
 
-            m_DateF = m_DateF + "->" + str;
-            FileName = srcPath + LOG_FOLDER_NAME + "_" + m_DateF1 + "a" + sCode + ".txt";
+            formattedDate = formattedDate + "->" + str;
+            FileName = srcPath + LOG_FOLDER_NAME + "_" + formattedDateTime + "a" + sCode + ".txt";
             sFolder = srcPath;
             File desti = new File(sFolder);
             if (!desti.exists()) {
@@ -317,8 +317,8 @@ public class Utils {
             }
             try {
                 PrintStream ps = new PrintStream(new FileOutputStream(FileName, true));
-                ps.println(m_DateF);
-                System.out.println(m_DateF);
+                ps.println(formattedDate);
+                System.out.println(formattedDate);
             } catch (Exception ex) {
 //                ex.printStackTrace();
             }
@@ -350,14 +350,14 @@ public class Utils {
 
     public Point getRealScreenSize(Activity _activity) {
         Display display;
-        Point display_size;
+        Point displaySize;
         WindowManager wm = (WindowManager) _activity.getSystemService(_activity.WINDOW_SERVICE);
 
         display = wm.getDefaultDisplay();
-        display_size = new Point();
-        display.getRealSize(display_size); // or getSize(size)
+        displaySize = new Point();
+        display.getRealSize(displaySize); // or getSize(size)
 
-        return display_size;
+        return displaySize;
     }
 
 

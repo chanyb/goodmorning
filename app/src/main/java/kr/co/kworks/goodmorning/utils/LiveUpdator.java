@@ -18,22 +18,22 @@ import java.util.concurrent.Executors;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
 
 public class LiveUpdator {
-    private String Version = "1.0";
-    private String StoreVersion = "1.0";
+    private String version = "1.0";
+    private String storeVersion = "1.0";
     private boolean bPush = false;
     private GetFile gf = new GetFile();
     //Apk파일 다운로드 디렉토리
     private String sDownloadDir;
     //Apk파일이름
     private String sApkFileName;
-    private ArrayList<String> ServerUpdateFile = new ArrayList<>();
+    private ArrayList<String> serverUpdateFile = new ArrayList<>();
     private String ServerVersion, sLocalVersion;
-    private String ServerUpdateHistory = "";   //app
-    private String ApkDown;
+    private String serverUpdateHistory = "";   //app
+    private String apkDown;
     Context mContext;
-    private String please_wait;
+    private String pleaseWait;
     private boolean bStoreVer;
-    private String please_download_wait;
+    private String pleaseDownloadWait;
     private Listener listener;
     private GlobalViewModel globalViewModel;
     private Handler mHandler;
@@ -47,10 +47,10 @@ public class LiveUpdator {
     public LiveUpdator(Context mContext, GlobalViewModel globalViewModel) {
         this.mContext = mContext;
         this.globalViewModel = globalViewModel;
-        ApkDown = "N";
+        apkDown = "N";
         bStoreVer = true;
-        please_wait = "잠시만기다려주세요. 통신중에있습니다.";
-        please_download_wait = "다운로드 중입니다.\n잠시만 기다려 주시기 바랍니다.";
+        pleaseWait = "잠시만기다려주세요. 통신중에있습니다.";
+        pleaseDownloadWait = "다운로드 중입니다.\n잠시만 기다려 주시기 바랍니다.";
         ServerVersion = ""; sLocalVersion = ""; sApkFileName = "";
         mHandler = new Handler(Looper.getMainLooper());
         executorService = Executors.newSingleThreadExecutor();

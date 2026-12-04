@@ -123,7 +123,7 @@ public class LockScreenActivity extends AppCompatActivity {
                     if (mOnBackPressedListener != null) {
                         mOnBackPressedListener.onBack();
                     } else {
-                        
+
                     }
                 }
             }
@@ -152,7 +152,7 @@ public class LockScreenActivity extends AppCompatActivity {
             @Override
             public void onComplete() {
                 Unlock unlock = new Unlock();
-                database.insert(Column.unlock, unlock.getContentValues());
+                database.insert(Column.UNLOCK, unlock.getContentValues());
 
                 requestKeyguardDismiss();
             }
@@ -222,11 +222,11 @@ public class LockScreenActivity extends AppCompatActivity {
     }
 
     private void setRandomWise() {
-        String sql = "SELECT * FROM " + Column.wise +" ORDER BY RANDOM() LIMIT 1";
+        String sql = "SELECT * FROM " + Column.WISE +" ORDER BY RANDOM() LIMIT 1";
         Cursor cursor  = database.getReadableDatabase().rawQuery(sql, null);
         while (cursor.moveToNext()) {
-            String text = cursor.getString(cursor.getColumnIndexOrThrow(Column.wise_column_text));
-            String name = cursor.getString(cursor.getColumnIndexOrThrow(Column.wise_column_name));
+            String text = cursor.getString(cursor.getColumnIndexOrThrow(Column.WISE_COLUMN_TEXT));
+            String name = cursor.getString(cursor.getColumnIndexOrThrow(Column.WISE_COLUMN_NAME));
             mHandler.post(() -> {
                 binding.txtWise.setText(text);
                 binding.txtName.setText(String.format(Locale.KOREA, "- %s -", name));

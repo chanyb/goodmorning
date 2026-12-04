@@ -10,7 +10,7 @@ import kr.co.kworks.goodmorning.utils.Logger;
 
 
 public class NetworkBroadcastReceiver extends BroadcastReceiver {
-    private String TAG = "NetworkBroadcastReceiver";
+    private static final String TAG = "NetworkBroadcastReceiver";
     private Consumer<Boolean> callback;
 
     public NetworkBroadcastReceiver(Consumer<Boolean> _callback) {

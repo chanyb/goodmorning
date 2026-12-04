@@ -62,7 +62,7 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
                 boolean isDeviceSettingLocked = getDeviceLocked(context);
                 if (!isDeviceSettingLocked) return;
                 Unlock unlock = new Unlock();
-                database.insert(Column.unlock, unlock.getContentValues());
+                database.insert(Column.UNLOCK, unlock.getContentValues());
             }
             case TelephonyManager.ACTION_PHONE_STATE_CHANGED -> handlePhoneStateChanged(context, intent, database);
         }
@@ -130,7 +130,7 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
                 Unlock unlock = new Unlock();
                 unlock.type = 2;
                 unlock.etc = String.format(Locale.KOREA, "%.3f", duration);
-                database.insert(Column.unlock, unlock.getContentValues());
+                database.insert(Column.UNLOCK, unlock.getContentValues());
             }
         }
     }

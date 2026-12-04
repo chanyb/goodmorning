@@ -7,17 +7,10 @@ import javax.inject.Singleton;
 
 import kr.co.kworks.goodmorning.model.network.NetworkModule;
 import kr.co.kworks.goodmorning.model.network.RequestInterface;
-import kr.co.kworks.goodmorning.model.request.GetHelliListRequest;
-import kr.co.kworks.goodmorning.model.request.GetVehicleListRequest;
 import kr.co.kworks.goodmorning.model.request.ReportLocRequest;
 import kr.co.kworks.goodmorning.model.request.UnlockRequest;
-import kr.co.kworks.goodmorning.model.response.BaseResponse;
-import kr.co.kworks.goodmorning.model.response.GetHelliListResponse;
-import kr.co.kworks.goodmorning.model.response.GetVehicleListResponse;
 import kr.co.kworks.goodmorning.model.response.ReportLocResponse;
 import kr.co.kworks.goodmorning.model.response.UnlockResponse;
-import kr.co.kworks.goodmorning.utils.CalendarHandler;
-import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
