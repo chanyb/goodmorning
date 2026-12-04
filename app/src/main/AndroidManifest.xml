@@ -162,7 +162,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <!-- Overlay -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+<!--    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />-->
 
     <!-- BOOT_COMPLETE -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
