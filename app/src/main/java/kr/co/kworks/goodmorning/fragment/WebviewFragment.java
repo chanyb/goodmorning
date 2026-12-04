@@ -100,7 +100,6 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         return fragment;
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

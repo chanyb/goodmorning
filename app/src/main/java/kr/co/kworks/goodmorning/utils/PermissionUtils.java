@@ -50,7 +50,6 @@ public final class PermissionUtils {
         return neededPermissions;
     }
 
-    @SuppressLint("ObsoleteSdkInt")
     public static boolean isOverlayPermissionGranted(@NonNull Context context) {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.M
             || Settings.canDrawOverlays(context);

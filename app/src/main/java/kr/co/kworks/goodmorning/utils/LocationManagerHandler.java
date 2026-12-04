@@ -8,6 +8,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Looper;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
@@ -71,6 +72,7 @@ public class LocationManagerHandler {
                 //                                          int[] grantResults)
                 // to handle the case where the user grants the permission. See the documentation
                 // for ActivityCompat#requestPermissions for more details.
+                Toast.makeText(mContext, "위치 권한이 없습니다.", Toast.LENGTH_SHORT).show();
                 updating = false;
                 return;
             }
@@ -83,6 +85,7 @@ public class LocationManagerHandler {
                 //                                          int[] grantResults)
                 // to handle the case where the user grants the permission. See the documentation
                 // for ActivityCompat#requestPermissions for more details.
+                Toast.makeText(mContext, "위치 권한이 없습니다.", Toast.LENGTH_SHORT).show();
                 updating = false;
                 return;
             }
