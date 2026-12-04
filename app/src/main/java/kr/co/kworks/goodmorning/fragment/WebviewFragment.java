@@ -10,7 +10,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -227,10 +226,10 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             postDataBuilder.setLength(postDataBuilder.length()-1); // remove last &
         }
 
-        Log.i("this", "url: " + url);
+        Logger.getInstance().info("WebviewFragment", "url: " + url);
 
         if (url == null || url.trim().isEmpty()) {
-            Log.e("WebviewFragment", "url argument is missing");
+            Logger.getInstance().error("WebviewFragment", "url argument is missing");
             return;
         }
 

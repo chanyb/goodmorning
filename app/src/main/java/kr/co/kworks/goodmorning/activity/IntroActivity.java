@@ -1,6 +1,5 @@
 package kr.co.kworks.goodmorning.activity;
 
-import android.app.ActivityManager;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
@@ -47,13 +46,13 @@ import kr.co.kworks.goodmorning.BuildConfig;
 import kr.co.kworks.goodmorning.R;
 import kr.co.kworks.goodmorning.databinding.ActivityIntroBinding;
 import kr.co.kworks.goodmorning.model.business_logic.Wise;
-import kr.co.kworks.goodmorning.service.GoodmorningService;
 import kr.co.kworks.goodmorning.utils.CalendarHandler;
 import kr.co.kworks.goodmorning.utils.Column;
 import kr.co.kworks.goodmorning.utils.Database;
 import kr.co.kworks.goodmorning.utils.FCMManager;
 import kr.co.kworks.goodmorning.utils.GlobalApplication;
 import kr.co.kworks.goodmorning.utils.Utils;
+import kr.co.kworks.goodmorning.utils.Logger;
 
 
 /**
@@ -144,7 +143,7 @@ public class IntroActivity extends AppCompatActivity {
         try {
             initDatabase();
         } catch (SQLiteException e) {
-            android.util.Log.e("IntroActivity", "Database initialization failed", e);
+            Logger.getInstance().error("IntroActivity", "Database initialization failed", e);
             Toast.makeText(this, R.string.database_initialization_failed, Toast.LENGTH_LONG).show();
             finish();
             return;

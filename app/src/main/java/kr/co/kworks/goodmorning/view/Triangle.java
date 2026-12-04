@@ -7,10 +7,10 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.View;
 
 import kr.co.kworks.goodmorning.R;
+import kr.co.kworks.goodmorning.utils.Logger;
 
 public class Triangle extends View {
     private static final int ORIENTATION_NORMAL = 0;
@@ -80,7 +80,7 @@ public class Triangle extends View {
             paintPrimary.setColor(color);
         }
         orientation = typedArray.getInt(R.styleable.Triangle_orientation, 0);
-        Log.i("this", "orientation: " + orientation);
+        Logger.getInstance().info("Triangle", "orientation: " + orientation);
         typedArray.recycle();
     }
 

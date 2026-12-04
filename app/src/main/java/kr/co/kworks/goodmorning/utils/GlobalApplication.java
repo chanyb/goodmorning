@@ -27,7 +27,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
-import android.util.Log;
 import android.view.Display;
 import android.view.View;
 import android.view.WindowManager;
@@ -311,7 +310,7 @@ public class GlobalApplication extends Application implements ViewModelStoreOwne
 //
 //        } catch (IOException e) {
 //            rotateState = DeviceRotationManager.ROTATE_STATE.PORTRAIT;
-//            Log.i("this", "exif 정보 없음");
+//            Logger.getInstance().info("this", "exif 정보 없음");
 //        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -372,12 +371,12 @@ public class GlobalApplication extends Application implements ViewModelStoreOwne
             int deletedRows = contentResolver.delete(uri, null, null);
 
             if (deletedRows > 0) {
-                Log.i("Delete", "Photo deleted from gallery.");
+                Logger.getInstance().info("Delete", "Photo deleted from gallery.");
             } else {
-                Log.i("Delete", "Failed to delete photo.");
+                Logger.getInstance().info("Delete", "Failed to delete photo.");
             }
         } catch (SecurityException e) {
-            Log.e("Delete", "SecurityException - Permission Denied.", e);
+            Logger.getInstance().error("Delete", "SecurityException - Permission Denied.", e);
         }
     }
 

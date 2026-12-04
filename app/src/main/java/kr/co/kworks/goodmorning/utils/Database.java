@@ -6,7 +6,6 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.database.sqlite.SQLiteException;
-import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -148,13 +147,13 @@ public class Database extends SQLiteOpenHelper {
 
     // 직접 작성하여 delete 하는 함수
     public long delete(String tableName, String whereClause, String[] whereArgs) {
-        Log.d("db", "delete: " + tableName + " / " + whereClause + " " + whereArgs.toString());
+        Logger.getInstance().debug("db", "delete: " + tableName + " / " + whereClause + " " + whereArgs.toString());
         return getWritableDatabase().delete(tableName, whereClause, whereArgs); // success: bigger than 0, fail: 0
     }
 
     // ContentValue로 insert하는 함수
     public long insert(String tableName, ContentValues contentValues) {
-        Log.d("db", "insert: " + tableName + " / " + contentValues.toString());
+        Logger.getInstance().debug("db", "insert: " + tableName + " / " + contentValues.toString());
         return getWritableDatabase().insert(tableName, null, contentValues); // 성공 시 0보다 큰 정수, 실패 시 -1 반환
     }
 
@@ -180,7 +179,7 @@ public class Database extends SQLiteOpenHelper {
 
     // 직접 작성하여 update하는 함수
     public int update(String tableName, ContentValues contentValue, String whereCluase, String[] whereArgs) {
-        Log.d("db", "update: " + tableName + " / " + contentValue.toString());
+        Logger.getInstance().debug("db", "update: " + tableName + " / " + contentValue.toString());
         return getWritableDatabase().update(tableName, contentValue, whereCluase, whereArgs);
     }
 

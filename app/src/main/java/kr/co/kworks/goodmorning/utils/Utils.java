@@ -9,7 +9,6 @@ import android.os.Build;
 import android.os.Environment;
 import android.util.Base64;
 import android.util.DisplayMetrics;
-import android.util.Log;
 import android.view.Display;
 import android.view.WindowManager;
 
@@ -262,7 +261,7 @@ public class Utils {
             sFolder = srcPath;
             File desti = new File(sFolder);
             if (!desti.exists()) {
-                Log.i("this", "desti - not Exist");
+                Logger.getInstance().info("utils", "desti - not Exist");
                 desti.mkdirs();
             }
             FileOutputStream fos = null;
@@ -272,15 +271,15 @@ public class Utils {
                 ps = new PrintStream(fos);
                 ps.println(m_DateF);
                 System.out.println(m_DateF);
-                Log.i("this", m_DateF);
+                Logger.getInstance().info("utils", m_DateF);
             } catch (Exception ex) {
-                Log.e("this", "writeLog", ex);
+                Logger.getInstance().error("utils", "writeLog", ex);
             } finally {
                 try {
                     if(ps != null) ps.close();
                     if(fos != null) fos.close();
                 } catch (IOException e) {
-                    Log.e("this", "writeLog - IOException", e);
+                    Logger.getInstance().error("this", "writeLog - IOException", e);
                 }
             }
         }

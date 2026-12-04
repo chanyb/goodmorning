@@ -20,6 +20,12 @@ public class Logger {
         return instance;
     }
 
+    public void debug(String tag, String str) {
+        if (BuildConfig.DEBUG) {
+            Log.d(tag, str);
+        }
+    }
+
     public void info(String tag, String str) {
         if (BuildConfig.DEBUG) {
             Log.i(tag, str);

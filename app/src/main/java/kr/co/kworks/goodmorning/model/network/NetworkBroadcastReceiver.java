@@ -4,13 +4,13 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.net.ConnectivityManager;
-import android.util.Log;
 
 import java.util.function.Consumer;
+import kr.co.kworks.goodmorning.utils.Logger;
 
 
 public class NetworkBroadcastReceiver extends BroadcastReceiver {
-    private String TAG = "this";
+    private String TAG = "NetworkBroadcastReceiver";
     private Consumer<Boolean> callback;
 
     public NetworkBroadcastReceiver(Consumer<Boolean> _callback) {
@@ -21,13 +21,13 @@ public class NetworkBroadcastReceiver extends BroadcastReceiver {
     public void onReceive(Context mContext, Intent intent) {
         ConnectivityManager connectivityManager = (ConnectivityManager) mContext.getSystemService(Context.CONNECTIVITY_SERVICE);
         if (connectivityManager.getActiveNetworkInfo()==null) {
-            Log.i(TAG, "Network disconnected");
+            Logger.getInstance().info(TAG, "Network disconnected");
             callback.accept(false);
         } else if (connectivityManager.getActiveNetworkInfo()!= null && connectivityManager.getActiveNetworkInfo().isConnected()) {
-            Log.i(TAG, "Network connected");
+            Logger.getInstance().info(TAG, "Network connected");
             callback.accept(true);
         } else {
-            Log.i(TAG, "UNKNOWN");
+            Logger.getInstance().info(TAG, "UNKNOWN");
         }
     }
 }

@@ -22,7 +22,6 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.provider.ContactsContract;
 import android.util.Base64;
-import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
@@ -231,7 +230,7 @@ public class SinglePageActivity extends AppCompatActivity {
         getContactLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
-                Log.i("this", "result");
+                Logger.getInstance().info("this", "result");
                 if (result.getResultCode() == Activity.RESULT_OK) {
                     handleContact(result.getData());
                 } else if (result.getResultCode() == Activity.RESULT_CANCELED) {

@@ -4,7 +4,6 @@ import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,6 +18,7 @@ import androidx.fragment.app.Fragment;
 
 import kr.co.kworks.goodmorning.R;
 import kr.co.kworks.goodmorning.databinding.FragmentSeekbarBinding;
+import kr.co.kworks.goodmorning.utils.Logger;
 
 public class SeekbarFragment extends Fragment {
     private Handler mHandler;
@@ -58,7 +58,7 @@ public class SeekbarFragment extends Fragment {
 
     private void setSeekbar(SeekBar _seekbar) {
         if (_seekbar == null) {
-            Log.i("this", "the argument _seekbar is null");
+            Logger.getInstance().info("this", "the argument _seekbar is null");
             return;
         }
 
