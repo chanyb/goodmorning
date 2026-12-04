@@ -895,10 +895,10 @@ public class SinglePageActivity extends AppCompatActivity {
             double dCurrent = Double.parseDouble(localVersion);
             double dRecent = Double.parseDouble(serverVersion);
             if (dRecent <= dCurrent) {
-                return false;
+                return true;
             }
 
-            return true;
+            return false;
         }
     }
 
