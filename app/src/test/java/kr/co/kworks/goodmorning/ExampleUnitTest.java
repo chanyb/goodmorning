@@ -1,4 +1,4 @@
-package kr.go.forest.vehicle;
+package kr.co.kworks.goodmorning;
 
 import org.junit.Test;
 
