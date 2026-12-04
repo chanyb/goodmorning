@@ -54,12 +54,12 @@ public class LocationManagerHandler {
     @SuppressLint("MissingPermission") // 권한 체크는 호출측에서 보장
     public void start() {
         if (updating) return;
-        updating = true;
         try {
             if(!locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) || !locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                 Logger.getInstance().error("LocationManagerHandler","-start-PROVIDER-disable");
                 return;
             }
+            updating = true;
             locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, gpsListener, Looper.getMainLooper());
             locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, networkListener, Looper.getMainLooper());
         } catch(Exception e) {
