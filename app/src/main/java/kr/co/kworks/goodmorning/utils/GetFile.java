@@ -70,6 +70,8 @@ public class GetFile {
             int length = 0;
             long fileSize = conn.getContentLength();
 
+            if (fileSize == 0) throw new Exception("file size zero!");
+
             InputStream is = conn.getInputStream();
             // 임시 폴더에 다운받음
             FileOutputStream fos = new FileOutputStream(sSavePath + "/" + FileName, false);
@@ -110,6 +112,8 @@ public class GetFile {
             byte[] buffer = new byte[1024];
             int length = 0;
             long fileSize = conn.getContentLength();
+
+            if (fileSize == 0) throw new Exception("fileSize zero!");
 
             InputStream is = conn.getInputStream();
             // 임시 폴더에 다운받음
