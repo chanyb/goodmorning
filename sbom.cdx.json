@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:36996548-3f74-4cbc-8d46-81d7aacdd5d6",
+  "serialNumber" : "urn:uuid:93860d9d-9387-4fe8-8cc4-f4302543c3d7",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-06-22T01:05:38Z",
+    "timestamp" : "2026-12-07T08:56:50Z",
     "tools" : {
       "components" : [
         {
@@ -17,11 +17,11 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "pkg:maven/GoodMorning/GoodMorning@0.0.12?project_path=%3Aapp",
+      "bom-ref" : "pkg:maven/GoodMorning/GoodMorning@0.2.3?project_path=%3Aapp",
       "group" : "GoodMorning",
       "name" : "GoodMorning",
-      "version" : "0.0.12",
-      "purl" : "pkg:maven/GoodMorning/GoodMorning@0.0.12?project_path=%3Aapp",
+      "version" : "0.2.3",
+      "purl" : "pkg:maven/GoodMorning/GoodMorning@0.2.3?project_path=%3Aapp",
       "modified" : false,
       "externalReferences" : [
         {
@@ -558,6 +558,69 @@
         }
       ],
       "purl" : "pkg:maven/androidx.arch.core/core-runtime@2.2.0?type=aar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://cs.android.com/androidx/platform/frameworks/support"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/androidx.biometric/biometric@1.1.0?type=aar",
+      "group" : "androidx.biometric",
+      "name" : "biometric",
+      "version" : "1.1.0",
+      "description" : "The Biometric library is a static library that you can add to your Android application. It invokes BiometricPrompt on devices running P and greater, and on older devices will show a compat dialog. Compatible on devices running API 14 or later.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "d0f242864af8614e1516743c8090f21d"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "3d4d3a881cc8cbeee5bf9dd6a4e8326f0e4b44cd"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "270c7b7d99942d5ec1dd88594e4648feb33d8e31d8c3c2ab2321d49d9abdfc1f"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "824c2e6855bb97bf8bc207a3469edcd58a5ca5f6292ad481973d81ce23e15f01095002393b7338deaa78f451ea3bf2603bbccc53ddce880da907496dcb1fa401"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "d16775a074132eff46a614e8a61e611562506cc235e3029023d7eb4ea69c34f37f18bae85b5c9e6f29fcccedb7ef1b83"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "c38f422b92fe643480e3db703bd05ef8b49567b9b9dd0d567ca8869745ede55123f55284a9bb851883eaab4b5137365a"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "b1b6c8881a9a07f2f247a533a05a27b9ae986e2cda343995044312df93ca7678"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "7451003c155aaa8aa410430e5d7dce8696d9227e1b9b70f778ce4456018edaab6d5f1191378cea90e25d83573a756ba68504e7cc68f5bde5b1900e34ba45b062"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/androidx.biometric/biometric@1.1.0?type=aar",
       "modified" : false,
       "externalReferences" : [
         {
@@ -1756,44 +1819,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
+      "bom-ref" : "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
       "publisher" : "The Android Open Source Project",
       "group" : "androidx.core",
       "name" : "core-ktx",
-      "version" : "1.13.1",
+      "version" : "1.15.0",
       "description" : "Kotlin extensions for 'core' artifact",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "fe2ecce12c6e10ec9b3922c5e0d199a6"
+          "content" : "9154038ccdf2e1afeae371897c5be116"
         },
         {
           "alg" : "SHA-1",
-          "content" : "f595b8c10fad9099f71a3c1fc6ded1c9b5010190"
+          "content" : "b45c3596eb3875fcb756552706aed117caf90208"
         },
         {
           "alg" : "SHA-256",
-          "content" : "19ba50d094c7368ede1b4ccf1195ceb83e35970736593f823e5af716f8d05d70"
+          "content" : "c72c97ff4a32308bcaf3061eea5ddf33455ce413cee4aa1d5c82440c5759d4bc"
         },
         {
           "alg" : "SHA-512",
-          "content" : "26147365d0239ec575eb13bc6741f4f2d05cf7dfe27922df55d0259252e416b07840a87ee58b7a8d72f1480c35cfbab3f6b7178e9cf5f17a984dd07932b8b1a5"
+          "content" : "978930b61fba4812ba65d389af0d8da95422206d965bc44ff9ae9891613cdccbed19c495994253630acfd492b8bedb74451f4fcd5b1a84b4cff54b24f3e1b132"
         },
         {
           "alg" : "SHA-384",
-          "content" : "f6f0c21809aabcc27937b96bbf98a11558d05e60d3fc8118617e074df9896f0c8e50430034793898161c62a86eeb4b78"
+          "content" : "9af78851a86b9bc8622f4233c8576c1866a204e123b2d7d49ebd41a2dc571229078ff7e25e5c3656faf4a73db159a9b9"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "4af5e8a60555db5cc7dfbcf9d24cdea25510f5907adb0ef5924544db66e6ffd830d85e0bad7bbf76d5951524f64339e1"
+          "content" : "d4611b1795e2b1725454af8ef9f2071711da7a56277eb080d45ebce888ba8e6f690dbcf9c1ab134ab2c203331b22f557"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "db6e1cafe5ea6a9f40030a5f14690ca72c0e0af6ca08057cc324a8c4c87f29af"
+          "content" : "8a9151b6b164d22df9abc1b77b288c5240d7f2fe77de8bc2be275b20d40352db"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "f45855b6677362db56ea65138aeb192c9b2fa985a208bcd8d1eaccb599ef6d48a8ab7028a3d8f4a705170d52f876008afecf3f8b4d8719fa0627b188453fd363"
+          "content" : "b03093bceee5859f2585043f3d7337ae8cdd4e348d7bd350659a14f88b99e8fe98c3d98fed1c75c25cf3aa72a34e3691f65a02ecc30536301b5ee434857b6def"
         }
       ],
       "licenses" : [
@@ -1803,7 +1866,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
+      "purl" : "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
       "modified" : false,
       "externalReferences" : [
         {
@@ -1884,44 +1947,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/androidx.core/core@1.13.1?type=aar",
+      "bom-ref" : "pkg:maven/androidx.core/core@1.15.0?type=aar",
       "publisher" : "The Android Open Source Project",
       "group" : "androidx.core",
       "name" : "core",
-      "version" : "1.13.1",
+      "version" : "1.15.0",
       "description" : "Provides backward-compatible implementations of Android platform APIs and features.",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "d26a9b2b5889b0f8f85f01c103ad627f"
+          "content" : "bfb5ff8c0fa49dfef21d0fcc3fca8474"
         },
         {
           "alg" : "SHA-1",
-          "content" : "4606d420282fe1e5c8d5c4e647ec188e1045b7be"
+          "content" : "e8d4c7eeed12403fdd2d5ef29a00ebe946d530d6"
         },
         {
           "alg" : "SHA-256",
-          "content" : "2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59"
+          "content" : "432b85a1974076e14b487ece4a28c59a84f1b9efc3fc8be72cd7f05d32055e51"
         },
         {
           "alg" : "SHA-512",
-          "content" : "8c58991e430c38ab83af902704af32f4e2ae3bd0b023595ad8488516c45ba4e3313ec9077dbc944da802a673566864cadeb2025b3240eae8adc7b8c8b405e890"
+          "content" : "bbfe3e53b060988df5597d9251f6a2170ddcaf9b4e977c13c3da708d8452ac74efd7d3019852cce4ab72da6393312312ea2cbf9c7af476f1d3dba03cdd186214"
         },
         {
           "alg" : "SHA-384",
-          "content" : "08efbcbc08deaac88bfa01c56f5529b893226cf43da49f527c19caf1fcfb95fec97738aff2488c5f1b73e20b9c15cf5d"
+          "content" : "ddd346f0d070eee8ee78f63870ce858f7d981f41215a43322e03ce852f8fa7ef57c229bdc97d65856fe57292e0dabae6"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "0886de9ed00733264dac7e35e399ccdc3ae2cf41d81fb8723dc842f1c89ace5d553f7774f4a8ffa6601a94421e49a2d6"
+          "content" : "ec5f3d6435fd13aad2dee83033a72d2e4c4f1fb604d77e3e0a70701092553e681e327a5ec834caffdec2339e9a4c40d2"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "60e319c47ae9a69ea1e7ef9180b74c6c48790dee1d6de574696f64c0a203dcd3"
+          "content" : "5cbc04b41dcf843149eae40c9651d9cf13c77560e6dbb0ccf569e6cf5abd3312"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "7ec8da12ba917e4316feb4e9dc23226e82b6f351824ef337ed0c917204cdb41a541304cd9292613e018aa28ee24c0480c9dc5a1de2025647f0e2c2d530c55c18"
+          "content" : "f856284a77158d2adb5de45ec60f7cc20b3896d85654c568bdca1786d961e48ec1a9869e3a23c822367f0a9c0c0dcc162c9680bf7cf83093f94396ee92d092ac"
         }
       ],
       "licenses" : [
@@ -1931,7 +1994,135 @@
           }
         }
       ],
-      "purl" : "pkg:maven/androidx.core/core@1.13.1?type=aar",
+      "purl" : "pkg:maven/androidx.core/core@1.15.0?type=aar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://cs.android.com/androidx/platform/frameworks/support"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/androidx.credentials/credentials-play-services-auth@1.6.0?type=aar",
+      "publisher" : "The Android Open Source Project",
+      "group" : "androidx.credentials",
+      "name" : "credentials-play-services-auth",
+      "version" : "1.6.0",
+      "description" : "sign into apps using play-services-auth library",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "db259a60b9bfac8446fc9d0f731cf824"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "59823a6291f14f038d6173ffa359fe2febe6eb2c"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "837a0a01988f93182bbe3e01007cbcc2a9ac9185c934153a136b37ac1bd8cc48"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "219a3238330d46ec6a077b7301dc3ea5e12c594cea68a7c33cc46385bf03fa787434e4f56fd4c292e3a0402c055dd3efe7f864ea7b150e950bbc344cfee05d56"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "dfbe2665bc6b8dad5fb1746a99b927eb1ca56d3d6b16f31fd0ee4a31bf4267ed6ee6fb3471ddd2755d4bdeae13cea148"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "ebd08d79c0831cc0ddc3b0f544a399b1489046fea2ef6c33048eafd7f33ffe30bcc86d6946b99ac63df035c1220cfad7"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "8101f6411a5b7725bb1c48d31c5939c62a13679312b46eff47308b17c4c70e9c"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "a21671275659b88d1dd1aa03d2ff5891dad4ff7b5f99238802374cb09cf3c715d794992a3839435eeeaa918d9cd402a37811363a8bdb10ee6107e1d3cb976d6c"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/androidx.credentials/credentials-play-services-auth@1.6.0?type=aar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://cs.android.com/androidx/platform/frameworks/support"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/androidx.credentials/credentials@1.6.0?type=aar",
+      "publisher" : "The Android Open Source Project",
+      "group" : "androidx.credentials",
+      "name" : "credentials",
+      "version" : "1.6.0",
+      "description" : "Android Credentials Library",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "bef5928911f6a1a0d51efe0b2244f756"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "c55ef43bd30fbe62168a22c5df509116814a167b"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "9051922592ee3c92370ce3f942d66661f1e9050ac5b370932c71f0a380acf227"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "8d16079b5df078f9e7491f099052e24bc4aa2a97dfdb2cd000def5aceb115780fb298c2fe496a1fe1ceaa322c809772600442abead93493e21f2a9a9b1685dd6"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "67283631b2c98a968e9c3f89e255516f93380b4b8ca00a1b247340209f9e6374e8b8c3dd225df0a0f714d9c26c88b6a7"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "ad00d41ba837d5a8fdb65ca51f00a8f0dea7b9d563ee18af6a04871f525d509b17af8db42c7e621599f92c365b731643"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "6d05b02eb81083c8276ec02fc3d538b2f6d5b39f643b1ccb879eb35f1e0f5997"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "aea3a84f2040c6d8f9bc5452674c1b025d925d05972f284f2f1eb36d045d27443bb69c35bccdf4321e48eb7f592dab672da4af7ff5b645ca9a7d94afe9b9a300"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/androidx.credentials/credentials@1.6.0?type=aar",
       "modified" : false,
       "externalReferences" : [
         {
@@ -3459,43 +3650,43 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
+      "bom-ref" : "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
       "group" : "androidx.fragment",
       "name" : "fragment",
-      "version" : "1.5.4",
+      "version" : "1.5.7",
       "description" : "The Support Library is a static library that you can add to your Android application in order to use APIs that are either not available for older platform versions or utility APIs that aren't a part of the framework APIs. Compatible on devices running API 14 or later.",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "72f20a10506b65718c2a01bf00e4f637"
+          "content" : "3fcd69122afc618f3af5e76aa4ce1649"
         },
         {
           "alg" : "SHA-1",
-          "content" : "de58ea6b5ffbf3ede9ba6919eb448e23353f1e19"
+          "content" : "049fe69bb50cdf391fd3b823611672371a6bb476"
         },
         {
           "alg" : "SHA-256",
-          "content" : "bc3c2431dda42e94bb9511c587eae890d276e4aafe393a8da7b00169186dafde"
+          "content" : "59c74110b99378885ed06242f8a26da305ea4dca53ed60163540dd0e2e3c6675"
         },
         {
           "alg" : "SHA-512",
-          "content" : "d8be1192e5c4393838746d080dd68ef379fac29e87670feac1da53295411ed5ecf8562dc27c77075d8a8791e4def54c05d1b7286e950f861b87236224c3b8568"
+          "content" : "c8bc6affc986d20e3f279004989d3f8a8360f86a1c5c0bfb77ea1302ae9770992f911f21529204564d435b45f6691b494ec397d868c89a57850bd82f721e86eb"
         },
         {
           "alg" : "SHA-384",
-          "content" : "f2d71133c2164cfbf4beeeada6c137d52b9a40c10309653dd6601dbc517ff339e6e6f82eeeee58663d1be984e9094cf2"
+          "content" : "1cafa0004f7a17f531d6b94f34c95ebd818fce2281219f5da70ea9e9f73acb9afe357cfa8f352ad2443df565091cf407"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "f024e5cfc010a9527b6fc08d4bba01e7182e4cb8f6c8e4618fe7d28fbeaab046362d4e33158f289f320de49bed5b3bf0"
+          "content" : "bbe9121615dee846a8f4f98458bc3abc5f1d491d180c7edf52acf6c0db00e4818ef849c412112876333c9e224740a078"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "0d7ba389012388ad0d9668a09ca7858d33b8ec17306873bf7e7625ced527f33a"
+          "content" : "996f61f13860552e5bf855c1e5d3e4f9a70cfa04c1ae845f216248a350558381"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "f2e97f3687ed5116eb7f9854c15e15ed60696de241d3ed476546d80891046191ed6e09a0c9392f2a37193ea757baa4ce014f3c17bd7fbb3a85f0fa7891fe6ca6"
+          "content" : "5b23af929944e9c728c850a3326c1b890e4565d19441ac89e0ffaf83f784367861a464562ec66f4ec4a43fd50279a6e98995ac8ab3feab5e954e03098ea46cdb"
         }
       ],
       "licenses" : [
@@ -3505,7 +3696,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
+      "purl" : "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
       "modified" : false,
       "externalReferences" : [
         {
@@ -4536,43 +4727,43 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/androidx.loader/loader@1.0.0?type=aar",
+      "bom-ref" : "pkg:maven/androidx.loader/loader@1.1.0?type=aar",
       "group" : "androidx.loader",
       "name" : "loader",
-      "version" : "1.0.0",
+      "version" : "1.1.0",
       "description" : "The Support Library is a static library that you can add to your Android application in order to use APIs that are either not available for older platform versions or utility APIs that aren't a part of the framework APIs. Compatible on devices running API 14 or later.",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "1d3b36075b8b5a21b9d26f4c0237548f"
+          "content" : "dfb5e5a92797c58b6ab7d32bf85c031a"
         },
         {
           "alg" : "SHA-1",
-          "content" : "8af8b6cec0da85c207d03e15840e0722cbc71e70"
+          "content" : "49591a915750c6483e1791daad039e0af71cb91c"
         },
         {
           "alg" : "SHA-256",
-          "content" : "11f735cb3b55c458d470bed9e25254375b518b4b1bad6926783a7026db0f5025"
+          "content" : "a83b597cd2409dc177f7f932f7c4082ef7b5508b69b6c4ba71607e75dbd99971"
         },
         {
           "alg" : "SHA-512",
-          "content" : "dde64673772f75349905251e8914be29836a267317b22e123017429d7bea3daba579950d9d646fcf214126455fb0072ef4ead872e250115025b50d042a28eff6"
+          "content" : "d4745cfcaffcf6d0b4ad4974a74083f33efc61bf65119dd3793b906470f1840a96ae8198a4a804c497caf11f750e9f6d1dde5d981eff80fb48582c758935ec58"
         },
         {
           "alg" : "SHA-384",
-          "content" : "4fae7f5a7bbcf8c45be2dc3624b244129097c3adc6f61e25234db23b16c197c992fcca4984895981b14aa8cc331f378f"
+          "content" : "3d7ae89be8a61c30ee837420b50a410bee923ed99f2d64a3493c5b4b088586d1883d08784f489eeed193de75a9ae80c3"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "c263739339b3bfb31b9e96428f6b28b883982d52c315f2d6f2fb8ed5d0857182b69b9a371dc164a3dbff33328243b1a7"
+          "content" : "bb824162e834439961e742c6c84961e923f047e444a0e16b4c7189fe1df8eeb57a9cb3973d7cc0447f5ed5838f91d765"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "2d4025646fb34fb81f995d6952c2684549270e90a0618a57a7775e5050a9bdd8"
+          "content" : "4dfd740cf5e42ee279c2919847363fe9050ac6c1d73c4ea27691b035897456cb"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "4f95c44cd4803a55f1e6382ccfab2eebecbe6067e3d7fadf0e6b3aded3a30221cc49bad80d811505a61c6fc94a7d7d14b5df2603ddebe57dae769ae45f03b217"
+          "content" : "74893f7ab5ddcfc03dd636690ed6135ba3ebc1446072eef2d9bd011ff64f1682328d76c6eb1584acdb27e484a99c839fa2c365085cf80cda3ba3e133bcdb0410"
         }
       ],
       "licenses" : [
@@ -4582,7 +4773,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/androidx.loader/loader@1.0.0?type=aar",
+      "purl" : "pkg:maven/androidx.loader/loader@1.1.0?type=aar",
       "modified" : false,
       "externalReferences" : [
         {
@@ -6577,6 +6768,234 @@
     },
     {
       "type" : "library",
+      "bom-ref" : "pkg:maven/com.google.android.gms/play-services-auth-api-phone@18.0.2?type=aar",
+      "group" : "com.google.android.gms",
+      "name" : "play-services-auth-api-phone",
+      "version" : "18.0.2",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "692b9d259364e09a6abd370c1fbf6f81"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "7761647f560910ff979281f93d486fef2d2a0083"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "bfdf380e7400a9d950cba4dedc152b1bce614a87353009e851087428927cc240"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "e86c8999fd0962edec153692d0febe6c09bf5470ffbff4d56a6eb9e9f6e520b7b27f41d5adc4e5d23ea45b07c81695ebed954e774adaf2d181e6da9b837c66e8"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "f4990137847865f7f55e49f574a42eb7e9968138a639e71058dca1f63aeb0e2e57b2803920be4b06e21763f0427f8298"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "5b055b392f1fa9f862d48adbe4e682565666223d1d3be783e557e0bd8d521ff11f9eac05dbe1801e32f4439bcfc5c57b"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "2a41b1af165e8425c5109bec4c9f64ae9b6938bb0d1378ed8e9b50d842cbf62c"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "c7dd4d5ba5eca0cf8a779501414986b6b1d3014a0d0d0fbfca90bb4e37cdcfb78d3d2e902bfb8abcce8fba5223cbb7bbffa473c9c684936b78b76b5eaa40006c"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "name" : "Android Software Development Kit License",
+            "url" : "https://developer.android.com/studio/terms.html"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.google.android.gms/play-services-auth-api-phone@18.0.2?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.google.android.gms/play-services-auth-base@18.0.10?type=aar",
+      "group" : "com.google.android.gms",
+      "name" : "play-services-auth-base",
+      "version" : "18.0.10",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "920c74b52f3c9eb15846807d8509de19"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "d7b135c179bafd097e074ee1738b30414ed73d9b"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "d8bff2c98d239633fb550229e527779425bfb51ff04b96ac0f12d3acba0b1f42"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "397549c5e02f9a8c8a3075564a3d72e2f6138da78665cde20ab080863364a1203ce4ace52d82ab9cd8b3b0630ab5f3b3af390267f362aa767c8f5c9ffe7e711a"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "ffc3fbe1a4ad7d2504971700a7e26eae8ad03772a5c2f4c2c4d2b3af1fb2a1a15d9013a84da01770a526b7f02c539968"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "4b7dc6d608e14ecfd200e03526c30c916ca0502c6dc3117aaa4092a337298f165f70b6891e6cf37ce9baa601f24eb808"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "7bd82494db85fa48b4367bc999c0db8665487b4663088bf73d6442a0d2f83c9a"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "cb9b3aaa6596eac078cb5f62fbd832a73424777d3be63cbe624d9e19942e4152dd58296707709e39bb5982570a1b3dd4f727bb55124e024687303859ba74ed5d"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "name" : "Android Software Development Kit License",
+            "url" : "https://developer.android.com/studio/terms.html"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.google.android.gms/play-services-auth-base@18.0.10?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.google.android.gms/play-services-auth-blockstore@16.4.0?type=aar",
+      "group" : "com.google.android.gms",
+      "name" : "play-services-auth-blockstore",
+      "version" : "16.4.0",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "2e05e222ad36053fe3e8671477bcf4bc"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "3420113130f15d15959fee245c35707a267b8862"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "7e70f20ca8710a783bfbdb268b35603105089e55134313c977e5ba6a0fae4938"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "bfc604f774424984b66bd16db9224ea979229dfbc86a74a9afd46cea75a158c66ce268bceb99560f89a04f99d4635a311ca2595c19a79371786d102429e0da83"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "5e9a8901d04cd7e5bed7d37f02121bbdf68e6f5b819d935524783b9bbf0b6d54f00b23435ca851f5a2e1bd255ae3fcaa"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "ba8b254fb6072495bcead79a7e527fa999dbc7c6374b6158f706a5ff2be45bc31587286cc52243b75848374f08f540a2"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "33ca804b6a92ea5c96a6e4cfce3188b1f1ea8adaf3bfdf59433b0c3f3d6b0837"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "54cc5c31c136dd17aac285633dc989cae0b8a14f63e61cf5301c04ae5ebc4a768de8e47ad053d47b89f2e0b3c76ab5c2525e0974dad0f3f0d4b92f08f32e23d2"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "name" : "Android Software Development Kit License",
+            "url" : "https://developer.android.com/studio/terms.html"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.google.android.gms/play-services-auth-blockstore@16.4.0?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.google.android.gms/play-services-auth@21.1.1?type=aar",
+      "group" : "com.google.android.gms",
+      "name" : "play-services-auth",
+      "version" : "21.1.1",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "7fb36060d81e2b95b4a9ae95c1371672"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "700a0ea64adf640ee2a8df84de5c8e46dd9bf703"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "d73155e83e97875e93634ca9fd27d0159e2218f3347c53aeaaf0faa2efaa280f"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "29cb9d8413159b90a63349e14e53801f865fcc86088eb19f4e090d31b7816d40a68075f4b849e48893b1ef1b6b3558e395b61d07290e52a087c5b6d57d65b1b9"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "2a9ef74b557f31324acfce13d62e2496bf3f0df0ed4167660111f1f834d17997a5e7d25419bbaaf79dfc9675dde8e94b"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "c80e9cf04114d7dcbd17429a1d00d2ff7c3cacf4db900d677598daba2c6933185fe243a85bba1d574c14b4293825af0f"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "20d49aa9c4e38e4a90d5b02a2603e4a9b59c4d31cfdce0b326e352755f4bec46"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "d77a7771cef8de6b74734ba1a58543f1b8e026c30e178c4f31cd692084188d8fd18dd970a69724849ef4baf31187a9e3c0bb3846c0fa8200d90ebcfdc26380b3"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "name" : "Android Software Development Kit License",
+            "url" : "https://developer.android.com/studio/terms.html"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.google.android.gms/play-services-auth@21.1.1?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
       "bom-ref" : "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
       "group" : "com.google.android.gms",
       "name" : "play-services-base",
@@ -6748,6 +7167,120 @@
     },
     {
       "type" : "library",
+      "bom-ref" : "pkg:maven/com.google.android.gms/play-services-fido@21.0.0?type=aar",
+      "group" : "com.google.android.gms",
+      "name" : "play-services-fido",
+      "version" : "21.0.0",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "66b5f5284b5dd11545a5134e0ea2b5c9"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "63d009a967c95a40ad89de8b6c7e821a5422e8c9"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "e5c10dad0192a37768a412650567e2e3457c7092b00dd8c11ec97bc36f8fa860"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "7c64a49509e3d3f37c8a173f792a673356ca0172e144ea0b73886333dc3a46b2d686448ebcaa0db42cf170f7aa1a4e2ca12522f91332d5eebaa0590977d8f520"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "1f94adfede41b11da3e7f42d3d42132d29422a8214e9dd7922882f236d49363654e72408a0791a62a8dacd8849c290c9"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "5d8d0c394875a8624656b3adbf8b522e0a1e3d1f3d308a0bc474e34d122c1202dc39e124a6a3bfdd03d74e55e6e5fe12"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "ee0b28b388f614e3a9a6b2ae5e04ec738a3dcb55eca0fbc055cca8450278385e"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "80413c40fcac012670b75f8f2fb80e90cf0a57b2f3c2c849e60f80fa446997af41fa563d4650ba60e5a83bfa4ed27081645d78cbe751cdb9e642f79538797b15"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "name" : "Android Software Development Kit License",
+            "url" : "https://developer.android.com/studio/terms.html"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.google.android.gms/play-services-fido@21.0.0?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.google.android.gms/play-services-identity-credentials@16.0.0-alpha08?type=aar",
+      "group" : "com.google.android.gms",
+      "name" : "play-services-identity-credentials",
+      "version" : "16.0.0-alpha08",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "ec1fc60795b047c45a983e39367f7ca3"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "e7f04e6b2014b1ce80754b91e4f1158b13380ace"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "8d001d314c54d6c7c011415c4df74a55d2fec3c2a7fc9d5fff59a8d882ff941e"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "484bdfaffef2301641402f4a3e62a1329cd10ec250115c49a630231164892573d3ba354b9a7d7a53d6390d8888c9e7673af2bf94e6fd4a2da87cb5bb8b41fe9c"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "51a5628e8d44f5a1cbc20fbba735111ce94503514ef08872d536ef6ded100902c8c4670b8da43887491c4fd3627c4f89"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "47ad08b5099e113029f8d1df44f7920f1a1cfb3abb6b36863eca14e2aa17abe5bd700b1dc5f9672929a6f87d02749920"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "9315583fd24f86f515f805f5418a7f282a16c8656baadd21e54b0192fdc081fa"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "4ef8686b133b40db825d5d5404610bc3d7ae0f82ae33942d5a8e016b72983c55123f49b0e6982e507b64ed22a83c516603e2b17f589130a4d53abbce96931047"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "name" : "Android Software Development Kit License",
+            "url" : "https://developer.android.com/studio/terms.html"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.google.android.gms/play-services-identity-credentials@16.0.0-alpha08?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
       "bom-ref" : "pkg:maven/com.google.android.gms/play-services-location@21.3.0?type=aar",
       "group" : "com.google.android.gms",
       "name" : "play-services-location",
@@ -6909,6 +7442,63 @@
         }
       ],
       "purl" : "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.google.android.libraries.identity.googleid/googleid@1.2.0?type=aar",
+      "group" : "com.google.android.libraries.identity.googleid",
+      "name" : "googleid",
+      "version" : "1.2.0",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "1abe399fe92ebb9fca33df5f7f0732b7"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "a6e16944637e1395fe8c5cc2f93e4cda8a40c4c3"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "f49e88107f90ef0d1250d8504e8eba18be8532b1286203c92f28bf6bd15814ff"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "db4875fce8325aabac6960f9b09f71ba49e1b78f7edcd09134488bf43f51d9ead1fec07f9eb01d00d1a37727fa54a1ef9e56137226ac716c97e1569dd38d3ad4"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "1ad102bd70b1f7234acaf8d421e8ceb6f4c020d3c8660854c4af170ef2b9bf0d5f41553e2f1497928162bebf5eea97a0"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "0433b0b5aa7d2ad7310231b13302aaede48752b584f18aef45a78a51895b983dda3d87259108b3e98f3dbe2f82289acb"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "549c410d554b9963bb187453e78bd5bbce04db7e043e61534bb63c1df7dd8faa"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "3f000959c85c81d72c9151d71c0932005af2e2d02fde6def55b8c84aecdc3307ac5239e7bf70c2a14c70061b54a0bd8d3d035267f1d31360cf1d3092c4f89fff"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "name" : "Android Software Development Kit License",
+            "url" : "https://developer.android.com/studio/terms.html"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.google.android.libraries.identity.googleid/googleid@1.2.0?type=aar",
       "modified" : false,
       "properties" : [
         {
@@ -8560,6 +9150,293 @@
     },
     {
       "type" : "library",
+      "bom-ref" : "pkg:maven/com.jakewharton.retrofit/retrofit2-kotlinx-serialization-converter@1.0.0?type=jar",
+      "group" : "com.jakewharton.retrofit",
+      "name" : "retrofit2-kotlinx-serialization-converter",
+      "version" : "1.0.0",
+      "description" : "A Converter.Factory for Kotlin's serialization support.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "13ee7f8959a1d4b6d3c1d1e55a1cce5a"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "99f70a2daf3256f048893c79a2b795f476f1789f"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "d354b514772e2c70d13d3711b3fabfca74b65c3f397c36afcf5ca8ef5e93cd81"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "024653b82ea1cff19df33df4702d3be76bf7b6555bba3a4c6cd822d6f0816bd2d1c7ddffa322239b124f0bf35d94eeacd3a9230b1c14bfbbe83ece6f29be64f7"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "f386efe110360282d52c0bf05e9227965a7e4ab268362dbe9d14d67d428da3a1ea77e17057c7fcd5742eb9ebd8c19c45"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "88aeab32b723e073801dbab58abad7c48f65d6de3a62671d35f6e3eb21c00026cd7574ad2fe4b22ee42df23ba1075910"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "ba28b432fb8be9a9829fc2b8cc330a967f623bf26f62bf00147f3de32742f6ca"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "c34529227c17fd176cb0c426585be720f3b975cc732f9985b6457cbea8452ae90a5b9132b9002fc9c18afec461bdf4f2ee91e9185dbb73a28869e2e7cb338f4c"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.jakewharton.retrofit/retrofit2-kotlinx-serialization-converter@1.0.0?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/JakeWharton/retrofit2-kotlinx-serialization-converter/"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.kakao.sdk/v2-auth@2.23.2?type=aar",
+      "group" : "com.kakao.sdk",
+      "name" : "v2-auth",
+      "version" : "2.23.2",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "0740951e9fc70d54225e0b5c1b7900b1"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "1bd6bf958e874556d1e273e551c2d621eea6a1e2"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "64e28a089d127f31d328e2d6d5cf56eec0cf47590542c59842d7e03aa6bbb550"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "83e08a02c66927de46d5ff27e4f3f71ab707e2eabc30192dcc950a313f920e2645f8ec61c8da1744faed55050debb0beef00880ddbf0687b5ebecd8bd3448916"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "447cb4abe32763014e02dfd86706245158d47656f154aeff4470a293e9f15f8e1b66e7c42b6867e2b8256ef61e0991c8"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "7ea97d7abb31d7b79c2d73c4991beca2e202560234b46683aa6422b1e32465fed5868a57791f45b45ce0aa903bb9038a"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "e2b865b7272b8ffaa100a21cd7bbebb2bc0f9afae82333f35b05c33b60520c3e"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "c76b358c78d440dd69601930f8784ce242645f5e3b92c7161641bb5cdc36766b3fc2db92cf2b6e005ba9458ac552763dfe8ada336963e85c37f9317f8efd9dd6"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.kakao.sdk/v2-auth@2.23.2?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.kakao.sdk/v2-common@2.23.2?type=aar",
+      "group" : "com.kakao.sdk",
+      "name" : "v2-common",
+      "version" : "2.23.2",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "e9f827a490569e02a7e716082f9507df"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "6b5e41e0fb483b3a2dcde6267c983b5467029d25"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "0e601acac3604789f9a66595128875c375223189df68f1a5bb4ea94cd0b9cf27"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "ec3d7bfcdebd34e3e44f6013023fb4e985d5417dae5c986872f422d57065e10302860bd977e8d4568065ee9e8f823a8caa2bb11ca1ea850300c3c3b950411b74"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "a0e9b883a0791e707c4461f06d8d936b458065a890b4f0037241627ab7aaf877a30bd23d364616d4624fd53c3d9623db"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "f661004027f41f6b209c40e3a6b3f0eb0d4d19a523700b83acfb2b9b12dce107a67cbaa5473958c44deabf27d0c5cb12"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "e407bdcf868dbe4d75fcb6afb25a8bca26c342990bccffbc446b4dae9d4990ce"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "1f885363859d932baea296df8ed16e0306b24923626ea6d9dfed2ce1ae11710b93bae615387c415e19c1b925c574bf08fc544feb1c2a0242dd338beb788f9776"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.kakao.sdk/v2-common@2.23.2?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.kakao.sdk/v2-network@2.23.2?type=aar",
+      "group" : "com.kakao.sdk",
+      "name" : "v2-network",
+      "version" : "2.23.2",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "680dc87d8717c6694b32c56f9ca838bf"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "95b00fec8772fbc870b406d662aab3f3fe483110"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "5c64482bbf5d85f1a29486591c7b4b4a015ad58b2124ef6af86c353808fe79e2"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "4a67a45e8b19bd6f8b4d770fda68e1780dc0e8a13ce1d9f66115920020671e1ac6afc32298f9fe2170ce0807db8f391ef3c2d44bc08be1e5cd5ca496612b07f4"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "2713b314010e656b65f5cbb9bbaba94b5f9c91d86d3277f7e11f361c0d2a880c98ff2c1f46581ae77dd0db4cb1e5c3d0"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "b0379ff6623e48e31b233cf2d0543354309992f9e8f315a49c4bc1cfb21692a7443e02c24841341324f8c905dc655b27"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "aae41a02a709e15bf1598b50bdbd73af1d38fea58e20fd5818428ab733a2793e"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "8028b6e84e6057bd753a5258e950f5cd20f98b39d2bb59fc74d2ca503bf9014a5e3a01f9a47bb9a74495763d217302c3ba5055a8dfc46ca49a96c2fc3942c870"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.kakao.sdk/v2-network@2.23.2?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.kakao.sdk/v2-user@2.23.2?type=aar",
+      "group" : "com.kakao.sdk",
+      "name" : "v2-user",
+      "version" : "2.23.2",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "85e6a7b779710e324fb5b7ba81f8f017"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "1060198c664b7537d6ace5860557e2bd10c7cd21"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "7a87183c3251bbe040aa9f1ff7e1d734f0bcb695c4805c23e1d4178ab2bef5c6"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "cea54013b77865466cd59ab70637ac48dc4f02828a5cbe44d4882eebea96e31b5fb3fdc86e052d35a0fd858096e67dc51c07deac0f762d8d678a0361898e6d62"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "d67e966a1e2b958b0a26b2f63c22f86d78c96c84ffa6a8259aa57402155ce4e8b64be544669c4a8972742eb45a16c0ae"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "54837fa95ad4e272d8b81620d864fb8dff888619c6143892a63dc3d77122489266d5a14f812193c2c2a6783c3cfe0174"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "f3279d3913f63863697bc9bd83ead65ea8e2ee58cd8947a68981c327bbf0fa9e"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "5f0cbcb0432604e35cf2247f48b4d419755d7f62eedd25be64c7d72e46c784398b859bfb5203b7f7aeca54f728d15ef1882acc7f91580b63b4e0dd76417364d2"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.kakao.sdk/v2-user@2.23.2?type=aar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
       "bom-ref" : "pkg:maven/com.naver.maps/geometry@1.3.0?type=aar",
       "group" : "com.naver.maps",
       "name" : "geometry",
@@ -9097,43 +9974,43 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.2.1?type=jar",
+      "bom-ref" : "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.9.2?type=jar",
       "group" : "com.squareup.okhttp3",
       "name" : "logging-interceptor",
-      "version" : "4.2.1",
-      "description" : "null",
+      "version" : "4.9.2",
+      "description" : "Square’s meticulous HTTP client for Java and Kotlin.",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "7c71623aa9ff4b8f1cbb51252d8680fb"
+          "content" : "059e2387af7bb53c1ef93e9152593881"
         },
         {
           "alg" : "SHA-1",
-          "content" : "1acac9b48ec1f8dfaf18e027cf913b5eed554fa8"
+          "content" : "c61dbaf54ecc6da57c8243e7867892c7fd2c8556"
         },
         {
           "alg" : "SHA-256",
-          "content" : "6314e0dba26d6d6b627365aece69add7e4ac1f3a8ecd7b824500d662d43437aa"
+          "content" : "e5288222802c866a43ca656694f68b60a5e11b2ef8d01708ff56538f846f297c"
         },
         {
           "alg" : "SHA-512",
-          "content" : "a8e803813047fcb05acef35d3f88410733ef30b7b99ba64ba513a18b76a96da2cc7f330fccf459c385a9bf48c2a179ba9f83e4829784dc02d9bb614c55dbc0d8"
+          "content" : "516c456e68811715441206d5ad3fac429a194f2e43f96aef0e68d179eaa1ac6d6c20867f758d27ddce45b9ec086a11e2e4e9402cb2d025ec7013689240098f5d"
         },
         {
           "alg" : "SHA-384",
-          "content" : "ff80720f1e43feb9ac18e0d07f05b5edf8f7521f1f44079dca82b3ef5ddbbbc8813ed6c6ca6ff95ddbe69e5d2e434e2e"
+          "content" : "061b13cdc1f6370d14f0060929fd3660b6379c507fd58d20723aa9b90c6bc443934a97f6b48779307cd8fd35744e2696"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "45d5d3ae1a91d7563b8b7305c49b826a01255344b10ee9cf6b9844f52d85515619a0d457ad5c0f1aee265308b66f8d96"
+          "content" : "ba630a421bd1b9e141efbe04669b59a545defd0450feeb57814a4206a1dbf74a54c20566329a364b4816a6e0df66b4c0"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "4198ca86060f0200a90fc7cb191c31f52c77e636b8d7420720bd7371dbfc21a1"
+          "content" : "6be55bd2f2d9d2a8cfa6d37a451ff88bd6d3eacc3c304b7496eb4f87adb0b3c5"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "317a971d97ef4d679680215e2257266caaef41a045aefeb9f321b6a0a2fd72096736d3a25f4f4d92131b12ca00787db58a44121d69b738ec961e8f9021cb10ed"
+          "content" : "9a75434591c10dc49c668e11076f40a7684a44fabfd48e3cf639e52bca609a783e9ae77024714f8d9a53acec472d7b8aaf34b05b116520eea063b80504f4e173"
         }
       ],
       "licenses" : [
@@ -9143,7 +10020,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.2.1?type=jar",
+      "purl" : "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.9.2?type=jar",
       "modified" : false,
       "externalReferences" : [
         {
@@ -9441,43 +10318,43 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/com.squareup.retrofit2/retrofit@2.9.0?type=jar",
+      "bom-ref" : "pkg:maven/com.squareup.retrofit2/retrofit@2.11.0?type=jar",
       "group" : "com.squareup.retrofit2",
       "name" : "retrofit",
-      "version" : "2.9.0",
+      "version" : "2.11.0",
       "description" : "A type-safe HTTP client for Android and Java.",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "890d951895e6d080185377c741526002"
+          "content" : "bb518c7b3078881a452b5e82e14f571e"
         },
         {
           "alg" : "SHA-1",
-          "content" : "d8fdfbd5da952141a665a403348b74538efc05ff"
+          "content" : "6ca8c6caf842271f3232e075519fe04081ef7069"
         },
         {
           "alg" : "SHA-256",
-          "content" : "e6ea1929c46852f5bec66ab3357da383476cef4e8d1deefdbf195b79cc4d6581"
+          "content" : "9f4fbbce70728584fbeed38d4061f36d4477e89bca74b4e2ac8aeb6819b0fe43"
         },
         {
           "alg" : "SHA-512",
-          "content" : "8abaaf318db60f5c85f7b6c0d0c6514cf3872f07961e731b6011dea99b1f6c75fdb9a54a841df6073f0dd81d433047dbb4ebba8551c98aecc8b63a38f2b01168"
+          "content" : "24ceb5ac93c85fbc719a9fa1505efaff607b01c1127305737668565bb7aeac1a07b354aa10539f81e7397a422d65a80c69a20e3a4e57a87708b742c3d1c1688a"
         },
         {
           "alg" : "SHA-384",
-          "content" : "985cf8250284e75c9fe22210b9036924345bcfc7479b02082d029cb5a9f40a627a9ffbdacc8f38fbd6a7feaf4d5658f9"
+          "content" : "fd461ff794c4ccbf5dedd91005102e984051508475458d30b42da1f31755337e412a673c837e2e1d6895f8028e18fe7d"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "6a7afc288bdca8093bba3776beac98b00b268c5a67e83e58571c37011d4c5d2fc42df1334688c7b3b065d32c236f9f18"
+          "content" : "fd7e8d96fc78ea5bc4fc0d312327ac61c07e2f1aa2b7e4a6b549817e57ff2b123483569439e1028ebeb25bd2fa7b8daf"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "2cff60b8f48ea014c01ad14be40ed33bd76138c1589d928b48edee35fe367b6b"
+          "content" : "9c664d759285d7774debb52609a11c5e090baffb2e036221c66f7f4de569a7ff"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "e6b395fda78a23ce0a9c6c74c9c36f634ae089e7ba4a116150774ab07ada78c52f1cfc4f5de1d3f10c5215a4e9e2333a1413303c9f4f5b2867d1d7cface37726"
+          "content" : "7503c6a149eaa575882a6753e8e61d0919bc757bdb3f0e0b9299ede97d235c5d5d08381845d20b59853d5f35089fe43d026106b5d383a79837a83d3c9846586f"
         }
       ],
       "licenses" : [
@@ -9487,12 +10364,138 @@
           }
         }
       ],
-      "purl" : "pkg:maven/com.squareup.retrofit2/retrofit@2.9.0?type=jar",
+      "purl" : "pkg:maven/com.squareup.retrofit2/retrofit@2.11.0?type=jar",
       "modified" : false,
       "externalReferences" : [
         {
           "type" : "vcs",
           "url" : "https://github.com/square/retrofit/"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.reactivex.rxjava3/rxandroid@3.0.2?type=aar",
+      "group" : "io.reactivex.rxjava3",
+      "name" : "rxandroid",
+      "version" : "3.0.2",
+      "description" : "RxAndroid",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "5f11a71d0a031a664b7ad7da5d1d37f7"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "ebdb0aa43778ab51cfb8047453c2cf4936ecfef0"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "18fc3d5a89e83df8b7cd4a5a4eb42a9ee525ce6477e1302794b3449f1d75cb02"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "3d461107c46310bf17866351117045b7802caf486e8172c2b568203dc18e6e322390eca7d157ec92a27ce00bb4663d0b571967ad4b5e853c887bac4a3c0ab598"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "4e66dd1fdf7a05f6bb077075b4015867a2b602caea16cfbb7c8cd0729da6bfe612b628d205d57088f379ba01f10be895"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "869e2ee70ac8a5ea6febe3f2d599c58042b28b4df2a6d3d68f35d28e0d534af02258f7cf59dbdbe3f797045e6e811103"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "8060aec2ca7bd4deea29d2bac138a8feab5e028117eb8a079b4a6e13513fd0e4"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "c2c97162a3abed1eade11f5931ab3d85ab3885e7499b179a3c1aaab32b41ce2dd9fc7e8f5fe339c274f9e202ea11273e52bf223a055ecddc180eb83911aa52c7"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.reactivex.rxjava3/rxandroid@3.0.2?type=aar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/ReactiveX/RxAndroid"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.reactivex.rxjava3/rxjava@3.1.5?type=jar",
+      "group" : "io.reactivex.rxjava3",
+      "name" : "rxjava",
+      "version" : "3.1.5",
+      "description" : "Reactive Extensions for Java",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "f2024307755493aa09f5b8c10aa9d85a"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "f640172f6d3a066ef68b185b321059ecfc63a890"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "cb4caa9b13fb3e33cbfa47e5e20d15891f8b8ab7ef0b49d527f6511f216ce72e"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "30a19d49d50d7c2eb14c931d099a1b0701affd4faefb86b42ac882befe8f036ab955d4f8285baf91c1d29db38fc5ff2e7926860afe207695beaebe132055a47f"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "3e40b92cc65adde6dea701a09dbee873ffb2f506d04e8b334f52e1296b57ad049ee2e0e6233261e4e50b8234a04fa255"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "14f6836d237286e46925e538cfcf786f962e5b0266d3b4d3b197b5d55150c855d280814a7f80d9d3a384e9433bed4596"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "a564478894947456c337edfac864e4e558d045831a28932d14ef402a614d8c08"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "6edcc14547c8cd8df83b95fcfcd8fa6553ae2149d50a54b991fa1f70276c96da5a97ba568c31b26c8a3764e2578cd5a3c19c3cef93aea172df9ae2cb5b852e6a"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.reactivex.rxjava3/rxjava@3.1.5?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/ReactiveX/RxJava"
         }
       ],
       "properties" : [
@@ -10619,6 +11622,98 @@
     },
     {
       "type" : "library",
+      "bom-ref" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm@1.7.3?type=jar",
+      "group" : "org.jetbrains.kotlinx",
+      "name" : "kotlinx-serialization-json-jvm",
+      "version" : "1.7.3",
+      "description" : "Kotlin multiplatform serialization runtime library",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "b1f7c0e3bc8e8a5901b83f0f602cebd0"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "6701e8c68d9e82387ce72ee96e8ddf058208d58f"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "b1e9138499ed8d20375edda3f2b1c95f3103a258eff6af9edc5ea07100f2b29c"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "fd5df73cca3d7e00cbe8e4b95f901509ae5a788ccc57709932995e16c31e8661c4e2b1584a91481a327a5332eefb01c85c28b7c44e1e34a18888026c8057c0a0"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "83a7a77a51fd31ba185412c4e700bc20df9e3c32b93492c74d6a1dadd62febea732bad91e07f9cd155f9642a895d4732"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "86e5a6df7c7d1205dd0f22451f997ba88c9c5a6cad2f86a9b0a282c5ea048c80d76db9ec2e155fbb1f1cd29978198911"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "e34e0a94a25630b165bf0c1c32fa080bd9cc3bf5ab69555ea03a87087b1c2bb0"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "125110232adcb1a1d88a757b32daa2f978c1e9dea93db89bbfd348f39cdd75eca335ff879cababfa8607b5caf478f875d2150b626c1034882a0333c0c4df0757"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm@1.7.3?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/Kotlin/kotlinx.serialization"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.7.3?type=pom",
+      "group" : "org.jetbrains.kotlinx",
+      "name" : "kotlinx-serialization-json",
+      "version" : "1.7.3",
+      "description" : "Kotlin multiplatform serialization runtime library",
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.7.3?type=pom",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/Kotlin/kotlinx.serialization"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
       "bom-ref" : "pkg:maven/org.jetbrains/annotations@23.0.0?type=jar",
       "group" : "org.jetbrains",
       "name" : "annotations",
@@ -10742,24 +11837,86 @@
           "value" : "false"
         }
       ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
+      "group" : "org.reactivestreams",
+      "name" : "reactive-streams",
+      "version" : "1.0.4",
+      "description" : "A Protocol for Asynchronous Non-Blocking Data Sequence",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "eda7978509c32d99166745cc144c99cd"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "3864a1320d97d7b045f729a326e1e077661f31b7"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "cdab6bd156f39106cd6bbfd47df1f4b0a89dc4aa28c68c31ef12a463193c688897e415f01b8d7f0d487b0e6b5bd2f19044bf8605704b024f26d6aa1f4f9a2471"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "ce787a93e3993dca02d7ccb8a65b2922bc94bfaf5a521ffb5567300a9abc3c222ebbfffed28f5219934ceb3da5b3e9c8"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "68daf9498232897989ee91c1ad47c28796c028658cfe023c2907152cd64ac303a3bd961e5d33d952be7441bee7ff5f14"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "0c2165ea39330d7cccf05aa60067dc8562a15db7f23690c8d4fc71cd3e49fdd8"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "19c2d866a6c4d7c61ceb63d3b98324928eac880c8f23d84202c1145b4779438b1b275f1d20c74b06ecb0fbfe83baaecce3b4366ead0f7cc8b7b6916a8910c944"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "MIT-0",
+            "url" : "https://github.com/aws/mit-0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
     }
   ],
   "dependencies" : [
     {
-      "ref" : "pkg:maven/GoodMorning/GoodMorning@0.0.12?project_path=%3Aapp",
+      "ref" : "pkg:maven/GoodMorning/GoodMorning@0.2.3?project_path=%3Aapp",
       "dependsOn" : [
         "pkg:maven/com.google.dagger/hilt-android@2.44?type=aar",
         "pkg:maven/androidx.databinding/databinding-adapters@8.9.3?type=aar",
         "pkg:maven/androidx.constraintlayout/constraintlayout@2.1.4?type=aar",
+        "pkg:maven/io.reactivex.rxjava3/rxandroid@3.0.2?type=aar",
+        "pkg:maven/androidx.credentials/credentials-play-services-auth@1.6.0?type=aar",
+        "pkg:maven/com.squareup.retrofit2/retrofit@2.11.0?type=jar",
         "pkg:maven/com.google.android.gms/play-services-location@21.3.0?type=aar",
         "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0?type=jar",
         "pkg:maven/androidx.browser/browser@1.10.0?type=aar",
         "pkg:maven/androidx.camera/camera-lifecycle@1.6.1?type=aar",
         "pkg:maven/com.github.bumptech.glide/glide@4.12.0?type=aar",
-        "pkg:maven/com.squareup.retrofit2/retrofit@2.9.0?type=jar",
+        "pkg:maven/com.kakao.sdk/v2-user@2.23.2?type=aar",
         "pkg:maven/com.scichart.library/core@4.6.0.4885?type=aar",
         "pkg:maven/androidx.databinding/databinding-common@8.9.3?type=jar",
         "pkg:maven/com.google.firebase/firebase-messaging@25.0.2?type=aar",
+        "pkg:maven/androidx.credentials/credentials@1.6.0?type=aar",
         "pkg:maven/com.scichart.library/drawing@4.6.0.4885?type=aar",
         "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar",
         "pkg:maven/androidx.camera/camera-camera2@1.6.1?type=aar",
@@ -10768,9 +11925,11 @@
         "pkg:maven/com.navercorp.nid/oauth@5.11.2?type=aar",
         "pkg:maven/androidx.databinding/databinding-runtime@8.9.3?type=aar",
         "pkg:maven/com.scichart.library/charting@4.6.0.4885?type=aar",
+        "pkg:maven/io.reactivex.rxjava3/rxjava@3.1.5?type=jar",
         "pkg:maven/androidx.camera/camera-view@1.6.1?type=aar",
         "pkg:maven/com.google.firebase/firebase-bom@34.13.0?type=pom",
         "pkg:maven/androidx.lifecycle/lifecycle-service@2.10.0?type=aar",
+        "pkg:maven/com.google.android.libraries.identity.googleid/googleid@1.2.0?type=aar",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
         "pkg:maven/com.squareup.retrofit2/converter-gson@2.9.0?type=jar",
         "pkg:maven/androidx.camera/camera-video@1.6.1?type=aar",
@@ -10783,7 +11942,7 @@
     {
       "ref" : "pkg:maven/androidx.activity/activity-ktx@1.9.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
         "pkg:maven/androidx.savedstate/savedstate-ktx@1.4.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-ktx@2.10.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.10.0?type=pom",
@@ -10796,8 +11955,8 @@
       "dependsOn" : [
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate@2.10.0?type=pom",
         "pkg:maven/androidx.profileinstaller/profileinstaller@1.4.0?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.savedstate/savedstate@1.4.0?type=pom",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.10.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.10.0?type=pom",
@@ -10827,8 +11986,8 @@
     {
       "ref" : "pkg:maven/androidx.appcompat/appcompat-resources@1.7.0?type=aar",
       "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.vectordrawable/vectordrawable-animated@1.1.0?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
         "pkg:maven/androidx.vectordrawable/vectordrawable@1.1.0?type=aar"
@@ -10839,18 +11998,18 @@
       "dependsOn" : [
         "pkg:maven/androidx.drawerlayout/drawerlayout@1.1.1?type=aar",
         "pkg:maven/androidx.profileinstaller/profileinstaller@1.4.0?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.emoji2/emoji2@1.3.0?type=aar",
         "pkg:maven/androidx.savedstate/savedstate@1.4.0?type=pom",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.cursoradapter/cursoradapter@1.0.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
         "pkg:maven/androidx.activity/activity@1.9.0?type=aar",
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
         "pkg:maven/androidx.resourceinspection/resourceinspection-annotation@1.0.1?type=jar",
-        "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
         "pkg:maven/androidx.appcompat/appcompat-resources@1.7.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.10.0?type=aar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.10.0?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
         "pkg:maven/androidx.emoji2/emoji2-views-helper@1.3.0?type=aar"
@@ -10870,11 +12029,23 @@
       ]
     },
     {
+      "ref" : "pkg:maven/androidx.biometric/biometric@1.1.0?type=aar",
+      "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
+        "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar",
+        "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.10.0?type=aar",
+        "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
+        "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.10.0?type=aar",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
+        "pkg:maven/androidx.activity/activity@1.9.0?type=aar"
+      ]
+    },
+    {
       "ref" : "pkg:maven/androidx.browser/browser@1.10.0?type=aar",
       "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.0?type=jar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
         "pkg:maven/androidx.interpolator/interpolator@1.0.0?type=aar",
@@ -10896,8 +12067,8 @@
     {
       "ref" : "pkg:maven/androidx.camera.viewfinder/viewfinder-core@1.5.1?type=aar",
       "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.0?type=pom",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/com.google.auto.value/auto-value-annotations@1.6.3?type=jar",
         "pkg:maven/org.jetbrains.kotlinx/atomicfu@0.28.0?type=pom",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
@@ -10920,8 +12091,8 @@
       "ref" : "pkg:maven/androidx.camera/camera-camera2@1.6.1?type=aar",
       "dependsOn" : [
         "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava?type=jar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/org.jspecify/jspecify@1.0.0?type=jar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.core/core-backported-fixes@1.0.0?type=aar",
         "pkg:maven/org.jetbrains.kotlinx/atomicfu@0.28.0?type=pom",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
@@ -10942,8 +12113,8 @@
       "dependsOn" : [
         "pkg:maven/androidx.exifinterface/exifinterface@1.4.2?type=aar",
         "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava?type=jar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/org.jspecify/jspecify@1.0.0?type=jar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.core/core-backported-fixes@1.0.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
@@ -10964,8 +12135,8 @@
       "ref" : "pkg:maven/androidx.camera/camera-lifecycle@1.6.1?type=aar",
       "dependsOn" : [
         "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava?type=jar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/org.jspecify/jspecify@1.0.0?type=jar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.tracing/tracing-ktx@1.3.0?type=aar",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
@@ -10981,8 +12152,8 @@
     {
       "ref" : "pkg:maven/androidx.camera/camera-video@1.6.1?type=aar",
       "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/org.jspecify/jspecify@1.0.0?type=jar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
         "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.1.0?type=jar",
@@ -11001,13 +12172,13 @@
       "ref" : "pkg:maven/androidx.camera/camera-view@1.6.1?type=aar",
       "dependsOn" : [
         "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava?type=jar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/org.jspecify/jspecify@1.0.0?type=jar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.camera/camera-lifecycle@1.6.1?type=aar",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
         "pkg:maven/androidx.camera/camera-video@1.6.1?type=aar",
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
         "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar",
         "pkg:maven/com.google.auto.value/auto-value-annotations@1.6.3?type=jar",
         "pkg:maven/androidx.lifecycle/lifecycle-livedata@2.10.0?type=aar",
@@ -11067,15 +12238,15 @@
     {
       "ref" : "pkg:maven/androidx.constraintlayout/constraintlayout@2.1.4?type=aar",
       "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.constraintlayout/constraintlayout-core@1.0.4?type=jar",
-        "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar"
+        "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar"
       ]
     },
     {
       "ref" : "pkg:maven/androidx.coordinatorlayout/coordinatorlayout@1.1.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
         "pkg:maven/androidx.customview/customview@1.1.0?type=aar"
@@ -11089,9 +12260,9 @@
       ]
     },
     {
-      "ref" : "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
+      "ref" : "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar"
       ]
@@ -11103,16 +12274,41 @@
       ]
     },
     {
-      "ref" : "pkg:maven/androidx.core/core@1.13.1?type=aar",
+      "ref" : "pkg:maven/androidx.core/core@1.15.0?type=aar",
       "dependsOn" : [
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.10.0?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
         "pkg:maven/androidx.interpolator/interpolator@1.0.0?type=aar",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
+        "pkg:maven/androidx.tracing/tracing@1.3.0?type=pom",
         "pkg:maven/androidx.versionedparcelable/versionedparcelable@1.1.1?type=aar",
         "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0?type=jar",
         "pkg:maven/androidx.annotation/annotation-experimental@1.4.1?type=aar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/androidx.credentials/credentials-play-services-auth@1.6.0?type=aar",
+      "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-auth-blockstore@16.4.0?type=aar",
+        "pkg:maven/androidx.credentials/credentials@1.6.0?type=aar",
+        "pkg:maven/com.google.android.libraries.identity.googleid/googleid@1.2.0?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
+        "pkg:maven/com.google.android.gms/play-services-identity-credentials@16.0.0-alpha08?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-fido@21.0.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-auth@21.1.1?type=aar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/androidx.credentials/credentials@1.6.0?type=aar",
+      "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.0?type=pom",
+        "pkg:maven/org.jspecify/jspecify@1.0.0?type=jar",
+        "pkg:maven/androidx.biometric/biometric@1.1.0?type=aar",
+        "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar"
       ]
     },
     {
@@ -11124,14 +12320,14 @@
     {
       "ref" : "pkg:maven/androidx.customview/customview-poolingcontainer@1.0.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar"
       ]
     },
     {
       "ref" : "pkg:maven/androidx.customview/customview@1.1.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom"
       ]
@@ -11272,7 +12468,7 @@
     {
       "ref" : "pkg:maven/androidx.drawerlayout/drawerlayout@1.1.1?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.customview/customview@1.1.0?type=aar"
       ]
@@ -11281,15 +12477,15 @@
       "ref" : "pkg:maven/androidx.dynamicanimation/dynamicanimation@1.0.0?type=aar",
       "dependsOn" : [
         "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom"
       ]
     },
     {
       "ref" : "pkg:maven/androidx.emoji2/emoji2-views-helper@1.3.0?type=aar",
       "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.emoji2/emoji2@1.3.0?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom"
       ]
     },
@@ -11297,7 +12493,7 @@
       "ref" : "pkg:maven/androidx.emoji2/emoji2@1.3.0?type=aar",
       "dependsOn" : [
         "pkg:maven/androidx.lifecycle/lifecycle-process@2.10.0?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
         "pkg:maven/androidx.startup/startup-runtime@1.1.1?type=aar"
@@ -11313,26 +12509,26 @@
     {
       "ref" : "pkg:maven/androidx.fragment/fragment-ktx@1.3.6?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
-        "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
         "pkg:maven/androidx.collection/collection-ktx@1.4.2?type=jar",
         "pkg:maven/androidx.savedstate/savedstate-ktx@1.4.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-ktx@2.10.0?type=aar",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
         "pkg:maven/androidx.lifecycle/lifecycle-livedata-core-ktx@2.10.0?type=aar",
-        "pkg:maven/androidx.activity/activity-ktx@1.9.0?type=aar"
+        "pkg:maven/androidx.activity/activity-ktx@1.9.0?type=aar",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar"
       ]
     },
     {
-      "ref" : "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
+      "ref" : "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
       "dependsOn" : [
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate@2.10.0?type=pom",
         "pkg:maven/androidx.viewpager/viewpager@1.0.0?type=aar",
         "pkg:maven/androidx.savedstate/savedstate@1.4.0?type=pom",
-        "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.10.0?type=aar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
-        "pkg:maven/androidx.loader/loader@1.0.0?type=aar",
+        "pkg:maven/androidx.loader/loader@1.1.0?type=aar",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
         "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.10.0?type=aar",
@@ -11349,12 +12545,12 @@
     {
       "ref" : "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0?type=aar",
       "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.documentfile/documentfile@1.0.0?type=aar",
         "pkg:maven/androidx.print/print@1.0.0?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
-        "pkg:maven/androidx.loader/loader@1.0.0?type=aar"
+        "pkg:maven/androidx.loader/loader@1.1.0?type=aar"
       ]
     },
     {
@@ -11476,8 +12672,8 @@
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core@1.7.3?type=pom",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.0?type=pom",
         "pkg:maven/androidx.savedstate/savedstate@1.4.0?type=pom",
-        "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.10.0?type=aar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-common@2.10.0?type=pom",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
@@ -11498,12 +12694,13 @@
       ]
     },
     {
-      "ref" : "pkg:maven/androidx.loader/loader@1.0.0?type=aar",
+      "ref" : "pkg:maven/androidx.loader/loader@1.1.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.10.0?type=aar",
-        "pkg:maven/androidx.lifecycle/lifecycle-livedata@2.10.0?type=aar",
-        "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom"
+        "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
+        "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
+        "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.10.0?type=aar"
       ]
     },
     {
@@ -11554,7 +12751,7 @@
     {
       "ref" : "pkg:maven/androidx.recyclerview/recyclerview@1.3.2?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.customview/customview-poolingcontainer@1.0.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
@@ -11572,7 +12769,7 @@
       "dependsOn" : [
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core@1.7.3?type=pom",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.0?type=pom",
-        "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-common@2.10.0?type=pom",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
@@ -11610,7 +12807,7 @@
     {
       "ref" : "pkg:maven/androidx.swiperefreshlayout/swiperefreshlayout@1.1.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.interpolator/interpolator@1.0.0?type=aar"
       ]
@@ -11637,8 +12834,8 @@
     {
       "ref" : "pkg:maven/androidx.transition/transition@1.5.0?type=aar",
       "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.dynamicanimation/dynamicanimation@1.0.0?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom"
       ]
@@ -11654,7 +12851,7 @@
     {
       "ref" : "pkg:maven/androidx.vectordrawable/vectordrawable@1.1.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom"
       ]
@@ -11669,7 +12866,7 @@
     {
       "ref" : "pkg:maven/androidx.viewpager/viewpager@1.0.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.customview/customview@1.1.0?type=aar"
       ]
@@ -11677,11 +12874,11 @@
     {
       "ref" : "pkg:maven/androidx.viewpager2/viewpager2@1.1.0-beta02?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.recyclerview/recyclerview@1.3.2?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
         "pkg:maven/androidx.annotation/annotation-experimental@1.4.1?type=aar"
       ]
     },
@@ -11713,12 +12910,12 @@
     {
       "ref" : "pkg:maven/com.github.bumptech.glide/glide@4.12.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
         "pkg:maven/androidx.exifinterface/exifinterface@1.4.2?type=aar",
         "pkg:maven/androidx.vectordrawable/vectordrawable-animated@1.1.0?type=aar",
         "pkg:maven/com.github.bumptech.glide/disklrucache@4.12.0?type=jar",
         "pkg:maven/com.github.bumptech.glide/gifdecoder@4.12.0?type=aar",
-        "pkg:maven/com.github.bumptech.glide/annotations@4.12.0?type=jar"
+        "pkg:maven/com.github.bumptech.glide/annotations@4.12.0?type=jar",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar"
       ]
     },
     {
@@ -11748,21 +12945,60 @@
       ]
     },
     {
-      "ref" : "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
+      "ref" : "pkg:maven/com.google.android.gms/play-services-auth-api-phone@18.0.2?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.google.android.gms/play-services-auth-base@18.0.10?type=aar",
+      "dependsOn" : [
+        "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
         "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
         "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar",
         "pkg:maven/androidx.collection/collection@1.4.2?type=pom"
       ]
     },
     {
+      "ref" : "pkg:maven/com.google.android.gms/play-services-auth-blockstore@16.4.0?type=aar",
+      "dependsOn" : [
+        "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.google.android.gms/play-services-auth@21.1.1?type=aar",
+      "dependsOn" : [
+        "pkg:maven/com.google.android.gms/play-services-auth-base@18.0.10?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar",
+        "pkg:maven/androidx.loader/loader@1.1.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-auth-api-phone@18.0.2?type=aar",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-fido@21.0.0?type=aar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
+      "dependsOn" : [
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar",
+        "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar"
+      ]
+    },
+    {
       "ref" : "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar",
       "dependsOn" : [
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
-        "pkg:maven/androidx.collection/collection@1.4.2?type=pom"
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
+        "pkg:maven/androidx.collection/collection@1.4.2?type=pom",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar"
       ]
     },
     {
@@ -11770,6 +13006,25 @@
       "dependsOn" : [
         "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
         "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.google.android.gms/play-services-fido@21.0.0?type=aar",
+      "dependsOn" : [
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.0?type=pom",
+        "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk7@2.1.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.google.android.gms/play-services-identity-credentials@16.0.0-alpha08?type=aar",
+      "dependsOn" : [
+        "pkg:maven/com.google.android.gms/play-services-base@18.9.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0?type=aar",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar"
       ]
     },
     {
@@ -11797,17 +13052,25 @@
       ]
     },
     {
+      "ref" : "pkg:maven/com.google.android.libraries.identity.googleid/googleid@1.2.0?type=aar",
+      "dependsOn" : [
+        "pkg:maven/androidx.credentials/credentials@1.6.0?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.1.0?type=jar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar"
+      ]
+    },
+    {
       "ref" : "pkg:maven/com.google.android.material/material@1.12.0?type=aar",
       "dependsOn" : [
         "pkg:maven/androidx.drawerlayout/drawerlayout@1.1.1?type=aar",
         "pkg:maven/androidx.constraintlayout/constraintlayout@2.1.4?type=aar",
+        "pkg:maven/androidx.core/core@1.15.0?type=aar",
         "pkg:maven/androidx.dynamicanimation/dynamicanimation@1.0.0?type=aar",
-        "pkg:maven/androidx.core/core@1.13.1?type=aar",
         "pkg:maven/androidx.transition/transition@1.5.0?type=aar",
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
         "pkg:maven/androidx.activity/activity@1.9.0?type=aar",
         "pkg:maven/com.google.errorprone/error_prone_annotations@2.28.0?type=jar",
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
         "pkg:maven/androidx.resourceinspection/resourceinspection-annotation@1.0.1?type=jar",
         "pkg:maven/androidx.coordinatorlayout/coordinatorlayout@1.1.0?type=aar",
         "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar",
@@ -11860,9 +13123,9 @@
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
         "pkg:maven/com.google.dagger/dagger@2.59?type=jar",
         "pkg:maven/com.google.dagger/dagger-lint-aar@2.44?type=aar",
+        "pkg:maven/androidx.fragment/fragment@1.5.7?type=aar",
         "pkg:maven/androidx.activity/activity@1.9.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate@2.10.0?type=pom",
-        "pkg:maven/androidx.fragment/fragment@1.5.4?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.10.0?type=aar",
         "pkg:maven/javax.inject/javax.inject@1?type=jar",
         "pkg:maven/androidx.lifecycle/lifecycle-common@2.10.0?type=pom"
@@ -12023,6 +13286,59 @@
       "dependsOn" : [ ]
     },
     {
+      "ref" : "pkg:maven/com.jakewharton.retrofit/retrofit2-kotlinx-serialization-converter@1.0.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core@1.7.3?type=pom",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.1.0?type=jar",
+        "pkg:maven/com.squareup.retrofit2/retrofit@2.11.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.kakao.sdk/v2-auth@2.23.2?type=aar",
+      "dependsOn" : [
+        "pkg:maven/androidx.constraintlayout/constraintlayout@2.1.4?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.1.0?type=jar",
+        "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar",
+        "pkg:maven/com.kakao.sdk/v2-network@2.23.2?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22?type=jar",
+        "pkg:maven/com.kakao.sdk/v2-common@2.23.2?type=aar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.kakao.sdk/v2-common@2.23.2?type=aar",
+      "dependsOn" : [
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.7.3?type=pom",
+        "pkg:maven/androidx.lifecycle/lifecycle-process@2.10.0?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.1.0?type=jar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
+        "pkg:maven/androidx.browser/browser@1.10.0?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.kakao.sdk/v2-network@2.23.2?type=aar",
+      "dependsOn" : [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.1.0?type=jar",
+        "pkg:maven/com.squareup.retrofit2/retrofit@2.11.0?type=jar",
+        "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0?type=jar",
+        "pkg:maven/com.jakewharton.retrofit/retrofit2-kotlinx-serialization-converter@1.0.0?type=jar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22?type=jar",
+        "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.9.2?type=jar",
+        "pkg:maven/com.kakao.sdk/v2-common@2.23.2?type=aar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.kakao.sdk/v2-user@2.23.2?type=aar",
+      "dependsOn" : [
+        "pkg:maven/com.kakao.sdk/v2-auth@2.23.2?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.1.0?type=jar",
+        "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar",
+        "pkg:maven/com.google.android.material/material@1.12.0?type=aar",
+        "pkg:maven/com.kakao.sdk/v2-network@2.23.2?type=aar",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22?type=jar"
+      ]
+    },
+    {
       "ref" : "pkg:maven/com.naver.maps/geometry@1.3.0?type=aar",
       "dependsOn" : [
         "pkg:maven/androidx.annotation/annotation@1.9.1?type=pom"
@@ -12044,24 +13360,24 @@
     {
       "ref" : "pkg:maven/com.navercorp.nid/oauth@5.11.2?type=aar",
       "dependsOn" : [
-        "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.2.1?type=jar",
         "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-process@2.10.0?type=aar",
         "pkg:maven/androidx.constraintlayout/constraintlayout@2.1.4?type=aar",
         "pkg:maven/androidx.security/security-crypto@1.1.0-alpha06?type=aar",
+        "pkg:maven/com.squareup.retrofit2/retrofit@2.11.0?type=jar",
         "pkg:maven/androidx.fragment/fragment-ktx@1.3.6?type=aar",
         "pkg:maven/androidx.browser/browser@1.10.0?type=aar",
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-ktx@2.10.0?type=aar",
         "pkg:maven/com.squareup.moshi/moshi-kotlin@1.15.2?type=jar",
-        "pkg:maven/com.squareup.retrofit2/retrofit@2.9.0?type=jar",
         "pkg:maven/com.squareup.retrofit2/converter-gson@2.9.0?type=jar",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.0?type=jar",
         "pkg:maven/com.airbnb.android/lottie@3.1.0?type=aar",
         "pkg:maven/androidx.databinding/viewbinding@8.9.3?type=aar",
-        "pkg:maven/androidx.core/core-ktx@1.13.1?type=aar",
         "pkg:maven/androidx.datastore/datastore-preferences@1.1.7?type=pom",
-        "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar"
+        "pkg:maven/androidx.appcompat/appcompat@1.7.0?type=aar",
+        "pkg:maven/androidx.core/core-ktx@1.15.0?type=aar",
+        "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.9.2?type=jar"
       ]
     },
     {
@@ -12100,8 +13416,9 @@
       ]
     },
     {
-      "ref" : "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.2.1?type=jar",
+      "ref" : "pkg:maven/com.squareup.okhttp3/logging-interceptor@4.9.2?type=jar",
       "dependsOn" : [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.1.0?type=jar",
         "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0?type=jar"
       ]
     },
@@ -12135,14 +13452,26 @@
     {
       "ref" : "pkg:maven/com.squareup.retrofit2/converter-gson@2.9.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/com.squareup.retrofit2/retrofit@2.9.0?type=jar",
+        "pkg:maven/com.squareup.retrofit2/retrofit@2.11.0?type=jar",
         "pkg:maven/com.google.code.gson/gson@2.8.9?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/com.squareup.retrofit2/retrofit@2.9.0?type=jar",
+      "ref" : "pkg:maven/com.squareup.retrofit2/retrofit@2.11.0?type=jar",
       "dependsOn" : [
         "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.reactivex.rxjava3/rxandroid@3.0.2?type=aar",
+      "dependsOn" : [
+        "pkg:maven/io.reactivex.rxjava3/rxjava@3.1.5?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.reactivex.rxjava3/rxjava@3.1.5?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar"
       ]
     },
     {
@@ -12268,11 +13597,29 @@
       ]
     },
     {
+      "ref" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm@1.7.3?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core@1.7.3?type=pom",
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-bom@1.7.3?type=pom",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.7.3?type=pom",
+      "dependsOn" : [
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm@1.7.3?type=jar"
+      ]
+    },
+    {
       "ref" : "pkg:maven/org.jetbrains/annotations@23.0.0?type=jar",
       "dependsOn" : [ ]
     },
     {
       "ref" : "pkg:maven/org.jspecify/jspecify@1.0.0?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
       "dependsOn" : [ ]
     }
   ]
