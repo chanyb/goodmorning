@@ -76,7 +76,7 @@ public class LocationManagerHandler {
                 updating = false;
                 return;
             }
-            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, gpsListener, Looper.getMainLooper());
+            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 60_000, 0, gpsListener, Looper.getMainLooper());
             if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                 // TODO: Consider calling
                 //    ActivityCompat#requestPermissions
@@ -89,7 +89,7 @@ public class LocationManagerHandler {
                 updating = false;
                 return;
             }
-            locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, networkListener, Looper.getMainLooper());
+            locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 60_000, 0, networkListener, Looper.getMainLooper());
         } catch(Exception e) {
             Logger.getInstance().error("LocationManagerHandler-start", e);
             updating = false;
