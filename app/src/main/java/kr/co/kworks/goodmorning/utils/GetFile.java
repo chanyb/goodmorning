@@ -18,6 +18,7 @@ import java.util.function.Consumer;
 public class GetFile {
     public static final int HTTP_CONNECTION_TIMEOUT_MS = 3_000;
     private static final int CONTENT_DOWNLOAD_TIMEOUT_MS = 60_000;
+    private static final long MAX_CONTENT_LENGTH_BYTES = 200_000_000L;
 
     public GetFile() {
     }
@@ -34,6 +35,7 @@ public class GetFile {
             HttpURLConnection conn = (HttpURLConnection) Downloadurl.openConnection();
             conn.setConnectTimeout(HTTP_CONNECTION_TIMEOUT_MS);
             conn.setReadTimeout(HTTP_CONNECTION_TIMEOUT_MS);
+            getCheckedContentLength(conn);
             BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             // 임시 폴더에 다운받음
             FileOutputStream fos = new FileOutputStream(sSavePath + "/" + FileName);
@@ -71,7 +73,7 @@ public class GetFile {
 
             byte[] buffer = new byte[1024];
             int length = 0;
-            long fileSize = conn.getContentLength();
+            long fileSize = getCheckedContentLength(conn);
 
             if (fileSize == 0) throw new Exception("file size zero!");
 
@@ -116,7 +118,7 @@ public class GetFile {
 
             byte[] buffer = new byte[1024];
             int length = 0;
-            long fileSize = conn.getContentLength();
+            long fileSize = getCheckedContentLength(conn);
 
             if (fileSize == 0) throw new Exception("fileSize zero!");
 
@@ -140,6 +142,15 @@ public class GetFile {
             isComplete = false;
         }
         return isComplete;
+    }
+
+    private static long getCheckedContentLength(HttpURLConnection connection) throws IOException {
+        long contentLength = connection.getContentLengthLong();
+        if (contentLength > MAX_CONTENT_LENGTH_BYTES) {
+            connection.disconnect();
+            throw new IOException("Download Content-Length exceeds 200 MB");
+        }
+        return contentLength;
     }
 
     public List<String> readFileToLineList(String filePath) {
