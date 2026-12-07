@@ -188,17 +188,6 @@ public class GlobalApplication extends Application implements ViewModelStoreOwne
         stateListener = null;
     }
 
-
-    public boolean isServiceRunningCheck(Class serviceClass) {
-        ActivityManager manager = (ActivityManager) GlobalApplication.getContext().getSystemService(Activity.ACTIVITY_SERVICE);
-        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
-            if (serviceClass.getName().equals(service.service.getClassName())) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public void createNotificationChannel(String channelId, int importance) {
         // Create the NotificationChannel, but only on API 26+ because
         // the NotificationChannel class is new and not in the support library

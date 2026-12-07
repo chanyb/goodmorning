@@ -175,17 +175,8 @@ public class Utils {
         return result;
     }
 
-    public boolean isServiceRunningCheck(final Context context, String serviceNm) {
-        ActivityManager manager = (ActivityManager) context.getSystemService(Activity.ACTIVITY_SERVICE);
-        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
-            if (serviceNm.equals(service.service.getClassName())) {
-                return true;
-            }
-        }
-        return false;
-    }
 
-    public boolean isServiceRunningCheck(final Context context, Class<?> serviceClass) {
+    public static boolean isServiceRunning(final Context context, Class<?> serviceClass) {
         ActivityManager manager = (ActivityManager) context.getSystemService(Activity.ACTIVITY_SERVICE);
         for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
             if (serviceClass.getName().equals(service.service.getClassName())) {
@@ -198,7 +189,7 @@ public class Utils {
     public boolean serviceStart(Context mContext, Class aClass) {
         boolean chk = false;
         try {
-            if (!isServiceRunningCheck(mContext, aClass)) {
+            if (!isServiceRunning(mContext, aClass)) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     mContext.startForegroundService(new Intent(mContext, aClass));
                 } else {
@@ -216,7 +207,7 @@ public class Utils {
     public boolean serviceStop(Context mContext, String service, Class aClass) {
         boolean chk = false;
         try {
-            if (isServiceRunningCheck(mContext, aClass)) {
+            if (isServiceRunning(mContext, aClass)) {
                 mContext.stopService(new Intent(mContext, aClass));
                 chk = true;
             }

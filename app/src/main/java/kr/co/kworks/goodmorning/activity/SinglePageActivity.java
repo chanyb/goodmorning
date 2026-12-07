@@ -90,6 +90,7 @@ import kr.co.kworks.goodmorning.utils.LocationManagerHandler;
 import kr.co.kworks.goodmorning.utils.Logger;
 import kr.co.kworks.goodmorning.utils.PermissionUtils;
 import kr.co.kworks.goodmorning.utils.SecurityManager;
+import kr.co.kworks.goodmorning.utils.Utils;
 import kr.co.kworks.goodmorning.viewmodel.Event;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.ActionTrigger;
@@ -458,7 +459,7 @@ public class SinglePageActivity extends AppCompatActivity {
                 startForeground();
             } else if (isHandled == LoginAction.LOGOUT) {
                 database.setLogin(false);
-                if (isServiceRunning(this)) {
+                if (Utils.isServiceRunning(this, GoodmorningService.class)) {
                     Intent serviceIntent = new Intent(this, GoodmorningService.class);
                     stopService(serviceIntent);
                 }
@@ -628,7 +629,7 @@ public class SinglePageActivity extends AppCompatActivity {
     }
 
     private void startForeground() {
-        if (isServiceRunning(this)) return;
+        if (Utils.isServiceRunning(this, GoodmorningService.class)) return;
 
         Intent serviceIntent = new Intent(this, GoodmorningService.class);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -636,16 +637,6 @@ public class SinglePageActivity extends AppCompatActivity {
         } else {
             startService(serviceIntent);
         }
-    }
-
-    private boolean isServiceRunning (Context context) {
-        ActivityManager am = (ActivityManager)context.getSystemService(Context.ACTIVITY_SERVICE);
-
-        for (ActivityManager.RunningServiceInfo rsi : am.getRunningServices(Integer.MAX_VALUE)) {
-            if (GoodmorningService.class.getName().equals(rsi.service.getClassName())) return true;
-        }
-
-        return false;
     }
 
     private void sendImage(Uri uri) {
