@@ -98,6 +98,7 @@ public class WebviewInterface {
     }
 
     private void handleDoNoticeUrl(String url) {
+        if(!isTrustedPage(url)) return;
         Intent siteLaunch = new Intent(Intent.ACTION_VIEW);
         siteLaunch.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
         siteLaunch.setData(Uri.parse(url));
