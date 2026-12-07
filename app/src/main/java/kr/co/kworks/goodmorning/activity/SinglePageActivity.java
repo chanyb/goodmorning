@@ -586,12 +586,6 @@ public class SinglePageActivity extends AppCompatActivity {
         });
     }
 
-    private boolean isOnline(Context context) {
-        ConnectivityManager connMgr = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo networkInfo = connMgr.getActiveNetworkInfo();
-        return (networkInfo != null && networkInfo.isConnected());
-    }
-
     private void registerBroadcastReceiver() {
         IntentFilter intentFilter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
         registerReceiver(networkBroadcastReceiver, intentFilter);

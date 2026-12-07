@@ -173,12 +173,6 @@ public class LockScreenActivity extends AppCompatActivity {
         }
     }
 
-    private boolean isOnline(Context context) {
-        ConnectivityManager connMgr = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo networkInfo = connMgr.getActiveNetworkInfo();
-        return (networkInfo != null && networkInfo.isConnected());
-    }
-
     public void setOnKeyBackPressedListener(onBackPressedListener listener) {
         mOnBackPressedListener = listener;
     }
