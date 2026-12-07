@@ -243,6 +243,8 @@ public class WebviewInterface {
         } else if ("google".equals(name)) {
             mActivity.runOnUiThread(global::googleLogin);
             return ;
+        } else {
+            return ;
         }
 
         if (!isInstalled) {
