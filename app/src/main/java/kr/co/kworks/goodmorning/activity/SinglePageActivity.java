@@ -1,7 +1,6 @@
 package kr.co.kworks.goodmorning.activity;
 
 import android.app.Activity;
-import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -12,7 +11,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -62,7 +60,6 @@ import java.util.Locale;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
 
 import javax.inject.Inject;
 
@@ -89,7 +86,7 @@ import kr.co.kworks.goodmorning.utils.LiveUpdator;
 import kr.co.kworks.goodmorning.utils.LocationManagerHandler;
 import kr.co.kworks.goodmorning.utils.Logger;
 import kr.co.kworks.goodmorning.utils.PermissionUtils;
-import kr.co.kworks.goodmorning.utils.SecurityManager;
+import kr.co.kworks.goodmorning.utils.SecurityHandler;
 import kr.co.kworks.goodmorning.utils.Utils;
 import kr.co.kworks.goodmorning.viewmodel.Event;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
@@ -105,7 +102,7 @@ public class SinglePageActivity extends AppCompatActivity {
     private GlobalViewModel globalViewModel;
     private Handler mHandler;
     private ActivitySinglePageBinding binding;
-    private SecurityManager securityManager;
+    private SecurityHandler securityHandler;
 
     private WebviewFragment webViewFragment;
 
@@ -208,7 +205,7 @@ public class SinglePageActivity extends AppCompatActivity {
         fragmentManager = getSupportFragmentManager();
         executor = Executors.newSingleThreadScheduledExecutor();
         webViewFragment = WebviewFragment.newInstance(ApiConstants.MAIN_URL, null);
-        securityManager = new SecurityManager(this);
+        securityHandler = new SecurityHandler();
         liveUpdator = new LiveUpdator(this, globalViewModel);
         getFile = new GetFile();
 
@@ -248,7 +245,7 @@ public class SinglePageActivity extends AppCompatActivity {
             switch (result.getResultCode()) {
                 case RESULT_OK -> {
                     try {
-                        String accessToken = securityManager.encAES(NidOAuth.INSTANCE.getAccessToken());
+                        String accessToken = securityHandler.encAES_legacy(NidOAuth.INSTANCE.getAccessToken());
                         globalViewModel._callFunction.setValue(new Event<>(
                             String.format(Locale.KOREA, "naverLogin(true, '%s')", accessToken)
                         ));
@@ -281,8 +278,8 @@ public class SinglePageActivity extends AppCompatActivity {
                 phone = phone.replace("-", "");
 
                 try {
-                    name = securityManager.encAES(name);
-                    phone = securityManager.encAES(phone);
+                    name = securityHandler.encAES_legacy(name);
+                    phone = securityHandler.encAES_legacy(phone);
                 } catch (Exception e) {
                     Logger.getInstance().error("securityManager", "encryptAES error", e);
                     return ;
@@ -727,7 +724,7 @@ public class SinglePageActivity extends AppCompatActivity {
                 }
 
                 try {
-                    String accessToken = securityManager.encAES(token.getAccessToken());
+                    String accessToken = securityHandler.encAES_legacy(token.getAccessToken());
                     globalViewModel._callFunction.setValue(new Event<>(
                         String.format(Locale.KOREA, "kakaoLogin(true, '%s')", accessToken)
                     ));
@@ -953,7 +950,7 @@ public class SinglePageActivity extends AppCompatActivity {
 
         String encIdToken = null;
         try {
-            encIdToken = securityManager.encAES(idToken);
+            encIdToken = securityHandler.encAES_legacy(idToken);
         } catch (Exception e) {
             encIdToken = "encAES Error";
         }

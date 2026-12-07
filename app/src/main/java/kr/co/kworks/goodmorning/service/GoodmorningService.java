@@ -40,7 +40,7 @@ import kr.co.kworks.goodmorning.utils.Database;
 import kr.co.kworks.goodmorning.utils.GoodmorningBroadcastReceiver;
 import kr.co.kworks.goodmorning.utils.LocationManagerHandler;
 import kr.co.kworks.goodmorning.utils.Logger;
-import kr.co.kworks.goodmorning.utils.SecurityManager;
+import kr.co.kworks.goodmorning.utils.SecurityHandler;
 import kr.co.kworks.goodmorning.utils.Utils;
 
 @AndroidEntryPoint
@@ -55,7 +55,7 @@ public class GoodmorningService extends LifecycleService {
     private Handler mHandler;
     @Inject Database database;
     private boolean databaseReady;
-    private SecurityManager securityManager;
+    private SecurityHandler securityHandler;
 
     private LocationManagerHandler locationManagerHandler;
 
@@ -112,7 +112,7 @@ public class GoodmorningService extends LifecycleService {
         calendarHandler = new CalendarHandler();
         executor = Executors.newScheduledThreadPool(4);
         goodmorningBroadcastReceiver = new GoodmorningBroadcastReceiver();
-        securityManager = new SecurityManager(this);
+        securityHandler = new SecurityHandler();
         locationManagerHandler = new LocationManagerHandler(this);
         locationManagerHandler.setLocationCallback(location -> {
             lastLocation = location;
@@ -169,7 +169,7 @@ public class GoodmorningService extends LifecycleService {
             if (token == null || token.isEmpty()) return;
 
             UnlockRequest request = new UnlockRequest();
-            request.token = securityManager.encAES(token);
+            request.token = securityHandler.encAES_legacy(token);
             request.datetime = unlock.datetime;
             request.etc = unlock.type == Unlock.TYPE_UNLOCK ? unlock.datetime : unlock.etc;
             request.type = String.valueOf(unlock.type);
@@ -246,9 +246,9 @@ public class GoodmorningService extends LifecycleService {
         if (token == null || token.isEmpty()) return;
         ReportLocRequest reportLocRequest = new ReportLocRequest();
         try {
-            reportLocRequest.token = securityManager.encAES(token);
-            reportLocRequest.locLat = securityManager.encAES(String.valueOf(location.getLatitude()));
-            reportLocRequest.locLon = securityManager.encAES(String.valueOf(location.getLongitude()));
+            reportLocRequest.token = securityHandler.encAES_legacy(token);
+            reportLocRequest.locLat = securityHandler.encAES_legacy(String.valueOf(location.getLatitude()));
+            reportLocRequest.locLon = securityHandler.encAES_legacy(String.valueOf(location.getLongitude()));
         } catch (Exception e) {
             return ;
         }

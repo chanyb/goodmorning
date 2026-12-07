@@ -32,7 +32,7 @@ public class WebviewInterface {
     private final WebView webView;
     private final GlobalViewModel global;
     private final Database db;
-    private SecurityManager securityManager;
+    private SecurityHandler securityHandler;
 
 
     public WebviewInterface(Activity activity, WebView webView, Database database) {
@@ -40,7 +40,7 @@ public class WebviewInterface {
         mActivity = activity;
         db = database;
         global = new ViewModelProvider((ViewModelStoreOwner) activity).get(GlobalViewModel.class);
-        securityManager = new SecurityManager(activity);
+        securityHandler = new SecurityHandler();
     }
 
     // 1. Open Progress Dialog P
@@ -207,7 +207,7 @@ public class WebviewInterface {
 
     private void handleDoSetToken(String token) {
         try {
-            token = securityManager.decAES(token);
+            token = securityHandler.decAES_legacy(token);
         } catch (Exception e) {
             Logger.getInstance().error("securityManager", "decryptAES error", e);
             return;
