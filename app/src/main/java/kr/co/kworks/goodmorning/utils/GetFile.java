@@ -16,7 +16,8 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class GetFile {
-    public static final int HTTP_CONNECTION_TIMEOUT = 3;
+    public static final int HTTP_CONNECTION_TIMEOUT_MS = 3_000;
+    private static final int CONTENT_DOWNLOAD_TIMEOUT_MS = 60_000;
 
     public GetFile() {
     }
@@ -31,8 +32,8 @@ public class GetFile {
 
             // http 프로토콜 연결
             HttpURLConnection conn = (HttpURLConnection) Downloadurl.openConnection();
-            conn.setConnectTimeout(HTTP_CONNECTION_TIMEOUT * 1000);
-            conn.setReadTimeout(HTTP_CONNECTION_TIMEOUT * 1000);
+            conn.setConnectTimeout(HTTP_CONNECTION_TIMEOUT_MS);
+            conn.setReadTimeout(HTTP_CONNECTION_TIMEOUT_MS);
             BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             // 임시 폴더에 다운받음
             FileOutputStream fos = new FileOutputStream(sSavePath + "/" + FileName);
@@ -65,6 +66,8 @@ public class GetFile {
 
             // http 프로토콜 연결
             HttpURLConnection conn = (HttpURLConnection) Downloadurl.openConnection();
+            conn.setConnectTimeout(HTTP_CONNECTION_TIMEOUT_MS);
+            conn.setReadTimeout(CONTENT_DOWNLOAD_TIMEOUT_MS);
 
             byte[] buffer = new byte[1024];
             int length = 0;
@@ -108,6 +111,8 @@ public class GetFile {
 
             // http 프로토콜 연결
             HttpURLConnection conn = (HttpURLConnection) Downloadurl.openConnection();
+            conn.setConnectTimeout(HTTP_CONNECTION_TIMEOUT_MS);
+            conn.setReadTimeout(CONTENT_DOWNLOAD_TIMEOUT_MS);
 
             byte[] buffer = new byte[1024];
             int length = 0;
