@@ -138,7 +138,9 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
 
         if (webview != null) {
             Uri destination = GoogleLoginCallback.takeDestination();
-            if (destination != null) webview.loadUrl(destination.toString());
+            if (destination != null && WebviewInterface.isTrustedPage(destination.toString())) {
+                webview.loadUrl(destination.toString());
+            }
         }
     }
 
@@ -155,7 +157,8 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         backPressedCallback = new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (webview != null && webview.canGoBack() && webview.getUrl() != null && webview.getUrl().startsWith(ApiConstants.SERVER_BASE_URL)) {
+                if (webview != null && webview.canGoBack()
+                        && WebviewInterface.isTrustedPage(webview.getUrl())) {
                     if (!webview.getUrl().equals(ApiConstants.MAIN_URL) && !webview.getUrl().equals(ApiConstants.LOGIN_URL) && !webview.getUrl().equals(ApiConstants.ONBOARDING_URL)) {
                         final String javascript = "gfn_CustomBackEvent()";
                         callFunction(javascript);
@@ -233,7 +236,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             return;
         }
 
-        if (!url.startsWith(ApiConstants.SERVER_BASE_URL)) {
+        if (!WebviewInterface.isTrustedPage(url)) {
             return;
         }
 
@@ -346,7 +349,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
 
         // 새로운 URL이 webview에 로드되려 할 경우 컨트롤을 대신할 기회를 줌
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            if (url == null) return false;
+            if (url == null) return true;
             Uri requestedUri = Uri.parse(url);
             try {
                 url = URLDecoder.decode(url, "utf-8");
@@ -403,8 +406,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
                 return true;
             }
 
-            // http/https 및 일반 URL은 WebView가 원래대로 처리하게 둠
-            return false;
+            return !WebviewInterface.isTrustedPage(requestedUri.toString());
 
         }
 
@@ -412,6 +414,16 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
         @Override
         public void onPageStarted(WebView view, final String url, Bitmap favicon) {
             super.onPageStarted(view, url, favicon);
+            if ("about:blank".equals(url)) {
+                return;
+            }
+            // WebView does not call shouldOverrideUrlLoading for every navigation, including POST.
+            if (!WebviewInterface.isTrustedPage(url)) {
+                view.stopLoading();
+                view.loadUrl("about:blank");
+                releaseTimeout();
+                return;
+            }
             mHandler.post(() -> {
                 global._progress.setValue(new Event<>(Visibility.VISIBLE));
             });
