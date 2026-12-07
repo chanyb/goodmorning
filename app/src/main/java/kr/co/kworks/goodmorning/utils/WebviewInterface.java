@@ -71,11 +71,11 @@ public class WebviewInterface {
 
     // 3. 앱 버전정보 가져오기 P
     @JavascriptInterface
-    public void doGetAppVersion(String callback) {
-        runForTrustedPage(() -> handleDoGetAppVersion(callback));
+    public void doGetAppVersion() {
+        runForTrustedPage(() -> handleDoGetAppVersion());
     }
 
-    private void handleDoGetAppVersion(String callback) {
+    private void handleDoGetAppVersion() {
         Logger.getInstance().info("doGetAppVersion()");
         PackageInfo i = null;
         try {
@@ -83,7 +83,7 @@ public class WebviewInterface {
             PackageInfo finalI = i;
             mActivity.runOnUiThread(() -> {
                 global._callFunction.setValue(new Event<>(
-                    String.format(Locale.KOREA, "%s('%s')", callback, finalI.versionName)
+                    String.format(Locale.KOREA, "%s('%s')", "doGetAppVersionCallback", finalI.versionName)
                 ));
             });
         } catch (PackageManager.NameNotFoundException e) {
@@ -117,11 +117,11 @@ public class WebviewInterface {
 
     // 6. Firebase Token 값 가져오기 P
     @JavascriptInterface
-    public void doGetPushToken(String callback) {
-        runForTrustedPage(() -> handleDoGetPushToken(callback));
+    public void doGetPushToken() {
+        runForTrustedPage(() -> handleDoGetPushToken());
     }
 
-    private void handleDoGetPushToken(String callback) {
+    private void handleDoGetPushToken() {
         Logger.getInstance().info("doGetPushToken()");
         String token = "";
         try {
@@ -131,19 +131,19 @@ public class WebviewInterface {
         String finalToken = token;
         mActivity.runOnUiThread(() -> {
             global._callFunction.setValue(new Event<>(
-                String.format(Locale.KOREA, "%s('%s')", callback, finalToken)
+                String.format(Locale.KOREA, "%s('%s')", "doGetPushTokenCallback", finalToken)
             ));
         });
     }
 
     // 7. 주소록 가져오기 (연락처에서 선택한 사람의 저장 명칭과 번호) [암호화]
     @JavascriptInterface
-    public void doGetContact(String callback) {
-        runForTrustedPage(() -> handleDoGetContact(callback));
+    public void doGetContact() {
+        runForTrustedPage(() -> handleDoGetContact());
     }
 
-    private void handleDoGetContact(String callback) {
-        global._callbackForContact = callback;
+    private void handleDoGetContact() {
+        global._callbackForContact = "doGetContactCallback";
         Logger.getInstance().info("doGetContact()");
         mActivity.runOnUiThread(() -> {
             global._launchGetContact.setValue(new Event<>(ActionTrigger.REQUESTED));
@@ -189,12 +189,12 @@ public class WebviewInterface {
 
     // 11. 사진 가져오기
     @JavascriptInterface
-    public void doGetPhoto(String callback) {
-        runForTrustedPage(() -> handleDoGetPhoto(callback));
+    public void doGetPhoto() {
+        runForTrustedPage(() -> handleDoGetPhoto());
     }
 
-    private void handleDoGetPhoto(String callback) {
-        global._callbackForPhoto = callback;
+    private void handleDoGetPhoto() {
+        global._callbackForPhoto = "doGetPhotoCallback";
         mActivity.runOnUiThread(() -> {
             ((SinglePageActivity)mActivity).pickMedia();
         });
@@ -256,15 +256,15 @@ public class WebviewInterface {
 
     // 15. 권한 상태 확인
     @JavascriptInterface
-    public void doGetPermissionStatus(String callback) {
-        runForTrustedPage(() -> handleDoGetPermissionStatus(callback));
+    public void doGetPermissionStatus() {
+        runForTrustedPage(() -> handleDoGetPermissionStatus());
     }
 
-    private void handleDoGetPermissionStatus(String callback) {
+    private void handleDoGetPermissionStatus() {
         int[] permissionStatus = PermissionUtils.getPermissionStatus(mActivity);
         mActivity.runOnUiThread(() -> {
             global._callFunction.setValue(new Event<>(
-                String.format(Locale.KOREA, "%s(%s,%s,%s,%s,%s)", callback,
+                String.format(Locale.KOREA, "%s(%s,%s,%s,%s,%s)", "doGetPermissionStatusCallback",
                     permissionStatus[0] == 1,
                     permissionStatus[1] == 1,
                     permissionStatus[2] == 1,
@@ -277,15 +277,15 @@ public class WebviewInterface {
 
     // 16. 디바이스 잠금 설정 사용 여부
     @JavascriptInterface
-    public void doGetKeyGuardLocked(String callback) {
-        runForTrustedPage(() -> handleDoGetKeyGuardLocked(callback));
+    public void doGetKeyGuardLocked() {
+        runForTrustedPage(() -> handleDoGetKeyGuardLocked());
     }
 
-    private void handleDoGetKeyGuardLocked(String callback) {
+    private void handleDoGetKeyGuardLocked() {
         boolean isLocked = isDeviceLocked(mActivity);
         mActivity.runOnUiThread(() -> {
             global._callFunction.setValue(new Event<>(
-                String.format(Locale.KOREA, "%s(%s)", callback, isLocked)
+                String.format(Locale.KOREA, "%s(%s)", "doGetKeyGuardLockedCallback", isLocked)
             ));
         });
     }
@@ -334,7 +334,7 @@ public class WebviewInterface {
     public void beginGoogleWebLogin() {
         String begin = GoogleLoginCallback.begin();
         runForTrustedPage(() -> webView.evaluateJavascript(
-            "onAndroidGoogleLoginState('" + begin + "')", null));
+            "beginGoogleWebLoginCallback('" + begin + "')", null));
     }
 
     private void runForTrustedPage(Runnable action) {
