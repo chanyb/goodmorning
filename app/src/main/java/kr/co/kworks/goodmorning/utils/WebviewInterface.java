@@ -208,6 +208,16 @@ public class WebviewInterface {
 
     private void handleDoSetToken(String token) {
         try {
+            if (token.length() != 88) {
+                Logger.getInstance().error("handleDoSetToken", "token length violation");
+                return;
+            }
+
+            if (!token.endsWith("==")) {
+                Logger.getInstance().error("handleDoSetToken", "token end rule violation");
+                return ;
+            }
+
             token = securityHandler.decAES_legacy(token);
         } catch (Exception e) {
             Logger.getInstance().error("securityManager", "decryptAES error", e);
