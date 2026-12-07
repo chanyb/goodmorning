@@ -5,9 +5,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.database.sqlite.SQLiteException;
 import android.os.BatteryManager;
-import android.os.Build;
 import android.telephony.TelephonyManager;
 
 import java.util.Locale;
@@ -18,7 +16,6 @@ import dagger.hilt.android.EntryPointAccessors;
 import dagger.hilt.components.SingletonComponent;
 import kr.co.kworks.goodmorning.activity.LockScreenActivity;
 import kr.co.kworks.goodmorning.model.business_logic.Unlock;
-import kr.co.kworks.goodmorning.service.GoodmorningService;
 
 public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
     @EntryPoint
@@ -41,13 +38,6 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
 
         switch (action) {
             case Intent.ACTION_SCREEN_OFF -> handleScreenOff(context);
-            case Intent.ACTION_BOOT_COMPLETED -> {
-                try {
-                    if (database.isLogin()) startForeground(context);
-                } catch (SQLiteException e) {
-                    Logger.getInstance().error("Database initialization failed", e);
-                }
-            }
             case Intent.ACTION_BATTERY_CHANGED -> handleBatteryChanged(intent);
             case Intent.ACTION_SCREEN_ON -> {
                 Logger.getInstance().info("ACTION_SCREEN_ON");
@@ -129,15 +119,6 @@ public class GoodmorningBroadcastReceiver extends BroadcastReceiver {
                 unlock.etc = String.format(Locale.KOREA, "%.3f", duration);
                 database.insert(Column.UNLOCK, unlock.getContentValues());
             }
-        }
-    }
-
-    private void startForeground(Context context) {
-        Intent serviceIntent = new Intent(context, GoodmorningService.class);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context.startForegroundService(serviceIntent);
-        } else {
-            context.startService(serviceIntent);
         }
     }
 

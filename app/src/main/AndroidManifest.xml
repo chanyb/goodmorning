@@ -136,8 +136,8 @@
             </intent-filter>
         </service>
 
-        <receiver android:name=".utils.GoodmorningBroadcastReceiver"
-            android:exported="true">
+        <receiver android:name=".utils.BootCompletedReceiver"
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
