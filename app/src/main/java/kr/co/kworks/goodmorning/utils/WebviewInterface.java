@@ -343,11 +343,21 @@ public class WebviewInterface {
         mActivity.runOnUiThread(() -> PermissionUtils.requestNotificationListenerPermission(mActivity));
     }
 
+    // 21. 자바스크립트 구글 로그인 시 안드로이드 state 요청
     @JavascriptInterface
     public void beginGoogleWebLogin() {
         String begin = GoogleLoginCallback.begin();
         runForTrustedPage(() -> webView.evaluateJavascript(
             "beginGoogleWebLoginCallback('" + begin + "')", null));
+    }
+
+    // 22. 오픈소스 고지화면 열기
+    @JavascriptInterface
+    public void doOpenOssActivity() {
+        String begin = GoogleLoginCallback.begin();
+        runForTrustedPage(() -> {
+            ((SinglePageActivity)mActivity).showOpenOssLicensesActivity();
+        });
     }
 
     private void runForTrustedPage(Runnable action) {

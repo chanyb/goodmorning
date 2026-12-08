@@ -49,6 +49,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.gif.GifDrawable;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
+import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.kakao.sdk.user.UserApiClient;
@@ -101,6 +102,7 @@ public class SinglePageActivity extends AppCompatActivity {
     private FragmentManager fragmentManager;
     private GlobalViewModel globalViewModel;
     private Handler mHandler;
+
     private ActivitySinglePageBinding binding;
     private SecurityHandler securityHandler;
 
@@ -133,6 +135,12 @@ public class SinglePageActivity extends AppCompatActivity {
 
     private ActivityResultLauncher<Intent> naverLoginLauncher;
     private CredentialManager credentialManager;
+
+    private final Runnable openOssLicenses = () -> {
+        if (!isFinishing()) {
+            startActivity(new Intent(this, OssLicensesMenuActivity.class));
+        }
+    };
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
@@ -170,6 +178,11 @@ public class SinglePageActivity extends AppCompatActivity {
         observerInit();
         initClickListener();
         initProgressDialog();
+        showOpenOssLicensesActivity();
+    }
+
+    public void showOpenOssLicensesActivity() {
+        mHandler.postDelayed(openOssLicenses, 10_000L);
     }
 
     @Override
@@ -194,6 +207,9 @@ public class SinglePageActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (mHandler != null) {
+            mHandler.removeCallbacks(openOssLicenses);
+        }
         super.onDestroy();
         Logger.getInstance().info("SinglePageActivity - onDestroy");
     }

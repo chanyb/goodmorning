@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# NAVER SDK creates these service implementations with Retrofit's runtime proxy.
+-keep interface com.navercorp.nid.oauth.data.service.NidOAuthLoginService { *; }
+-keep interface com.navercorp.nid.profile.data.service.NidProfileService { *; }
+-keep interface com.kakao.sdk.**.*Api
+-keepclassmembers enum com.kakao.sdk.common.model.ClientErrorCause {
+    public static final com.kakao.sdk.common.model.ClientErrorCause *;
+}

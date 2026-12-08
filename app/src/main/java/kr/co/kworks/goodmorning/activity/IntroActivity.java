@@ -78,17 +78,7 @@ public class IntroActivity extends AppCompatActivity {
         binding = DataBindingUtil.setContentView(this, R.layout.activity_intro);
         GlobalApplication.currentActivity = this;
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); // keep screen on
-        NidOAuth.INSTANCE.initialize(this, BuildConfig.NAVER_CLIENT_ID, BuildConfig.NAVER_CLIENT_SECRET, "굿모닝서비스", new NidOAuthInitializingCallback() {
-            @Override
-            public void onSuccess() {
-
-            }
-
-            @Override
-            public void onFailure(@NonNull Exception e) {
-
-            }
-        });
+        NidOAuth.INSTANCE.initialize(this, BuildConfig.NAVER_CLIENT_ID, BuildConfig.NAVER_CLIENT_SECRET, "굿모닝서비스", null);
         init();
     }
 

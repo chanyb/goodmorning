@@ -177,10 +177,8 @@ dependencies {
     // fusedLocationProvider
     implementation("com.google.android.gms:play-services-location:21.3.0")
 
-    // Naver map
-    implementation("com.naver.maps:map-sdk:3.22.1")
     // Naver ID LOGIN
-    implementation("com.navercorp.nid:oauth:5.11.2")
+    implementation("com.navercorp.nid:oauth:5.12.0")
 
     // Kakao
     implementation("com.kakao.sdk:v2-user:2.23.2")
@@ -219,7 +217,7 @@ dependencies {
     implementation("io.reactivex.rxjava3:rxandroid:3.0.2")
 
     // oss Licence
-    implementation("com.google.android.gms:play-services-oss-licenses:17.5.3")
+    implementation("com.google.android.gms:play-services-oss-licenses:17.3.0")
 }
 
 tasks.cyclonedxDirectBom {
