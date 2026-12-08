@@ -305,14 +305,14 @@ public class GlobalApplication extends Application implements ViewModelStoreOwne
             try {
                 bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContext().getContentResolver(), uri));
             } catch (IOException e) {
-                e.printStackTrace();
+                Logger.getInstance().error("Could not decode image bitmap", e);
             }
         } else {
             try {
                 bitmap = MediaStore.Images.Media.getBitmap(getContext().getContentResolver(), uri);
 //                bitmap = rotateBitmap(rotateState, bitmap);
             } catch (IOException e) {
-                e.printStackTrace();
+                Logger.getInstance().error("Could not load image bitmap from MediaStore", e);
             }
         }
         return bitmap;

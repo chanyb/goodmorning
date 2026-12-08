@@ -132,7 +132,7 @@ public class Utils {
                 sDownloadDir = absolutePath;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Logger.getInstance().error("Could not resolve download directory", e);
         }
         return sDownloadDir;
     }
@@ -155,21 +155,21 @@ public class Utils {
                 }
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Logger.getInstance().error("Could not read file contents", ex);
         } finally {
             try {
                 if (reader != null) {
                     reader.close();
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Logger.getInstance().error("Could not close file reader", e);
             }
             try {
                 if (fin != null) {
                     fin.close();
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Logger.getInstance().error("Could not close file input stream", e);
             }
         }
         return result;
@@ -198,8 +198,7 @@ public class Utils {
             }
             chk = true;
         } catch (Exception e) {
-            Utils.get().writeLog("service Exception!! / " + e, "");
-            e.printStackTrace();
+            Logger.getInstance().error("Could not start service", e);
         }
         return chk;
     }
@@ -212,7 +211,7 @@ public class Utils {
                 chk = true;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Logger.getInstance().error("Could not stop service", e);
         }
         return chk;
     }
@@ -314,7 +313,7 @@ public class Utils {
                 ps.println(formattedDate);
                 System.out.println(formattedDate);
             } catch (Exception ex) {
-//                ex.printStackTrace();
+                Logger.getInstance().error("Could not write file log", ex);
             }
         }
     }

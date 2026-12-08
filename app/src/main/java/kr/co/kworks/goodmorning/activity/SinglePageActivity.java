@@ -678,7 +678,7 @@ public class SinglePageActivity extends AppCompatActivity {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Logger.getInstance().error("Could not calculate image sample size", e);
         }
         return inSampleSize;
     }
@@ -952,6 +952,7 @@ public class SinglePageActivity extends AppCompatActivity {
         try {
             encIdToken = securityHandler.encAES_legacy(idToken);
         } catch (Exception e) {
+            Logger.getInstance().error("Could not encrypt Google sign-in token", e);
             encIdToken = "encAES Error";
         }
 

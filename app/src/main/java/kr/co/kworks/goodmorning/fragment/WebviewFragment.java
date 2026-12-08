@@ -354,7 +354,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
             try {
                 url = URLDecoder.decode(url, "utf-8");
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.getInstance().error("WebviewFragment", "Could not decode navigation URL");
             }
 
             if (url.startsWith("tel:")) {
@@ -368,6 +368,7 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     intent.addCategory(Intent.CATEGORY_BROWSABLE);
                 } catch (URISyntaxException e) {
+                    Logger.getInstance().error("WebviewFragment", "Invalid navigation intent URI");
                     return true;
                 }
 

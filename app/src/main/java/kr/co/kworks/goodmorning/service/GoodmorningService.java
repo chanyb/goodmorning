@@ -253,6 +253,7 @@ public class GoodmorningService extends LifecycleService {
             reportLocRequest.locLat = securityHandler.encAES_legacy(String.valueOf(location.getLatitude()));
             reportLocRequest.locLon = securityHandler.encAES_legacy(String.valueOf(location.getLongitude()));
         } catch (Exception e) {
+            Logger.getInstance().error("Could not encrypt location report fields", e);
             return ;
         }
         reportLocRequest.locDatetime = calendarHandler.getDatetimeStringFromTimeMillis(location.getTime());

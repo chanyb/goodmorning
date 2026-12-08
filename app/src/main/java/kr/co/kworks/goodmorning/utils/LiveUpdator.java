@@ -97,7 +97,7 @@ public class LiveUpdator {
                 mContext.startActivity(intent);
                 ((Activity)mContext).finish();
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.getInstance().error("Could not launch APK installer using a content URI", e);
             }
         } else {
             try {
@@ -108,7 +108,7 @@ public class LiveUpdator {
                 mContext.startActivity(intent);
                 ((Activity)mContext).finish();
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.getInstance().error("Could not launch APK installer using a file URI", e);
             }
         }
     }
@@ -127,7 +127,7 @@ public class LiveUpdator {
                 mContext.startActivity(intent);
                 ((Activity)mContext).finish();
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.getInstance().error("Could not launch APK installer using a content URI", e);
             }
         } else {
             try {
@@ -138,7 +138,7 @@ public class LiveUpdator {
                 mContext.startActivity(intent);
                 ((Activity)mContext).finish();
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.getInstance().error("Could not launch APK installer using a file URI", e);
             }
         }
     }

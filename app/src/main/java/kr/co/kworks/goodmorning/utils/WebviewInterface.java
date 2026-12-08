@@ -87,7 +87,7 @@ public class WebviewInterface {
                 ));
             });
         } catch (PackageManager.NameNotFoundException e) {
-            e.printStackTrace();
+            Logger.getInstance().error("Could not read app version", e);
         }
     }
 
@@ -127,6 +127,7 @@ public class WebviewInterface {
         try {
             token = db.getFcmToken();
         } catch (Exception e) {
+            Logger.getInstance().error("Could not read FCM token", e);
         }
         String finalToken = token;
         mActivity.runOnUiThread(() -> {
@@ -371,6 +372,7 @@ public class WebviewInterface {
                 && effectivePort(allowed) == effectivePort(page)
                 && page.getRawUserInfo() == null;
         } catch (URISyntaxException e) {
+            Logger.getInstance().error("WebviewInterface", "Invalid URI in trusted-page check");
             return false;
         }
     }
@@ -385,6 +387,7 @@ public class WebviewInterface {
             context.getPackageManager().getPackageInfo(packageName, 0);
             return true;
         } catch (PackageManager.NameNotFoundException e) {
+            Logger.getInstance().error("Could not find package during installation check", e);
             return false;
         }
     }
