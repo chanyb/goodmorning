@@ -4,6 +4,7 @@ plugins {
     id("dagger.hilt.android.plugin")
     id("com.google.gms.google-services")
     id("org.cyclonedx.bom")
+    id("com.google.android.gms.oss-licenses-plugin")
     kotlin("android")
     kotlin("kapt") // kotlin annotation processing tool
 }
@@ -216,6 +217,9 @@ dependencies {
     // RxJava
     implementation("io.reactivex.rxjava3:rxjava:3.1.5")
     implementation("io.reactivex.rxjava3:rxandroid:3.0.2")
+
+    // oss Licence
+    implementation("com.google.android.gms:play-services-oss-licenses:17.5.3")
 }
 
 tasks.cyclonedxDirectBom {
