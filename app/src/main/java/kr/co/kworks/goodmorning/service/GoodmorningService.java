@@ -1,5 +1,6 @@
 package kr.co.kworks.goodmorning.service;
 
+import android.app.ForegroundServiceStartNotAllowedException;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.content.ContentValues;
@@ -54,7 +55,6 @@ public class GoodmorningService extends LifecycleService {
     private final AtomicBoolean unlockInFlight = new AtomicBoolean();
     private Handler mHandler;
     @Inject Database database;
-    private boolean databaseReady;
     private SecurityHandler securityHandler;
 
     private LocationManagerHandler locationManagerHandler;
@@ -67,28 +67,28 @@ public class GoodmorningService extends LifecycleService {
     ServerRepository serverRepository;
 
     @Override
-    public void onCreate() {
-        super.onCreate();
-        try {
-            database.getWritableDatabase();
-            databaseReady = true;
-        } catch (SQLiteException e) {
-            Logger.getInstance().error("Database initialization failed", e);
-            return;
-        }
-        init();
-        startScheduled();
-    }
-
-    @Override
-    public int onStartCommand(Intent    intent, int flags, int startId) {
+    public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
         super.onStartCommand(intent, flags, startId);
-        generateForegroundNotification();
-        if (!databaseReady) {
+        try {
+            generateForegroundNotification();
+        } catch (Exception e) {
+            Logger.getInstance().error("Foreground service start was denied", e);
             stopSelf(startId);
             return START_NOT_STICKY;
         }
+
+        if (executor != null) return START_STICKY;
+
+        try {
+            database.getWritableDatabase();
+        } catch (SQLiteException e) {
+            Logger.getInstance().error("Database initialization failed", e);
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
+        init();
         registerBroadcastReceiver();
+        startScheduled();
         return START_STICKY;
     }
 
@@ -223,10 +223,13 @@ public class GoodmorningService extends LifecycleService {
 
 
     private void release() {
+        if (executor == null) return;
+
         locationManagerHandler.stop();
         unregisterBroadcastReceiver();
         stopUnLockDataScheduled();
         stopReportLocScheduled();
+        executor.shutdownNow();
     }
 
     private void stopUnLockDataScheduled() {
