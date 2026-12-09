@@ -21,8 +21,7 @@ import kr.co.kworks.goodmorning.model.business_logic.Unlock;
 @Singleton
 public class Database extends SQLiteOpenHelper {
     private static final String DB_NAME = "forest_vehicle.db";
-    // Version 8 exists in the project history. Repair those databases too.
-    private static final int DB_VERSION = 7;
+    private static final int DB_VERSION = 8;
 
     @Inject
     public Database(@ApplicationContext Context context) {
@@ -31,7 +30,6 @@ public class Database extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        createWiseTable(db);
         createDeviceInfoTable(db);
         createUser(db);
         createUnlock(db);
@@ -40,6 +38,32 @@ public class Database extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // SQLiteOpenHelper runs this in the same transaction as the version update.
+        migrateLegacySchema(db);
+    }
+
+    @Override
+    public void onOpen(SQLiteDatabase db) {
+        super.onOpen(db);
+        // Older builds also used version 8, so onUpgrade can be skipped for their databases.
+        if (db.isReadOnly() || !hasLegacyWiseTable(db)) return;
+
+        db.beginTransaction();
+        try {
+            migrateLegacySchema(db);
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    private boolean hasLegacyWiseTable(SQLiteDatabase db) {
+        try (Cursor cursor = db.rawQuery(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'wise'", null)) {
+            return cursor.moveToFirst();
+        }
+    }
+
+    private void migrateLegacySchema(SQLiteDatabase db) {
         onCreate(db);
 
         Set<String> deviceColumns = getColumns(db, Column.DEVICE_INFO);
@@ -55,11 +79,10 @@ public class Database extends SQLiteOpenHelper {
         addColumnIfMissing(db, Column.UNLOCK, unlockColumns, Column.UNLOCK_ETC, "TEXT");
         addColumnIfMissing(db, Column.UNLOCK, unlockColumns, Column.UNLOCK_SUBMIT, "INTEGER DEFAULT 0");
 
-        Set<String> wiseColumns = getColumns(db, Column.WISE);
-        if (!wiseColumns.contains(Column.WISE_COLUMN_TEXT) || !wiseColumns.contains(Column.WISE_COLUMN_NAME)
-                || !unlockColumns.contains(Column.UNLOCK_DATETIME)) {
-            throw new SQLiteException("Missing required columns in wise or unlock");
+        if (!unlockColumns.contains(Column.UNLOCK_DATETIME)) {
+            throw new SQLiteException("Missing required datetime column in unlock");
         }
+        db.execSQL("DROP TABLE IF EXISTS wise");
     }
 
     private Set<String> getColumns(SQLiteDatabase db, String table) {
@@ -81,17 +104,6 @@ public class Database extends SQLiteOpenHelper {
         if (!columns.contains(column)) {
             db.execSQL("ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition);
         }
-    }
-
-    private void createWiseTable(SQLiteDatabase db) {
-        String sql = String.format(Locale.KOREA,"CREATE TABLE IF NOT EXISTS %s(" +
-            "%s TEXT PRIMARY KEY," +
-            "%s TEXT NOT NULL);",
-            Column.WISE,
-            Column.WISE_COLUMN_TEXT,
-            Column.WISE_COLUMN_NAME
-        );
-        db.execSQL(sql);
     }
 
     private void createDeviceInfoTable(SQLiteDatabase db) {

@@ -4,14 +4,6 @@ public class Column {
     private Column() {
     }
 
-    /* 명언 */
-    public static final String WISE = "wise";
-    public static final String WISE_COLUMN_TEXT = "text";
-    public static final String WISE_COLUMN_NAME = "name";
-    public static final String[] WISE_COLUMN_LIST = new String[] {
-        WISE_COLUMN_TEXT, WISE_COLUMN_NAME
-    };
-
     /* 디바이스 정보 */
     public static final String DEVICE_INFO = "device_info";
     public static final String DEVICE_INFO_COLUMN_TEL = "device_tel_num";
