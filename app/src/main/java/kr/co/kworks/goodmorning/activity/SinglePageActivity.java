@@ -285,9 +285,10 @@ public class SinglePageActivity extends AppCompatActivity {
         if(data == null || data.getData() == null) return;
 
         try (Cursor cursor = getContentResolver().query(data.getData(), new String[]{ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER}, null, null, null)) {
-            if (cursor.moveToNext()) {
+            if (cursor != null && cursor.moveToNext()) {
                 String name = cursor.getString(0);
                 String phone = cursor.getString(1);
+                if (name == null || phone == null) return;
                 phone = phone.replace("-", "");
 
                 try {
@@ -732,12 +733,15 @@ public class SinglePageActivity extends AppCompatActivity {
                     return null;
                 }
 
-                if (token != null) {
-                    Logger.getInstance().info("social_login", "kakaoLogin token: " + token.getAccessToken());
+                String rawAccessToken = token == null ? null : token.getAccessToken();
+                if (rawAccessToken == null || rawAccessToken.isEmpty()) {
+                    Logger.getInstance().info("social_login", "KakaoTalk login returned no access token");
+                    loginWithKakaoAccount();
+                    return null;
                 }
 
                 try {
-                    String accessToken = securityHandler.encAES_legacy(token.getAccessToken());
+                    String accessToken = securityHandler.encAES_legacy(rawAccessToken);
                     globalViewModel._callFunction.setValue(new Event<>(
                         String.format(Locale.KOREA, "kakaoLogin(true, '%s')", accessToken)
                     ));
@@ -761,13 +765,14 @@ public class SinglePageActivity extends AppCompatActivity {
                 return null;
             }
 
-            if (oAuthToken == null) {
-                Logger.getInstance().info("social_login", "kakaoAccount token is null");
+            String accessToken = oAuthToken == null ? null : oAuthToken.getAccessToken();
+            if (accessToken == null || accessToken.isEmpty()) {
+                Logger.getInstance().info("social_login", "Kakao account login returned no access token");
                 return null;
             }
 
             globalViewModel._callFunction.setValue(new Event<>(
-                String.format(Locale.KOREA, "kakaoLogin(true, '%s')", oAuthToken.getAccessToken())
+                String.format(Locale.KOREA, "kakaoLogin(true, '%s')", accessToken)
             ));
 
 //            getKakaoUserId();
