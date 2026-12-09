@@ -45,20 +45,22 @@ import kr.co.kworks.goodmorning.utils.Utils;
 
 @AndroidEntryPoint
 public class GoodmorningService extends LifecycleService {
+    private static final AtomicBoolean UNLOCK_IN_FLIGHT = new AtomicBoolean();
+    private static final AtomicBoolean LOCATION_REPORT_IN_FLIGHT = new AtomicBoolean();
+
     private NotificationCompat.Builder builder;
     private CalendarHandler calendarHandler;
 
     private GoodmorningBroadcastReceiver goodmorningBroadcastReceiver;
     private ScheduledExecutorService executor;
     private ScheduledFuture<?> unLockDataScheduled, reportLocScheduled;
-    private final AtomicBoolean unlockInFlight = new AtomicBoolean();
     private Handler mHandler;
     @Inject Database database;
     private SecurityHandler securityHandler;
 
     private LocationManagerHandler locationManagerHandler;
 
-    private Location lastLocation;
+    private volatile Location lastLocation;
 
     private boolean receiverRegistered;
 
@@ -126,9 +128,7 @@ public class GoodmorningService extends LifecycleService {
         goodmorningBroadcastReceiver = new GoodmorningBroadcastReceiver();
         securityHandler = new SecurityHandler();
         locationManagerHandler = new LocationManagerHandler(this);
-        locationManagerHandler.setLocationCallback(location -> {
-            lastLocation = location;
-        });
+        locationManagerHandler.setLocationCallback(location -> lastLocation = new Location(location));
         locationManagerHandler.start();
     }
 
@@ -163,14 +163,14 @@ public class GoodmorningService extends LifecycleService {
             this::submitNextUnlock, 1000, 1000, TimeUnit.MILLISECONDS);
 
         reportLocScheduled = executor.scheduleWithFixedDelay(() -> {
-            if (lastLocation == null) return;
-            reportLoc(lastLocation);
+            Location location = lastLocation;
+            if (location != null) reportLoc(location);
         },1000, 1000*60*5, TimeUnit.MILLISECONDS);
     }
 
 
     private void submitNextUnlock() {
-        if (!unlockInFlight.compareAndSet(false, true)) return;
+        if (!UNLOCK_IN_FLIGHT.compareAndSet(false, true)) return;
 
         boolean requestEnqueued = false;
         try {
@@ -200,14 +200,14 @@ public class GoodmorningService extends LifecycleService {
                     } catch (Exception e) {
                         Logger.getInstance().error("Could not mark unlock as submitted", e);
                     } finally {
-                        unlockInFlight.set(false);
+                        UNLOCK_IN_FLIGHT.set(false);
                     }
                 },
                 throwable -> {
                     try {
                         Logger.getInstance().error("unlockRequest", throwable);
                     } finally {
-                        unlockInFlight.set(false);
+                        UNLOCK_IN_FLIGHT.set(false);
                     }
                 }
             );
@@ -215,7 +215,7 @@ public class GoodmorningService extends LifecycleService {
         } catch (Exception e) {
             Logger.getInstance().error("Could not start unlock request", e);
         } finally {
-            if (!requestEnqueued) unlockInFlight.set(false);
+            if (!requestEnqueued) UNLOCK_IN_FLIGHT.set(false);
         }
     }
 
@@ -264,27 +264,41 @@ public class GoodmorningService extends LifecycleService {
     }
 
     private void reportLoc(Location location) {
-        String token = database.getAppToken();
-        if (token == null || token.isEmpty()) return;
-        ReportLocRequest reportLocRequest = new ReportLocRequest();
-        try {
-            reportLocRequest.token = securityHandler.encAES_legacy(token);
-            reportLocRequest.locLat = securityHandler.encAES_legacy(String.valueOf(location.getLatitude()));
-            reportLocRequest.locLon = securityHandler.encAES_legacy(String.valueOf(location.getLongitude()));
-        } catch (Exception e) {
-            Logger.getInstance().error("Could not encrypt location report fields", e);
-            return ;
-        }
-        reportLocRequest.locDatetime = calendarHandler.getDatetimeStringFromTimeMillis(location.getTime());
+        if (!LOCATION_REPORT_IN_FLIGHT.compareAndSet(false, true)) return;
 
-        reportLocRequest.locAcc = location.getAccuracy();
-        serverRepository.reportLoc(reportLocRequest, rsp -> {
-            if (!rsp.isSuccessful()) return;
-            if (rsp.body() == null) return;
-            Logger.getInstance().info("reportLoc", "result: " + rsp.body().result);
-        }, throwable -> {
-            Logger.getInstance().error("reportLoc", "throwable: " , throwable);
-        });
+        boolean requestEnqueued = false;
+        try {
+            String token = database.getAppToken();
+            if (token == null || token.isEmpty()) return;
+
+            ReportLocRequest request = new ReportLocRequest();
+            request.token = securityHandler.encAES_legacy(token);
+            request.locLat = securityHandler.encAES_legacy(String.valueOf(location.getLatitude()));
+            request.locLon = securityHandler.encAES_legacy(String.valueOf(location.getLongitude()));
+            request.locDatetime = calendarHandler.getDatetimeStringFromTimeMillis(location.getTime());
+            request.locAcc = location.getAccuracy();
+
+            serverRepository.reportLoc(request, response -> {
+                try {
+                    if (response.isSuccessful() && response.body() != null) {
+                        Logger.getInstance().info("reportLoc", "result: " + response.body().result);
+                    }
+                } finally {
+                    LOCATION_REPORT_IN_FLIGHT.set(false);
+                }
+            }, throwable -> {
+                try {
+                    Logger.getInstance().error("reportLoc", throwable);
+                } finally {
+                    LOCATION_REPORT_IN_FLIGHT.set(false);
+                }
+            });
+            requestEnqueued = true;
+        } catch (Exception e) {
+            Logger.getInstance().error("Could not start location report", e);
+        } finally {
+            if (!requestEnqueued) LOCATION_REPORT_IN_FLIGHT.set(false);
+        }
     }
 
 
