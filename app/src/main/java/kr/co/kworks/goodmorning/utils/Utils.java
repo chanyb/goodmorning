@@ -215,7 +215,6 @@ public class Utils {
             try (FileOutputStream fos = new FileOutputStream(FileName, true);
                  PrintStream ps = new PrintStream(fos, false, StandardCharsets.UTF_8.name())) {
                 ps.println(formattedDate);
-                System.out.println(formattedDate);
                 Logger.getInstance().info("utils", formattedDate);
             } catch (Exception ex) {
                 Logger.getInstance().error("utils", "writeLog", ex);

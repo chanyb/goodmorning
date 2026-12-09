@@ -149,7 +149,6 @@ public class IntroActivity extends AppCompatActivity {
 
     private void initDatabase() {
         database.getWritableDatabase();
-        seedWiseTable(database);
     }
 
     private void seedWiseTable(Database db) {
@@ -216,7 +215,6 @@ public class IntroActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         createChannels();
-//        requestPermissions();
         if (!isFinishing()) startNextPageSchedule();
     }
 
@@ -287,7 +285,6 @@ public class IntroActivity extends AppCompatActivity {
 
     private void replaceFragment(Fragment fragment, String backStackName) {
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-//        fragmentTransaction.setCustomAnimations(R.anim.in_right, R.anim.out_left, R.anim.in_left, R.anim.out_right);
         fragmentTransaction.replace(binding.loMain.getId(), fragment);
         fragmentTransaction.addToBackStack(backStackName);
         fragmentTransaction.commit();
@@ -295,7 +292,6 @@ public class IntroActivity extends AppCompatActivity {
 
     private void replaceFragment(ConstraintLayout layout, Fragment fragment, String backStackName) {
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-//        fragmentTransaction.setCustomAnimations(R.anim.in_right, R.anim.out_left, R.anim.in_left, R.anim.out_right);
         fragmentTransaction.replace(layout.getId(), fragment);
         fragmentTransaction.addToBackStack(backStackName);
         fragmentTransaction.commit();

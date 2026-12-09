@@ -33,8 +33,6 @@ import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.google.android.gms.common.api.Api;
-
 import java.io.UnsupportedEncodingException;
 import java.net.URISyntaxException;
 import java.net.URLDecoder;
@@ -60,7 +58,6 @@ import kr.co.kworks.goodmorning.viewmodel.Event;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.ActionTrigger;
 import kr.co.kworks.goodmorning.viewmodel.GlobalViewModel.Visibility;
-import kr.co.kworks.goodmorning.viewmodel.WebviewCommunicationViewModel;
 
 @AndroidEntryPoint
 public class WebviewFragment extends Fragment implements SinglePageActivity.onBackPressedListener {
@@ -71,7 +68,6 @@ public class WebviewFragment extends Fragment implements SinglePageActivity.onBa
 
     private WebView webview, childView;
     private SecurityManager securityManager;
-    private WebviewCommunicationViewModel webviewCommunicationViewModel;
     private StringBuilder postDataBuilder;
     private String url;
     private HashMap<String, String> postData;
