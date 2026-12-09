@@ -1,6 +1,5 @@
 package kr.co.kworks.goodmorning.service;
 
-import android.app.ForegroundServiceStartNotAllowedException;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.content.ContentValues;
@@ -61,7 +60,7 @@ public class GoodmorningService extends LifecycleService {
 
     private Location lastLocation;
 
-    private boolean screenOff;
+    private boolean receiverRegistered;
 
     @Inject
     ServerRepository serverRepository;
@@ -86,17 +85,30 @@ public class GoodmorningService extends LifecycleService {
             stopSelf(startId);
             return START_NOT_STICKY;
         }
-        init();
-        registerBroadcastReceiver();
-        startScheduled();
-        return START_STICKY;
+        try {
+            init();
+            registerBroadcastReceiver();
+            startScheduled();
+            return START_STICKY;
+        } catch (RuntimeException e) {
+            Logger.getInstance().error("Could not initialize foreground service", e);
+            try {
+                release();
+            } finally {
+                stopSelf(startId);
+            }
+            return START_NOT_STICKY;
+        }
     }
 
     @Override
     public void onDestroy() {
-        release();
-        stopForeground(Service.STOP_FOREGROUND_REMOVE);
-        super.onDestroy();
+        try {
+            release();
+        } finally {
+            stopForeground(Service.STOP_FOREGROUND_REMOVE);
+            super.onDestroy();
+        }
     }
 
 
@@ -215,21 +227,28 @@ public class GoodmorningService extends LifecycleService {
         intentFilter.addAction(Intent.ACTION_USER_PRESENT);
         intentFilter.addAction(TelephonyManager.ACTION_PHONE_STATE_CHANGED);
         registerReceiver(goodmorningBroadcastReceiver, intentFilter);
+        receiverRegistered = true;
     }
 
     private void unregisterBroadcastReceiver() {
+        if (!receiverRegistered) return;
         unregisterReceiver(goodmorningBroadcastReceiver);
+        receiverRegistered = false;
     }
 
 
     private void release() {
-        if (executor == null) return;
-
-        locationManagerHandler.stop();
-        unregisterBroadcastReceiver();
         stopUnLockDataScheduled();
         stopReportLocScheduled();
-        executor.shutdownNow();
+        if (executor != null) {
+            executor.shutdownNow();
+            executor = null;
+        }
+        try {
+            if (locationManagerHandler != null) locationManagerHandler.stop();
+        } finally {
+            unregisterBroadcastReceiver();
+        }
     }
 
     private void stopUnLockDataScheduled() {

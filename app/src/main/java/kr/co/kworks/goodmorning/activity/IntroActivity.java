@@ -234,6 +234,8 @@ public class IntroActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        stopNextPageSchedule();
+        if (executor != null) executor.shutdownNow();
         super.onDestroy();
     }
 

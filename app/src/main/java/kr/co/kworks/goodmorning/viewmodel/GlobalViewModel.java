@@ -6,9 +6,6 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
-
 import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
@@ -18,8 +15,6 @@ import kr.co.kworks.goodmorning.model.business_logic.ProgressDialog;
 
 @HiltViewModel
 public class GlobalViewModel extends ViewModel {
-
-    private final Executor io = Executors.newSingleThreadExecutor();
 
     public enum Visibility { VISIBLE, GONE }
     public enum ActionTrigger { REQUESTED }

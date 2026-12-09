@@ -58,8 +58,6 @@ import com.navercorp.nid.NidOAuth;
 import java.io.ByteArrayOutputStream;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 
 import javax.inject.Inject;
@@ -108,7 +106,6 @@ public class SinglePageActivity extends AppCompatActivity {
 
     private WebviewFragment webViewFragment;
 
-    private ScheduledExecutorService executor;
     private ScheduledFuture<?> startServiceScheduled, testScheduled;
 
     private CalendarHandler calendarHandler;
@@ -207,6 +204,7 @@ public class SinglePageActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (liveUpdator != null) liveUpdator.shutdown();
         if (mHandler != null) {
             mHandler.removeCallbacks(openOssLicenses);
         }
@@ -219,7 +217,6 @@ public class SinglePageActivity extends AppCompatActivity {
         mHandler = new Handler(Looper.getMainLooper());
         globalViewModel = new ViewModelProvider(this).get(GlobalViewModel.class);
         fragmentManager = getSupportFragmentManager();
-        executor = Executors.newSingleThreadScheduledExecutor();
         webViewFragment = WebviewFragment.newInstance(ApiConstants.MAIN_URL, null);
         securityHandler = new SecurityHandler();
         liveUpdator = new LiveUpdator(this, globalViewModel);

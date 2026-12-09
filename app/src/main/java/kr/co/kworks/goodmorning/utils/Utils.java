@@ -18,10 +18,8 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
-import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -137,45 +135,6 @@ public class Utils {
         return sDownloadDir;
     }
 
-    public ArrayList<String> getUpdateFile(String sUpdateFileName) {
-        ArrayList<String> result = new ArrayList<>();
-        Reader reader = null;
-        BufferedReader fin = null;
-        File file = new File(sUpdateFileName);
-        try {
-            if (file.exists()) {
-                reader = new InputStreamReader(new FileInputStream(sUpdateFileName), "UTF-8");
-                fin = new BufferedReader(reader);
-                String ss;
-                while ((ss = fin.readLine()) != null) {
-                    if (ss.indexOf("=") > 0) {
-                        continue;
-                    }
-                    result.add(ss);
-                }
-            }
-        } catch (Exception ex) {
-            Logger.getInstance().error("Could not read file contents", ex);
-        } finally {
-            try {
-                if (reader != null) {
-                    reader.close();
-                }
-            } catch (IOException e) {
-                Logger.getInstance().error("Could not close file reader", e);
-            }
-            try {
-                if (fin != null) {
-                    fin.close();
-                }
-            } catch (IOException e) {
-                Logger.getInstance().error("Could not close file input stream", e);
-            }
-        }
-        return result;
-    }
-
-
     public static boolean isServiceRunning(final Context context, Class<?> serviceClass) {
         ActivityManager manager = (ActivityManager) context.getSystemService(Activity.ACTIVITY_SERVICE);
         for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
@@ -221,64 +180,7 @@ public class Utils {
      *
      * @param str
      */
-    public void writeLog(String str, String sCode) {
-        if (true) {
-            String FileName;
-            String sFolder;
-
-            TimeZone tz = TimeZone.getTimeZone("Asia/Seoul");
-            Locale currentLocale = Locale.KOREA;
-
-            SimpleDateFormat dFormat = new SimpleDateFormat("yyyyMMdd", currentLocale);
-            dFormat.setTimeZone(tz);
-
-            Date currentTime = new Date();
-            String formattedDateTime = dFormat.format(currentTime);
-
-            dFormat = new SimpleDateFormat("yyyyMMddHHmmss.SSS", currentLocale);
-            dFormat.setTimeZone(tz);
-
-            String formattedDate = dFormat.format(currentTime);
-
-            String basePath = Environment.getExternalStorageDirectory().getAbsolutePath();
-            String dir = null;
-            if (!isEmptyString(sCode)) {
-                dir = File.separator + "Download" + File.separator + LOG_FOLDER_NAME + File.separator + sCode + File.separator;
-            } else {
-                dir = File.separator + "Download" + File.separator + LOG_FOLDER_NAME + File.separator;
-            }
-            String srcPath = basePath + dir;
-
-            formattedDate = formattedDate + "->" + str;
-            FileName = srcPath + LOG_FOLDER_NAME + "_" + formattedDateTime + "_1.txt";
-            sFolder = srcPath;
-            File desti = new File(sFolder);
-            if (!desti.exists()) {
-                Logger.getInstance().info("utils", "desti - not Exist");
-                desti.mkdirs();
-            }
-            FileOutputStream fos = null;
-            PrintStream ps = null;
-            try {
-                fos = new FileOutputStream(FileName, true);
-                ps = new PrintStream(fos, false, StandardCharsets.UTF_8.name());
-                ps.println(formattedDate);
-                System.out.println(formattedDate);
-                Logger.getInstance().info("utils", formattedDate);
-            } catch (Exception ex) {
-                Logger.getInstance().error("utils", "writeLog", ex);
-            } finally {
-                try {
-                    if(ps != null) ps.close();
-                    if(fos != null) fos.close();
-                } catch (IOException e) {
-                    Logger.getInstance().error("this", "writeLog - IOException", e);
-                }
-            }
-        }
-    }
-
-    public void writeLog(String str, int sCode) {
+    public void writeLog(String str) {
         if (true) {
             String FileName;
             String sFolder;
@@ -299,21 +201,24 @@ public class Utils {
 
             String basePath = Environment.getExternalStorageDirectory().getAbsolutePath();
             String dir = File.separator + "Download" + File.separator + LOG_FOLDER_NAME + File.separator;
+
             String srcPath = basePath + dir;
 
             formattedDate = formattedDate + "->" + str;
-            FileName = srcPath + LOG_FOLDER_NAME + "_" + formattedDateTime + "a" + sCode + ".txt";
+            FileName = srcPath + LOG_FOLDER_NAME + "_" + formattedDateTime + "_1.txt";
             sFolder = srcPath;
             File desti = new File(sFolder);
             if (!desti.exists()) {
+                Logger.getInstance().info("utils", "desti - not Exist");
                 desti.mkdirs();
             }
-            try (PrintStream ps = new PrintStream(new FileOutputStream(FileName, true),
-                    false, StandardCharsets.UTF_8.name())) {
+            try (FileOutputStream fos = new FileOutputStream(FileName, true);
+                 PrintStream ps = new PrintStream(fos, false, StandardCharsets.UTF_8.name())) {
                 ps.println(formattedDate);
                 System.out.println(formattedDate);
+                Logger.getInstance().info("utils", formattedDate);
             } catch (Exception ex) {
-                Logger.getInstance().error("Could not write file log", ex);
+                Logger.getInstance().error("utils", "writeLog", ex);
             }
         }
     }

@@ -184,14 +184,9 @@ public class Database extends SQLiteOpenHelper {
     }
 
     public int getCountOfTable(String tableName){
-        Cursor cursor = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM " + tableName , null);
-        int count = 0;
-        if (cursor.moveToNext()) {
-            count = cursor.getInt(0);
+        try (Cursor cursor = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM " + tableName, null)) {
+            return cursor.moveToNext() ? cursor.getInt(0) : 0;
         }
-
-        cursor.close();
-        return count;
     }
 
     /**

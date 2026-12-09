@@ -1,7 +1,6 @@
 package kr.co.kworks.goodmorning.utils;
 
 import android.Manifest;
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.location.Location;
@@ -20,7 +19,9 @@ public class LocationManagerHandler {
     public final MutableLiveData<Location> networkLocation = new MutableLiveData<>();
     private Context mContext;
     private LocationListener gpsListener, networkListener;
-    private boolean updating = false;
+    private boolean updating;
+    private boolean gpsRegistered;
+    private boolean networkRegistered;
     private LocationCallback locationCallback;
 
 
@@ -57,11 +58,13 @@ public class LocationManagerHandler {
 
     public void start() {
         if (updating) return;
-        updating = true;
+        if (gpsRegistered || networkRegistered) {
+            stop();
+            if (gpsRegistered || networkRegistered) return;
+        }
         try {
             if(!locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) || !locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                 Logger.getInstance().error("LocationManagerHandler","-start-PROVIDER-disable");
-                updating = false;
                 return;
             }
             if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
@@ -73,36 +76,34 @@ public class LocationManagerHandler {
                 // to handle the case where the user grants the permission. See the documentation
                 // for ActivityCompat#requestPermissions for more details.
                 Toast.makeText(mContext, "위치 권한이 없습니다.", Toast.LENGTH_SHORT).show();
-                updating = false;
                 return;
             }
             locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 60_000, 0, gpsListener, Looper.getMainLooper());
-            if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                // TODO: Consider calling
-                //    ActivityCompat#requestPermissions
-                // here to request the missing permissions, and then overriding
-                //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
-                //                                          int[] grantResults)
-                // to handle the case where the user grants the permission. See the documentation
-                // for ActivityCompat#requestPermissions for more details.
-                Toast.makeText(mContext, "위치 권한이 없습니다.", Toast.LENGTH_SHORT).show();
-                updating = false;
-                return;
-            }
+            gpsRegistered = true;
             locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 60_000, 0, networkListener, Looper.getMainLooper());
-        } catch(Exception e) {
+            networkRegistered = true;
+            updating = true;
+            Logger.getInstance().info("LocationManagerHandler - start()");
+        } catch (Exception e) {
+            stop();
             Logger.getInstance().error("LocationManagerHandler-start", e);
-            updating = false;
         }
-
-        Logger.getInstance().info("LocationManagerHandler - start()");
     }
 
     public void stop() {
-        if (!updating) return;
-        locationManager.removeUpdates(gpsListener);
-        locationManager.removeUpdates(networkListener);
         updating = false;
+        if (gpsRegistered) gpsRegistered = !removeListener(gpsListener);
+        if (networkRegistered) networkRegistered = !removeListener(networkListener);
+    }
+
+    private boolean removeListener(LocationListener listener) {
+        try {
+            locationManager.removeUpdates(listener);
+            return true;
+        } catch (RuntimeException e) {
+            Logger.getInstance().error("Could not remove location listener", e);
+            return false;
+        }
     }
 
     public MutableLiveData<Location> getLiveLocation() {

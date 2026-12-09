@@ -339,15 +339,15 @@ public class GlobalApplication extends Application implements ViewModelStoreOwne
                 MediaStore.Images.ImageColumns.TITLE
         };
 
-        Cursor cursor = getContext().getContentResolver().query(uri, projection, null, null, null);
-        if(cursor == null || cursor.getCount() == 0) return ;
-        cursor.moveToFirst();
+        try (Cursor cursor = getContext().getContentResolver().query(uri, projection, null, null, null)) {
+            if (cursor == null || !cursor.moveToFirst()) return;
 
-        int dataIdx = cursor.getColumnIndexOrThrow(MediaStore.Images.ImageColumns.DATA);
-        String data = cursor.getString(dataIdx);
-        File photo = new File(data);
-        if (photo.exists()) {
-            photo.delete();
+            int dataIdx = cursor.getColumnIndexOrThrow(MediaStore.Images.ImageColumns.DATA);
+            String data = cursor.getString(dataIdx);
+            File photo = new File(data);
+            if (photo.exists()) {
+                photo.delete();
+            }
         }
     }
 

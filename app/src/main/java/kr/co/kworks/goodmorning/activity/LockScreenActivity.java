@@ -2,12 +2,7 @@ package kr.co.kworks.goodmorning.activity;
 
 import android.app.KeyguardManager;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.database.Cursor;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -102,6 +97,8 @@ public class LockScreenActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        release();
+        if (executor != null) executor.shutdownNow();
         super.onDestroy();
         overridePendingTransition(0, 0);
         Logger.getInstance().info("SinglePageActivity - onDestroy");
@@ -217,16 +214,16 @@ public class LockScreenActivity extends AppCompatActivity {
 
     private void setRandomWise() {
         String sql = "SELECT * FROM " + Column.WISE +" ORDER BY RANDOM() LIMIT 1";
-        Cursor cursor  = database.getReadableDatabase().rawQuery(sql, null);
-        while (cursor.moveToNext()) {
-            String text = cursor.getString(cursor.getColumnIndexOrThrow(Column.WISE_COLUMN_TEXT));
-            String name = cursor.getString(cursor.getColumnIndexOrThrow(Column.WISE_COLUMN_NAME));
-            mHandler.post(() -> {
-                binding.txtWise.setText(text);
-                binding.txtName.setText(String.format(Locale.KOREA, "- %s -", name));
-            });
+        try (Cursor cursor  = database.getReadableDatabase().rawQuery(sql, null)) {
+            while (cursor.moveToNext()) {
+                String text = cursor.getString(cursor.getColumnIndexOrThrow(Column.WISE_COLUMN_TEXT));
+                String name = cursor.getString(cursor.getColumnIndexOrThrow(Column.WISE_COLUMN_NAME));
+                mHandler.post(() -> {
+                    binding.txtWise.setText(text);
+                    binding.txtName.setText(String.format(Locale.KOREA, "- %s -", name));
+                });
+            }
         }
-        cursor.close();
     }
 
     private void requestKeyguardDismiss() {

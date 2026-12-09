@@ -56,6 +56,10 @@ public class LiveUpdator {
         executorService = Executors.newSingleThreadExecutor();
     }
 
+    public void shutdown() {
+        executorService.shutdown();
+    }
+
     public void downloadApk(String apkFileName, String savePath) {
         if(apkFileName == null || apkFileName.isEmpty()) return;
 
